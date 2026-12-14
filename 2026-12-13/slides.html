@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sisäinen ääni, joka ei kerro syytä · Kalvot · The Inner Voice That Gives No Reason · Slides</title>
+<meta name="description" content="Essee: Sisäinen ääni, joka ei kerro syytä / The Inner Voice That Gives No Reason — Tapio Pitkäranta (kalvot / slides)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6df;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5;--panel:#fff;--hl:rgba(255,214,10,.4);--slide:#fff;--sink:#1b1f2a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--ink:#e6e4de;--muted:#9aa1b0;--rule:#2d323d;--accent:#8b83ff;--panel:#1c2029;--hl:rgba(255,214,10,.28)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header.top{flex:none;position:relative;z-index:5;background:var(--panel);border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+header.top .in{max-width:1280px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+header.top .site{letter-spacing:.04em}
+.flag{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:4px 7px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px Inter,sans-serif}
+.flag[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.flag svg{width:22px;height:15px;border-radius:2px;display:block}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2vmin;position:relative;overflow:hidden}
+.deck{display:none;width:100%;height:100%;align-items:center;justify-content:center}.deck.on{display:flex}
+/* one slide = 16:9, every size in --u (1/100 of the slide width) */
+.slide{--u:calc(min(96vw,(100vh - 135px)*16/9)/100);display:none;position:relative;width:calc(var(--u)*100);aspect-ratio:16/9;background:var(--slide);color:var(--sink);
+ box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:calc(var(--u)*.6);overflow:hidden;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*7.5) calc(var(--u)*7);flex-direction:column}
+.slide.cur{display:flex}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*1.1);background:var(--accent)}
+.sk{font-weight:600;font-size:calc(var(--u)*1.35);letter-spacing:.14em;text-transform:uppercase;color:#4f46e5;margin-bottom:calc(var(--u)*1.6)}
+.slide h2,.slide h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.12;margin:0 0 calc(var(--u)*2.6);font-size:calc(var(--u)*3.9);letter-spacing:-.005em}
+.slide ul{margin:0;padding-left:calc(var(--u)*2.4);font-size:calc(var(--u)*2.05);line-height:1.38}
+.slide li{margin-bottom:calc(var(--u)*1.05)}
+.slide li::marker{color:#4f46e5}
+.slide table{border-collapse:collapse;font-size:calc(var(--u)*1.85);margin:0 0 calc(var(--u)*2.2);width:100%}
+.slide th{text-align:left;font-weight:600;color:#4f46e5;border-bottom:2px solid #4f46e5;padding:calc(var(--u)*.5) calc(var(--u)*1)}
+.slide td{border-bottom:1px solid #ddd8cc;padding:calc(var(--u)*.6) calc(var(--u)*1);vertical-align:top}
+.slide .q{margin-top:auto;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.4);border-left:calc(var(--u)*.35) solid #4f46e5;padding-left:calc(var(--u)*1.5);color:#3a4152}
+.k-title{justify-content:center}.k-title h1{font-size:calc(var(--u)*5.6)}.k-title ul{list-style:none;padding:0;color:#5f6675;font-style:italic;font-family:"EB Garamond",serif;font-size:calc(var(--u)*2.6)}
+.k-quote{justify-content:center}.k-quote h2{font-size:calc(var(--u)*4.6);font-style:italic}
+.sf{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*4);bottom:calc(var(--u)*2.2);display:flex;align-items:center;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*1.15);color:#6b7280}
+.sf .tt{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf .refs a{color:#4f46e5;text-decoration:none;margin-left:.35em;cursor:pointer}
+.sf button{font:600 calc(var(--u)*1.15) Inter,sans-serif;color:#4f46e5;background:#f1f0fb;border:1px solid #d6d3f5;border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1.1);cursor:pointer}
+.sf button:hover{background:#e4e1fb}
+.sf .no{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.ctl{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0 10px;font:500 13px Inter,sans-serif;color:var(--muted)}
+.ctl button{font:600 15px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:6px 14px;cursor:pointer}
+.ctl .cnt{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .2s}
+/* overview */
+html.embed .slide{--u:calc(min(96vw,(100vh - 80px)*16/9)/100)}
+body.grid{overflow:auto}body.grid #stage{display:block;overflow:auto}
+body.grid .deck.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-content:start;height:auto}
+body.grid .slide{--u:3.2px;display:flex;cursor:pointer;width:320px;max-width:100%}
+body.grid .slide.cur{outline:3px solid var(--accent)}
+body.grid .sf button{pointer-events:none}
+/* narrow portrait screens: slides grow to their content */
+@media (max-aspect-ratio:1/1){.slide,html.embed .slide{--u:1vw;aspect-ratio:auto;min-height:calc(var(--u)*120);width:96vw;padding:calc(var(--u)*7) calc(var(--u)*6) calc(var(--u)*24) calc(var(--u)*8)}
+ .slide ul{font-size:calc(var(--u)*4.4)}.slide table{font-size:calc(var(--u)*3.8)}.slide h2{font-size:calc(var(--u)*6.8)}.k-title h1{font-size:calc(var(--u)*9)}.k-quote h2{font-size:calc(var(--u)*7.4)}
+ .sk{font-size:calc(var(--u)*2.9)}.slide .q{font-size:calc(var(--u)*4.6)}.k-title ul{font-size:calc(var(--u)*5)}
+ .sf{left:calc(var(--u)*8);bottom:calc(var(--u)*4);font-size:calc(var(--u)*3.1);flex-wrap:wrap;row-gap:calc(var(--u)*2)}.sf button{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*1.4) calc(var(--u)*2.4)}.sf .tt{display:none}
+ #stage{display:block;overflow:auto;padding:2vw}.deck.on{display:block;height:auto}.slide{margin:0 auto}
+ header.top .site{display:none}}
+@media print{@page{size:landscape;margin:0}body{display:block;overflow:visible;background:#fff}header.top,.ctl,.prog{display:none}
+ .deck.on{display:block}.slide{--u:2.8mm;display:flex!important;box-shadow:none;border-radius:0;page-break-after:always;break-after:page}.sf button{display:none}}
+/* text ↔ slides overlay (essay and summary pages) */
+.ovnav{display:flex;gap:4px;margin-right:auto}
+.ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
+.ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
+header.top .site{margin-right:0}
+.slref{font:600 11px Inter,sans-serif;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:5px;padding:1px 6px;margin-left:6px;cursor:pointer;vertical-align:2px;white-space:nowrap}
+.slref:hover{border-color:var(--accent)}
+.ovbtn{position:fixed;right:16px;bottom:16px;z-index:35;font:600 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.62);display:flex;align-items:center;justify-content:center;padding:2vmin}
+.ovl[hidden]{display:none}
+.ovbox{width:min(1280px,100%);height:min(100%,calc((100vw - 4vmin)*9/16 + 44px));min-height:60vh;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ovbar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--rule);font:500 12px Inter,sans-serif}
+.ovbar .ovt{margin-right:auto;color:var(--muted)}
+.ovbar a,.ovbar button{font:500 12px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;cursor:pointer;text-decoration:none}
+.ovl iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:transparent}}
+html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
+html.embed .hero{padding-top:24px}
+@media print{.ovbtn,.slref,.ovl{display:none!important}}
+</style>
+<script>
+window.__MYPA_SITE__='essays';
+window.__MYPA_ENDPOINT__='https://mypa.longshoreforrest.workers.dev/collect';
+window.__MYPA_IDENTITY_KEY__='unitas:identity';
+window.__MYPA_EXTRA__={v:'2026-12-13/slides',view:'slides'};
+</script>
+<script src="./vendor/mypa/analytics.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="site">Tapio Pitkäranta · Essays</span>
+  <span style="margin-left:auto"></span>
+  <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
+  <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
+</div></header>
+<div id="stage">
+<div class="deck" lang="fi" data-lang="fi"><section class="slide k-title" id="fi-s1" data-n="1"><div class="sk">Essee · Tapio Pitkäranta · 13.12.2026</div><h1>Sisäinen ääni, joka ei kerro syytä</h1><ul><li>Vaisto, selitys ja tarinoiden taistelu</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><span class="no">1 / 16</span></footer></section><section class="slide k-claim" id="fi-s2" data-n="2"><div class="sk">Väite</div><h2>Suunta tulee ensin, selitys jälkikäteen</h2><ul><li>Tiedämme usein suunnan ennen kuin osaamme perustella sen.</li><li>Jälkikäteinen selitys voi olla tosi tai pelkkä hyvä tarina.</li><li>Sama koskee kokonaisia yhteisöjä.</li></ul><p class="q">Mitä on velkaa se, joka tälle äänelle puhuu?</p><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><button type="button" data-go="tldr" data-at="1">Tiivistelmässä ›</button><span class="no">2 / 16</span></footer></section><section class="slide k-point" id="fi-s3" data-n="3"><div class="sk">I · Vaisto kulkee edellä</div><h2>Ääni, joka pysäyttää mutta ei perustele</h2><ul><li>Sokrates, 399 eaa.: ääni ei käske, se vain pysäyttää, eikä kerro syytä.</li><li>Menon: oikea käsitys vie perille kuin tieto, mutta karkaa, ellei sitä sidota syyllä.</li><li>Vaisto = oikea käsitys, jota ei ole vielä sidottu.</li><li>Jobs: pisteet voi yhdistää vasta taaksepäin katsoen.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l1" data-go="essay" data-at="ref/1">1</a><a href="./#fi-l2" data-go="essay" data-at="ref/2">2</a><a href="./#fi-l3" data-go="essay" data-at="ref/3">3</a></span><button type="button" data-go="essay" data-at="osa-1/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="2">Tiivistelmässä ›</button><span class="no">3 / 16</span></footer></section><section class="slide k-point" id="fi-s4" data-n="4"><div class="sk">I · Vaisto kulkee edellä</div><h2>Tiedämme enemmän kuin osaamme kertoa</h2><ul><li>Korttipelikoe: oikeat valinnat alkavat ennen kuin syy osataan sanoa (tiedostamattomuus kiistanalainen).</li><li>Palopäälliköt tunnistavat tilanteen eivätkä vertaile vaihtoehtoja.</li><li>Polanyi: hiljainen tieto.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l4" data-go="essay" data-at="ref/4">4</a><a href="./#fi-l5" data-go="essay" data-at="ref/5">5</a><a href="./#fi-l6" data-go="essay" data-at="ref/6">6</a><a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-1/6">Esseessä ›</button><button type="button" data-go="tldr" data-at="3">Tiivistelmässä ›</button><span class="no">4 / 16</span></footer></section><section class="slide k-point" id="fi-s5" data-n="5"><div class="sk">II · Selitys voi olla tosi tai sepite</div><h2>Varmuus ei todista selitystä</h2><ul><li>Runoilijat eivät osanneet selittää omia runojaan.</li><li>Euthyfron: varmuus säilyi, vaikka jokainen perustelu hajosi.</li><li>Spinoza: tunnemme tekomme, emme niiden syitä.</li><li>Gazzaniga: puhuva aivopuolisko keksii sujuvan syyn ja uskoo siihen.</li></ul><p class="q">En pysty sisältä päin erottamaan todellista syytä hyvästä tarinasta.</p><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l1" data-go="essay" data-at="ref/1">1</a><a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a><a href="./#fi-l9" data-go="essay" data-at="ref/9">9</a><a href="./#fi-l10" data-go="essay" data-at="ref/10">10</a></span><button type="button" data-go="essay" data-at="osa-2/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="4">Tiivistelmässä ›</button><span class="no">5 / 16</span></footer></section><section class="slide k-point" id="fi-s6" data-n="6"><div class="sk">II · Selitys voi olla tosi tai sepite</div><h2>Milloin vaistoon voi luottaa?</h2><table><thead><tr><th>Ehto täyttyy</th><th>Ehto täyttyy huonosti</th></tr></thead><tbody><tr><td>Säännönmukainen ympäristö</td><td>Ainutkertainen elämänvalinta</td></tr><tr><td>Pitkä palaute</td><td>Suuri yhteiskunnallinen käänne</td></tr><tr><td>Shakinpelaaja, palopäällikkö</td><td></td></tr></tbody></table><ul><li>Kahneman &amp; Klein (2009): varmuuden tunne ei kerro mitään.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l11" data-go="essay" data-at="ref/11">11</a></span><button type="button" data-go="essay" data-at="osa-2/6">Esseessä ›</button><button type="button" data-go="tldr" data-at="5">Tiivistelmässä ›</button><span class="no">6 / 16</span></footer></section><section class="slide k-point" id="fi-s7" data-n="7"><div class="sk">III · Historia on lukittu</div><h2>Mennyt tapahtui kerran, kertomuksia on monta</h2><ul><li>Thukydides: julkisesti esitetyt syyt ≠ todellisin syy, josta puhuttiin vähiten.</li><li>Kertomus on valinta: mitä otetaan mukaan, mikä nimetään syyksi.</li><li>Taleb: narratiivinen harha – johdonmukainen tarina näyttää selitykseltä.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l12" data-go="essay" data-at="ref/12">12</a><a href="./#fi-l13" data-go="essay" data-at="ref/13">13</a></span><button type="button" data-go="essay" data-at="osa-3/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="6">Tiivistelmässä ›</button><span class="no">7 / 16</span></footer></section><section class="slide k-point" id="fi-s8" data-n="8"><div class="sk">IV · Tulevaisuus on auki</div><h2>Neuvova puhe ei todista, se tekee uskottavaksi</h2><table><thead><tr><th>Oikeuspuhe</th><th>Neuvova puhe</th></tr></thead><tbody><tr><td>Mennyt: mitä tapahtui</td><td>Tuleva: mitä pitäisi tehdä</td></tr><tr><td>Polku lukittu, kertomus auki</td><td>Polkukin auki</td></tr></tbody></table><ul><li>Aristoteles: luonne, mielentila, perustelu – luonne lähes painavin.</li><li>Hume: menneestä ei seuraa tuleva, eikä siitä mitä on, se mitä pitäisi olla.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l14" data-go="essay" data-at="ref/14">14</a><a href="./#fi-l15" data-go="essay" data-at="ref/15">15</a><a href="./#fi-l16" data-go="essay" data-at="ref/16">16</a></span><button type="button" data-go="essay" data-at="osa-4/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="7">Tiivistelmässä ›</button><span class="no">8 / 16</span></footer></section><section class="slide k-point" id="fi-s9" data-n="9"><div class="sk">V · Tarinoiden taistelu</div><h2>Kairos: puhe muuttuu päätökseksi</h2><ul><li>Suunnasta puhuvat kaikki; harvempi haluaa aidosti vaikuttaa.</li><li>Kairos = oikea hetki, johon on tartuttava.</li><li>Eduskuntavaalit 18.4.2027: puolueiden kertomukset Suomen suunnasta.</li><li>Ganz: tarina itsestä, meistä ja tästä hetkestä.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l26" data-go="essay" data-at="ref/26">26</a><a href="./#fi-l17" data-go="essay" data-at="ref/17">17</a><a href="./#fi-l18" data-go="essay" data-at="ref/18">18</a></span><button type="button" data-go="essay" data-at="osa-5/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="9">Tiivistelmässä ›</button><span class="no">9 / 16</span></footer></section><section class="slide k-point" id="fi-s10" data-n="10"><div class="sk">V · Tarinoiden taistelu</div><h2>Tarinan ei tarvitse olla tosi – sen täytyy olla uskottava</h2><table><thead><tr><th>Uskottavuuden ehto</th><th>Aristoteles</th></tr></thead><tbody><tr><td>1. Kertojaan luotetaan</td><td>Puhujan luonne</td></tr><tr><td>2. Tarina sopii kuulijan arkikokemukseen</td><td>Poikkeama: kokemus, ei tunne</td></tr><tr><td>3. Nykyhetkestä on kuljettava polku</td><td>Perustelu</td></tr></tbody></table><ul><li>Kuulija valitsee usein vaistolla ja perustelee jälkeenpäin.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="osa-5/3">Esseessä ›</button><button type="button" data-go="tldr" data-at="8">Tiivistelmässä ›</button><span class="no">10 / 16</span></footer></section><section class="slide k-point" id="fi-s11" data-n="11"><div class="sk">V · Tarinoiden taistelu</div><h2>Kolmas laji: pupu</h2><table><thead><tr><th>Puhuja</th><th>Suhde totuuteen</th></tr></thead><tbody><tr><td>Tosi selitys</td><td>Välittää totuudesta</td></tr><tr><td>Vilpitön sepite</td><td>Uskoo omaan selitykseensä</td></tr><tr><td>Valehtelija</td><td>Välittää, koska väistää sen</td></tr><tr><td>Pupu (Frankfurt)</td><td>Ei välitä, onko tarina tosi</td></tr></tbody></table><ul><li>Gorgias: riittää näyttää tietävämmältä kuin ne, jotka tietävät.</li><li>Uskottavuuden ehdot voi täyttää kumpi tahansa. Ero selviää vasta tekemällä.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l19" data-go="essay" data-at="ref/19">19</a><a href="./#fi-l20" data-go="essay" data-at="ref/20">20</a></span><button type="button" data-go="essay" data-at="osa-5/7">Esseessä ›</button><button type="button" data-go="tldr" data-at="10">Tiivistelmässä ›</button><span class="no">11 / 16</span></footer></section><section class="slide k-point" id="fi-s12" data-n="12"><div class="sk">VI · Luola ja napsahdus</div><h2>Muutos tulee kerralla, kun vanha kuva on pettänyt</h2><ul><li>Luolassa ei istuta tyhmyyttään: varjot olivat paras kuva, ja niissä on ansioiduttu.</li><li>Valo häikäisee; Menon on turta kuin sähkörauskun iskemä.</li><li>Kuhn: paradigman vaihdos – arjessa napsahdus.</li><li>Palaajalle nauretaan.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l21" data-go="essay" data-at="ref/21">21</a><a href="./#fi-l2" data-go="essay" data-at="ref/2">2</a><a href="./#fi-l22" data-go="essay" data-at="ref/22">22</a></span><button type="button" data-go="essay" data-at="osa-6/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="11">Tiivistelmässä ›</button><span class="no">12 / 16</span></footer></section><section class="slide k-point" id="fi-s13" data-n="13"><div class="sk">Lopuksi</div><h2>Voiko hyvän ja toden tarinan erottaa etukäteen?</h2><ul><li>Popper: tosi tarina uskaltaa sanoa etukäteen, mikä havainto kaataisi sen.</li><li>Sepite selittää kaiken, myös vastakkaiset lopputulokset.</li><li>Vaisto antaa suunnan – altista se todellisuudelle aikaisin.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l23" data-go="essay" data-at="ref/23">23</a></span><button type="button" data-go="essay" data-at="closing/3">Esseessä ›</button><button type="button" data-go="tldr" data-at="12">Tiivistelmässä ›</button><span class="no">13 / 16</span></footer></section><section class="slide k-point" id="fi-s14" data-n="14"><div class="sk">Lopuksi</div><h2>Se, mikä puhujaa ajaa, ei kuulu puheesta</h2><ul><li>Platon: hyöty, kunnia tai viisaus – samat sanat käyvät kaikille.</li><li>Näkyy siitä, antaako hän syyt tarkistettavaksi.</li><li>Ja siitä, mitä hän tekee, kun kannanotto maksaa jotain.</li><li>Taleb: skin in the game. Hinta ei todista totuutta, vaan ettei puhuja ole välinpitämätön.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l24" data-go="essay" data-at="ref/24">24</a><a href="./#fi-l25" data-go="essay" data-at="ref/25">25</a></span><button type="button" data-go="essay" data-at="closing/5">Esseessä ›</button><button type="button" data-go="tldr" data-at="13">Tiivistelmässä ›</button><span class="no">14 / 16</span></footer></section><section class="slide k-quote" id="fi-s15" data-n="15"><h2>Sisäinen ääni ei kerro syytä. Siksi se, joka sille puhuu, on syyn velkaa.</h2><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="closing/8">Esseessä ›</button><button type="button" data-go="tldr" data-at="14">Tiivistelmässä ›</button><span class="no">15 / 16</span></footer></section><section class="slide k-sources" id="fi-s16" data-n="16"><div class="sk">Lähteet</div><h2>26 lähdettä esseen lopussa</h2><ul><li>Platon: Puolustuspuhe, Menon, Euthyfron, Gorgias, Valtio</li><li>Aristoteles: Retoriikka · Thukydides · Spinoza · Hume</li><li>Polanyi · Kahneman &amp; Klein · Gazzaniga · Bechara ym. · Klein</li><li>Taleb · Frankfurt · Kuhn · Popper · Ganz</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="lahteet">Esseessä ›</button><span class="no">16 / 16</span></footer></section></div>
+<div class="deck" lang="en" data-lang="en"><section class="slide k-title" id="en-s1" data-n="1"><div class="sk">Essay · Tapio Pitkäranta · 13.12.2026</div><h1>The Inner Voice That Gives No Reason</h1><ul><li>Instinct, explanation and the battle of stories</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><button type="button" data-go="essay" data-at="top">In the essay ›</button><span class="no">1 / 16</span></footer></section><section class="slide k-claim" id="en-s2" data-n="2"><div class="sk">Claim</div><h2>Direction first, explanation afterwards</h2><ul><li>We often know the direction before we can justify it.</li><li>The explanation that comes afterwards may be true or merely a good story.</li><li>The same applies to whole communities.</li></ul><p class="q">What does the one who speaks to this voice owe?</p><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><button type="button" data-go="essay" data-at="top">In the essay ›</button><button type="button" data-go="tldr" data-at="1">In the summary ›</button><span class="no">2 / 16</span></footer></section><section class="slide k-point" id="en-s3" data-n="3"><div class="sk">I · Instinct goes first</div><h2>A voice that stops but does not justify</h2><ul><li>Socrates, 399 BC: the voice never commands, it only stops him, and gives no reason.</li><li>Meno: a right opinion leads to the goal like knowledge, but runs away unless tied down by the reason.</li><li>Instinct = a right opinion not yet tied down.</li><li>Jobs: you can only connect the dots looking backward.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l1" data-go="essay" data-at="ref/1">1</a><a href="./#en-l2" data-go="essay" data-at="ref/2">2</a><a href="./#en-l3" data-go="essay" data-at="ref/3">3</a></span><button type="button" data-go="essay" data-at="osa-1/1">In the essay ›</button><button type="button" data-go="tldr" data-at="2">In the summary ›</button><span class="no">3 / 16</span></footer></section><section class="slide k-point" id="en-s4" data-n="4"><div class="sk">I · Instinct goes first</div><h2>We know more than we can tell</h2><ul><li>Card-game experiment: correct choices begin before the reason can be stated (how unconscious is disputed).</li><li>Fire commanders recognise the situation instead of comparing options.</li><li>Polanyi: tacit knowledge.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l4" data-go="essay" data-at="ref/4">4</a><a href="./#en-l5" data-go="essay" data-at="ref/5">5</a><a href="./#en-l6" data-go="essay" data-at="ref/6">6</a><a href="./#en-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-1/6">In the essay ›</button><button type="button" data-go="tldr" data-at="3">In the summary ›</button><span class="no">4 / 16</span></footer></section><section class="slide k-point" id="en-s5" data-n="5"><div class="sk">II · An explanation can be true or a fabrication</div><h2>Certainty does not prove the explanation</h2><ul><li>The poets could not explain their own poems.</li><li>Euthyphro: certainty held although every reason fell apart.</li><li>Spinoza: we know our actions, not their causes.</li><li>Gazzaniga: the speaking hemisphere invents a fluent reason and believes it.</li></ul><p class="q">From the inside I cannot tell the true reason from a good story.</p><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l1" data-go="essay" data-at="ref/1">1</a><a href="./#en-l8" data-go="essay" data-at="ref/8">8</a><a href="./#en-l9" data-go="essay" data-at="ref/9">9</a><a href="./#en-l10" data-go="essay" data-at="ref/10">10</a></span><button type="button" data-go="essay" data-at="osa-2/1">In the essay ›</button><button type="button" data-go="tldr" data-at="4">In the summary ›</button><span class="no">5 / 16</span></footer></section><section class="slide k-point" id="en-s6" data-n="6"><div class="sk">II · An explanation can be true or a fabrication</div><h2>When can instinct be trusted?</h2><table><thead><tr><th>Conditions met</th><th>Conditions met poorly</th></tr></thead><tbody><tr><td>Regular environment</td><td>A one-off life choice</td></tr><tr><td>Long feedback</td><td>A great turn in society</td></tr><tr><td>Chess player, fire commander</td><td></td></tr></tbody></table><ul><li>Kahneman &amp; Klein (2009): the feeling of certainty tells us nothing.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l11" data-go="essay" data-at="ref/11">11</a></span><button type="button" data-go="essay" data-at="osa-2/6">In the essay ›</button><button type="button" data-go="tldr" data-at="5">In the summary ›</button><span class="no">6 / 16</span></footer></section><section class="slide k-point" id="en-s7" data-n="7"><div class="sk">III · History is locked</div><h2>The past happened once; the accounts are many</h2><ul><li>Thucydides: the causes put forward publicly ≠ the truest cause, spoken of least.</li><li>An account is a choice: what is included, what is named a cause.</li><li>Taleb: the narrative fallacy – a coherent story looks like an explanation.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l12" data-go="essay" data-at="ref/12">12</a><a href="./#en-l13" data-go="essay" data-at="ref/13">13</a></span><button type="button" data-go="essay" data-at="osa-3/1">In the essay ›</button><button type="button" data-go="tldr" data-at="6">In the summary ›</button><span class="no">7 / 16</span></footer></section><section class="slide k-point" id="en-s8" data-n="8"><div class="sk">IV · The future is open</div><h2>Deliberative speech does not prove; it makes credible</h2><table><thead><tr><th>Forensic speech</th><th>Deliberative speech</th></tr></thead><tbody><tr><td>Past: what happened</td><td>Future: what ought to be done</td></tr><tr><td>Path locked, account open</td><td>Even the path open</td></tr></tbody></table><ul><li>Aristotle: character, frame of mind, argument – character almost the weightiest.</li><li>Hume: the past does not yield the future, nor what is what ought to be.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l14" data-go="essay" data-at="ref/14">14</a><a href="./#en-l15" data-go="essay" data-at="ref/15">15</a><a href="./#en-l16" data-go="essay" data-at="ref/16">16</a></span><button type="button" data-go="essay" data-at="osa-4/1">In the essay ›</button><button type="button" data-go="tldr" data-at="7">In the summary ›</button><span class="no">8 / 16</span></footer></section><section class="slide k-point" id="en-s9" data-n="9"><div class="sk">V · The battle of stories</div><h2>Kairos: talk becomes a decision</h2><ul><li>Everyone talks about direction; fewer genuinely want to have an effect.</li><li>Kairos = the right moment, to be seized.</li><li>Finnish parliamentary election 18 April 2027: the parties&#x27; narratives of Finland&#x27;s direction.</li><li>Ganz: a story of self, of us and of now.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l26" data-go="essay" data-at="ref/26">26</a><a href="./#en-l17" data-go="essay" data-at="ref/17">17</a><a href="./#en-l18" data-go="essay" data-at="ref/18">18</a></span><button type="button" data-go="essay" data-at="osa-5/1">In the essay ›</button><button type="button" data-go="tldr" data-at="9">In the summary ›</button><span class="no">9 / 16</span></footer></section><section class="slide k-point" id="en-s10" data-n="10"><div class="sk">V · The battle of stories</div><h2>A story need not be true – it must be credible</h2><table><thead><tr><th>Condition of credibility</th><th>Aristotle</th></tr></thead><tbody><tr><td>1. The narrator is trusted</td><td>Character of the speaker</td></tr><tr><td>2. The story fits the listener&#x27;s everyday experience</td><td>Departure: experience, not emotion</td></tr><tr><td>3. A passable path from the present</td><td>Argument</td></tr></tbody></table><ul><li>The listener often chooses by instinct and justifies afterwards.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><button type="button" data-go="essay" data-at="osa-5/3">In the essay ›</button><button type="button" data-go="tldr" data-at="8">In the summary ›</button><span class="no">10 / 16</span></footer></section><section class="slide k-point" id="en-s11" data-n="11"><div class="sk">V · The battle of stories</div><h2>A third kind: bunk</h2><table><thead><tr><th>Speaker</th><th>Relation to truth</th></tr></thead><tbody><tr><td>True explanation</td><td>Cares about the truth</td></tr><tr><td>Sincere fabrication</td><td>Believes his own explanation</td></tr><tr><td>Liar</td><td>Cares, because he must evade it</td></tr><tr><td>Bunk (Frankfurt)</td><td>Does not care whether it is true</td></tr></tbody></table><ul><li>Gorgias: it is enough to appear to know more than those who know.</li><li>Either can meet the conditions of credibility. The difference shows only by doing.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l19" data-go="essay" data-at="ref/19">19</a><a href="./#en-l20" data-go="essay" data-at="ref/20">20</a></span><button type="button" data-go="essay" data-at="osa-5/7">In the essay ›</button><button type="button" data-go="tldr" data-at="10">In the summary ›</button><span class="no">11 / 16</span></footer></section><section class="slide k-point" id="en-s12" data-n="12"><div class="sk">VI · The cave and the click</div><h2>Change comes all at once, when the old picture has failed</h2><ul><li>No one sits in the cave out of stupidity: the shadows were the best picture, and skill was built on them.</li><li>The light dazzles; Meno is numb as if struck by a torpedo fish.</li><li>Kuhn: paradigm shift – in everyday life, a click.</li><li>The one who returns is laughed at.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l21" data-go="essay" data-at="ref/21">21</a><a href="./#en-l2" data-go="essay" data-at="ref/2">2</a><a href="./#en-l22" data-go="essay" data-at="ref/22">22</a></span><button type="button" data-go="essay" data-at="osa-6/1">In the essay ›</button><button type="button" data-go="tldr" data-at="11">In the summary ›</button><span class="no">12 / 16</span></footer></section><section class="slide k-point" id="en-s13" data-n="13"><div class="sk">In closing</div><h2>Can a good story and a true one be told apart in advance?</h2><ul><li>Popper: a true story dares to say in advance which observation would refute it.</li><li>A fabrication explains everything, including opposite outcomes.</li><li>Instinct gives a direction – expose it to reality early.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l23" data-go="essay" data-at="ref/23">23</a></span><button type="button" data-go="essay" data-at="closing/3">In the essay ›</button><button type="button" data-go="tldr" data-at="12">In the summary ›</button><span class="no">13 / 16</span></footer></section><section class="slide k-point" id="en-s14" data-n="14"><div class="sk">In closing</div><h2>What drives the speaker is not part of the speech</h2><ul><li>Plato: gain, honour or wisdom – the same words serve all three.</li><li>It shows in whether he lets his reasons be checked.</li><li>And in what he does when taking a stand costs something.</li><li>Taleb: skin in the game. The price does not prove truth, only that the speaker is not indifferent.</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><span class="refs">Sources<a href="./#en-l24" data-go="essay" data-at="ref/24">24</a><a href="./#en-l25" data-go="essay" data-at="ref/25">25</a></span><button type="button" data-go="essay" data-at="closing/5">In the essay ›</button><button type="button" data-go="tldr" data-at="13">In the summary ›</button><span class="no">14 / 16</span></footer></section><section class="slide k-quote" id="en-s15" data-n="15"><h2>The inner voice gives no reason. Therefore the one who speaks to it owes the reason.</h2><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><button type="button" data-go="essay" data-at="closing/8">In the essay ›</button><button type="button" data-go="tldr" data-at="14">In the summary ›</button><span class="no">15 / 16</span></footer></section><section class="slide k-sources" id="en-s16" data-n="16"><div class="sk">Sources</div><h2>26 sources at the end of the essay</h2><ul><li>Plato: Apology, Meno, Euthyphro, Gorgias, Republic</li><li>Aristotle: Rhetoric · Thucydides · Spinoza · Hume</li><li>Polanyi · Kahneman &amp; Klein · Gazzaniga · Bechara et al. · Klein</li><li>Taleb · Frankfurt · Kuhn · Popper · Ganz</li></ul><footer class="sf"><span class="tt">The Inner Voice That Gives No Reason</span><button type="button" data-go="essay" data-at="lahteet">In the essay ›</button><span class="no">16 / 16</span></footer></section></div>
+<div class="prog"></div>
+</div>
+<div class="ctl"><button type="button" class="prev" aria-label="‹">‹</button><span class="cnt"></span><button type="button" class="next" aria-label="›">›</button><button type="button" class="grd">▦</button></div>
+<script type="application/json" id="ovcfg">{"page":"slides","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-1/6",3],[5,"osa-2/1",4],[6,"osa-2/6",5],[7,"osa-3/1",6],[8,"osa-4/1",7],[9,"osa-5/1",9],[10,"osa-5/3",8],[11,"osa-5/7",10],[12,"osa-6/1",11],[13,"closing/3",12],[14,"closing/5",13],[15,"closing/8",14],[16,"lahteet",null]]}</script>
+<script>
+(function(){
+var title={"fi":"Sisäinen ääni, joka ei kerro syytä · Kalvot","en":"The Inner Voice That Gives No Reason · Slides"};
+var n=1,total=0,L='fi';
+function $(s){return document.querySelector(s)}
+function deck(){return document.querySelector('.deck.on')}
+function slides(){var d=deck();return d?[].slice.call(d.querySelectorAll('.slide')):[]}
+function setLang(l,push){L=l;
+ [].forEach.call(document.querySelectorAll('.deck'),function(d){d.classList.toggle('on',d.getAttribute('data-lang')===l)});
+ [].forEach.call(document.querySelectorAll('.flag'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===l)});
+ document.documentElement.lang=l;document.title=title[l]||title.fi;
+ try{localStorage.setItem('essay:lang',l)}catch(_){}
+ if(push)try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}
+ try{document.dispatchEvent(new CustomEvent('essay:lang',{detail:l}))}catch(_){}
+ go(n)}
+function go(k){var ss=slides();total=ss.length;if(!total)return;n=Math.max(1,Math.min(total,k|0||1));
+ ss.forEach(function(s,i){s.classList.toggle('cur',i===n-1)});
+ $('.cnt').textContent=n+' / '+total;$('.prog').style.width=(100*n/total)+'%';
+ if(String(n)!==location.hash.slice(1))try{history.replaceState(null,'',location.pathname+location.search+'#'+n)}catch(_){}
+ var t=window.essayOverlay&&window.essayOverlay.T();if(t){$('.grd').title=t.grid;$('.prev').title=t.prev;$('.next').title=t.next}}
+window.slideGo=function(k){document.body.classList.remove('grid');go(k)};
+$('.prev').onclick=function(){go(n-1)};$('.next').onclick=function(){go(n+1)};
+$('.grd').onclick=function(){document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){var c=slides()[n-1];if(c)c.scrollIntoView({block:'center'})}};
+[].forEach.call(document.querySelectorAll('.flag'),function(b){b.onclick=function(){setLang(b.getAttribute('data-set'),true)}});
+document.addEventListener('click',function(e){
+ var s=e.target.closest('.slide');
+ if(s&&document.body.classList.contains('grid')){window.slideGo(+s.getAttribute('data-n'));return}
+ var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();
+ window.essayOverlay.goText(b.getAttribute('data-go'),b.getAttribute('data-at'))});
+document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var ovOpen=document.querySelector('.ovl:not([hidden])');if(ovOpen)return;
+ var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown')go(n+1);
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp')go(n-1);
+ else if(k==='Home')go(1);else if(k==='End')go(total);
+ else if(k==='g'||k==='o')$('.grd').click();
+ else if(k==='Escape'&&document.body.classList.contains('grid'))document.body.classList.remove('grid');
+ else if(k==='f'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}}
+ else return;e.preventDefault()});
+var x0=null,y0=null;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+ if(document.body.classList.contains('grid'))return;
+ if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))go(n+(dx<0?1:-1))},{passive:true});
+addEventListener('hashchange',function(){var k=parseInt(location.hash.slice(1),10);if(k&&k!==n)go(k)});
+var q=(location.search.match(/[?&]lang=(fi|en)/)||[])[1],st;try{st=localStorage.getItem('essay:lang')}catch(_){}
+n=parseInt(location.hash.slice(1),10)||1;
+setLang(q||st||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.language?'en':'fi')),false);
+})();
+</script>
+<script>
+(function(){
+/* Two-way overlay between the text pages (long essay, summary) and the slides.
+   - Text page: every paragraph a slide is made from gets a "▦ N" marker; the floating
+     "Slides" button opens the slide that matches the reading position, in an overlay.
+   - Slides page: each slide opens the matching passage of the long essay or the summary
+     (or a reference) in an overlay.
+   - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
+     overlay: the parent closes the overlay and moves to the passage / slide.
+   Config: JSON block #ovcfg = {page, has_tldr, slides:[[n, essayAt, tldrN]], t}.
+   essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
+var C=JSON.parse(document.getElementById('ovcfg').textContent);
+var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
+if(EMBED)de.classList.add('embed');
+var PAGES={essay:'./',tldr:'tldr.html',slides:'slides.html'};
+function lang(){var on=document.querySelector('.lang.on,.deck.on');return on?on.getAttribute('data-lang'):(de.lang||'fi')}
+function T(){return C.t[lang()]||C.t.fi}
+function url(page,params,hash){var u=PAGES[page]+'?'+params.join('&');return u+(hash?'#'+hash:'')}
+
+/* --- resolving a passage on this text page --- */
+function essayEl(at,L){var r=document.querySelector('.lang[data-lang="'+L+'"]');if(!r||!at)return null;
+ var k=String(at).split('/'),sec;
+ if(k[0]==='ref')return r.querySelector('#'+L+'-l'+k[1]);
+ if(k[0]==='top')sec=r.querySelector('.hero');
+ else if(k[0]==='closing')sec=r.querySelector('.closing');
+ else if(k[0]==='lahteet')sec=r.querySelector('.sources');
+ else sec=r.querySelector('#'+L+'-'+k[0]);
+ if(!sec)return null;
+ if(k[1]){var ps=[].filter.call(sec.querySelectorAll('p'),function(p){return !p.closest('.listen,.lnote')});return ps[+k[1]-1]||sec}
+ return sec}
+function tldrEl(n,L){return n==null?null:document.getElementById(L+'-t'+n)}
+function textEl(at,L){return C.page==='essay'?essayEl(at,L):C.page==='tldr'?tldrEl(at,L):null}
+function atOf(s){return C.page==='essay'?s[1]:s[2]}
+function show(at){var el=textEl(at,lang());if(!el)return false;
+ el.scrollIntoView({block:at==='top'?'start':'center',behavior:'instant'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return true}
+
+/* --- overlay --- */
+var ov=null,fr=null;
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow='';fr.src='about:blank';if(ov._back)try{ov._back.focus()}catch(_){}}
+function open(u,title){
+ if(!ov){ov=document.createElement('div');ov.className='ovl';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="ovbox"><div class="ovbar"><span class="ovt"></span><a class="ovfull" target="_top"></a><button type="button" class="ovx"></button></div><iframe></iframe></div>';
+  document.body.appendChild(ov);fr=ov.querySelector('iframe');
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});ov.querySelector('.ovx').onclick=close}
+ var t=T();ov.querySelector('.ovt').textContent=title||'';ov.querySelector('.ovx').textContent='✕ '+t.close;
+ var full=ov.querySelector('.ovfull');full.textContent=t.full;full.href=u.replace('embed=1&','');
+ ov._back=document.activeElement;fr.src=u;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.ovx').focus()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden){close();e.preventDefault()}});
+function slidesUrl(n){return url('slides',['embed=1','lang='+lang()],String(n))}
+function textUrl(page,at){return url(page,['embed=1','lang='+lang(),'at='+encodeURIComponent(at)])}
+function toParent(msg){try{parent.postMessage(Object.assign({essayOverlay:1},msg),'*')}catch(_){}}
+
+/* open a slide (from a text page) */
+function goSlide(n){if(EMBED&&parent!==window)toParent({go:'slide',n:n});else open(slidesUrl(n),T().slides+' · '+n)}
+/* open a passage (from the slides page, or from another text page) */
+function goText(page,at){
+ if(EMBED&&parent!==window){toParent({go:'text',page:page,at:at});return}
+ if(page===C.page){show(at);return}
+ open(textUrl(page,at),page==='essay'?T().essay:T().tldr)}
+
+window.addEventListener('message',function(e){var d=e.data;
+ if(!d||!d.essayOverlay||!fr||e.source!==fr.contentWindow)return;
+ if(d.go==='slide'&&C.page==='slides'){close();if(window.slideGo)window.slideGo(d.n)}
+ else if(d.go==='text'){if(d.page===C.page){close();show(d.at)}else{close();goText(d.page,d.at)}}});
+
+/* --- navigation links in the top bar --- */
+var bar=document.querySelector('header.top .in');
+var nav=document.createElement('nav');nav.className='ovnav';
+if(bar){var site=bar.querySelector('.site');bar.insertBefore(nav,site?site.nextSibling:bar.firstChild)}
+function renderNav(){var t=T(),L=lang();nav.innerHTML='';
+ [['essay',t.essay],['tldr',t.tldr],['slides',t.slides]].forEach(function(p){if(p[0]==='tldr'&&!C.has_tldr)return;
+  var a=document.createElement('a');a.href=url(p[0],['lang='+L]);a.textContent=p[1];if(p[0]===C.page)a.setAttribute('aria-current','page');nav.appendChild(a)})}
+
+/* --- text pages: markers and the floating button --- */
+var btn=null;
+function markers(){if(C.page==='slides')return;
+ [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
+ ['fi','en'].forEach(function(L){C.slides.forEach(function(s){var el=textEl(atOf(s),L);
+  if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
+  var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
+  b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
+  b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
+function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
+ C.slides.forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
+  if(top<line&&top>bestTop){best=s[0];bestTop=top}});
+ return best||C.slides[0][0]}
+if(C.page!=='slides'&&!EMBED){btn=document.createElement('button');btn.type='button';btn.className='ovbtn';
+ btn.onclick=function(){goSlide(currentSlide())};document.body.appendChild(btn)}
+function labels(){renderNav();if(btn)btn.textContent='▦ '+T().slides}
+document.addEventListener('essay:lang',labels);labels();markers();
+
+/* start at ?at= (a passage asked for by the slides page) */
+var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
+})();
+</script>
+<script>(function(){var t=window.essayOverlay&&window.essayOverlay.T();if(t){var g=document.querySelector('.grd');g.title=t.grid}})();</script>
+</body>
+</html>

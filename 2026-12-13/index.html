@@ -52,6 +52,7 @@ mark.mine{background:var(--hl);color:inherit}
 #composer .row span{margin-right:auto;color:var(--muted);font-size:12px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font:13px Inter,sans-serif;padding:8px 14px;border-radius:8px;z-index:50;display:none}
 footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--rule);font:13px Inter,sans-serif;color:var(--muted)}
+.more{font:13px Inter,sans-serif;color:var(--muted);margin:-6px 0 16px}.more a{color:var(--accent)}
 /* Listen player: one compact row that sticks under the site header while reading. */
 .lang [id]{scroll-margin-top:calc(var(--toph,49px) + 66px)}
 .listen{position:sticky;top:var(--toph,49px);z-index:15;margin:14px -16px 0;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--rule);font:14px Inter,system-ui,sans-serif;color:var(--muted)}
@@ -76,6 +77,26 @@ footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid
 .listen .lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer}
 .listen .lmenu button[aria-checked=true]{background:var(--accent);color:#fff}
 .lnote{margin:6px 0 0;font:12px Inter,system-ui,sans-serif;color:var(--muted)}
+/* text ↔ slides overlay (essay and summary pages) */
+.ovnav{display:flex;gap:4px;margin-right:auto}
+.ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
+.ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
+header.top .site{margin-right:0}
+.slref{font:600 11px Inter,sans-serif;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:5px;padding:1px 6px;margin-left:6px;cursor:pointer;vertical-align:2px;white-space:nowrap}
+.slref:hover{border-color:var(--accent)}
+.ovbtn{position:fixed;right:16px;bottom:16px;z-index:35;font:600 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.62);display:flex;align-items:center;justify-content:center;padding:2vmin}
+.ovl[hidden]{display:none}
+.ovbox{width:min(1280px,100%);height:min(100%,calc((100vw - 4vmin)*9/16 + 44px));min-height:60vh;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ovbar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--rule);font:500 12px Inter,sans-serif}
+.ovbar .ovt{margin-right:auto;color:var(--muted)}
+.ovbar a,.ovbar button{font:500 12px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;cursor:pointer;text-decoration:none}
+.ovl iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:transparent}}
+html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
+html.embed .hero{padding-top:24px}
+@media print{.ovbtn,.slref,.ovl{display:none!important}}
 </style>
 <script>
 window.__MYPA_SITE__='essays';
@@ -329,6 +350,104 @@ document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey|
  if(e.key===' '||e.key==='Spacebar'){p._toggle()}else if(e.key==='ArrowLeft'){p._skip(-SKIP)}else if(e.key==='ArrowRight'){p._skip(SKIP)}else return;
  e.preventDefault()});
 document.addEventListener('essay:lang',function(e){players.forEach(function(o){if(!o.closest('[data-lang="'+e.detail+'"]'))o.querySelector('audio').pause()})});
+})();
+</script>
+<script type="application/json" id="ovcfg">{"page":"essay","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-1/6",3],[5,"osa-2/1",4],[6,"osa-2/6",5],[7,"osa-3/1",6],[8,"osa-4/1",7],[9,"osa-5/1",9],[10,"osa-5/3",8],[11,"osa-5/7",10],[12,"osa-6/1",11],[13,"closing/3",12],[14,"closing/5",13],[15,"closing/8",14],[16,"lahteet",null]]}</script>
+<script>
+(function(){
+/* Two-way overlay between the text pages (long essay, summary) and the slides.
+   - Text page: every paragraph a slide is made from gets a "▦ N" marker; the floating
+     "Slides" button opens the slide that matches the reading position, in an overlay.
+   - Slides page: each slide opens the matching passage of the long essay or the summary
+     (or a reference) in an overlay.
+   - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
+     overlay: the parent closes the overlay and moves to the passage / slide.
+   Config: JSON block #ovcfg = {page, has_tldr, slides:[[n, essayAt, tldrN]], t}.
+   essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
+var C=JSON.parse(document.getElementById('ovcfg').textContent);
+var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
+if(EMBED)de.classList.add('embed');
+var PAGES={essay:'./',tldr:'tldr.html',slides:'slides.html'};
+function lang(){var on=document.querySelector('.lang.on,.deck.on');return on?on.getAttribute('data-lang'):(de.lang||'fi')}
+function T(){return C.t[lang()]||C.t.fi}
+function url(page,params,hash){var u=PAGES[page]+'?'+params.join('&');return u+(hash?'#'+hash:'')}
+
+/* --- resolving a passage on this text page --- */
+function essayEl(at,L){var r=document.querySelector('.lang[data-lang="'+L+'"]');if(!r||!at)return null;
+ var k=String(at).split('/'),sec;
+ if(k[0]==='ref')return r.querySelector('#'+L+'-l'+k[1]);
+ if(k[0]==='top')sec=r.querySelector('.hero');
+ else if(k[0]==='closing')sec=r.querySelector('.closing');
+ else if(k[0]==='lahteet')sec=r.querySelector('.sources');
+ else sec=r.querySelector('#'+L+'-'+k[0]);
+ if(!sec)return null;
+ if(k[1]){var ps=[].filter.call(sec.querySelectorAll('p'),function(p){return !p.closest('.listen,.lnote')});return ps[+k[1]-1]||sec}
+ return sec}
+function tldrEl(n,L){return n==null?null:document.getElementById(L+'-t'+n)}
+function textEl(at,L){return C.page==='essay'?essayEl(at,L):C.page==='tldr'?tldrEl(at,L):null}
+function atOf(s){return C.page==='essay'?s[1]:s[2]}
+function show(at){var el=textEl(at,lang());if(!el)return false;
+ el.scrollIntoView({block:at==='top'?'start':'center',behavior:'instant'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return true}
+
+/* --- overlay --- */
+var ov=null,fr=null;
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow='';fr.src='about:blank';if(ov._back)try{ov._back.focus()}catch(_){}}
+function open(u,title){
+ if(!ov){ov=document.createElement('div');ov.className='ovl';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="ovbox"><div class="ovbar"><span class="ovt"></span><a class="ovfull" target="_top"></a><button type="button" class="ovx"></button></div><iframe></iframe></div>';
+  document.body.appendChild(ov);fr=ov.querySelector('iframe');
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});ov.querySelector('.ovx').onclick=close}
+ var t=T();ov.querySelector('.ovt').textContent=title||'';ov.querySelector('.ovx').textContent='✕ '+t.close;
+ var full=ov.querySelector('.ovfull');full.textContent=t.full;full.href=u.replace('embed=1&','');
+ ov._back=document.activeElement;fr.src=u;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.ovx').focus()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden){close();e.preventDefault()}});
+function slidesUrl(n){return url('slides',['embed=1','lang='+lang()],String(n))}
+function textUrl(page,at){return url(page,['embed=1','lang='+lang(),'at='+encodeURIComponent(at)])}
+function toParent(msg){try{parent.postMessage(Object.assign({essayOverlay:1},msg),'*')}catch(_){}}
+
+/* open a slide (from a text page) */
+function goSlide(n){if(EMBED&&parent!==window)toParent({go:'slide',n:n});else open(slidesUrl(n),T().slides+' · '+n)}
+/* open a passage (from the slides page, or from another text page) */
+function goText(page,at){
+ if(EMBED&&parent!==window){toParent({go:'text',page:page,at:at});return}
+ if(page===C.page){show(at);return}
+ open(textUrl(page,at),page==='essay'?T().essay:T().tldr)}
+
+window.addEventListener('message',function(e){var d=e.data;
+ if(!d||!d.essayOverlay||!fr||e.source!==fr.contentWindow)return;
+ if(d.go==='slide'&&C.page==='slides'){close();if(window.slideGo)window.slideGo(d.n)}
+ else if(d.go==='text'){if(d.page===C.page){close();show(d.at)}else{close();goText(d.page,d.at)}}});
+
+/* --- navigation links in the top bar --- */
+var bar=document.querySelector('header.top .in');
+var nav=document.createElement('nav');nav.className='ovnav';
+if(bar){var site=bar.querySelector('.site');bar.insertBefore(nav,site?site.nextSibling:bar.firstChild)}
+function renderNav(){var t=T(),L=lang();nav.innerHTML='';
+ [['essay',t.essay],['tldr',t.tldr],['slides',t.slides]].forEach(function(p){if(p[0]==='tldr'&&!C.has_tldr)return;
+  var a=document.createElement('a');a.href=url(p[0],['lang='+L]);a.textContent=p[1];if(p[0]===C.page)a.setAttribute('aria-current','page');nav.appendChild(a)})}
+
+/* --- text pages: markers and the floating button --- */
+var btn=null;
+function markers(){if(C.page==='slides')return;
+ [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
+ ['fi','en'].forEach(function(L){C.slides.forEach(function(s){var el=textEl(atOf(s),L);
+  if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
+  var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
+  b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
+  b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
+function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
+ C.slides.forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
+  if(top<line&&top>bestTop){best=s[0];bestTop=top}});
+ return best||C.slides[0][0]}
+if(C.page!=='slides'&&!EMBED){btn=document.createElement('button');btn.type='button';btn.className='ovbtn';
+ btn.onclick=function(){goSlide(currentSlide())};document.body.appendChild(btn)}
+function labels(){renderNav();if(btn)btn.textContent='▦ '+T().slides}
+document.addEventListener('essay:lang',labels);labels();markers();
+
+/* start at ?at= (a passage asked for by the slides page) */
+var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
 })();
 </script>
 </body>
