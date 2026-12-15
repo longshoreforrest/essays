@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaja, hevoset ja kone · Kalvot · The Charioteer, the Horses and the Machine · Slides</title>
+<meta name="description" content="Essee: Ajaja, hevoset ja kone / The Charioteer, the Horses and the Machine — Tapio Pitkäranta (kalvot / slides)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e6df;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5;--panel:#fff;--hl:rgba(255,214,10,.4);--slide:#fff;--sink:#1b1f2a}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1015;--ink:#e6e4de;--muted:#9aa1b0;--rule:#2d323d;--accent:#8b83ff;--panel:#1c2029;--hl:rgba(255,214,10,.28)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+header.top{flex:none;position:relative;z-index:5;background:var(--panel);border-bottom:1px solid var(--rule);font-size:13px;color:var(--muted)}
+header.top .in{max-width:1280px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px}
+header.top .site{letter-spacing:.04em}
+.flag{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:4px 7px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px Inter,sans-serif}
+.flag[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.flag svg{width:22px;height:15px;border-radius:2px;display:block}
+#stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2vmin;position:relative;overflow:hidden}
+.deck{display:none;width:100%;height:100%;align-items:center;justify-content:center}.deck.on{display:flex}
+/* one slide = 16:9, every size in --u (1/100 of the slide width) */
+.slide{--u:calc(min(96vw,(100vh - 135px)*16/9)/100);display:none;position:relative;width:calc(var(--u)*100);aspect-ratio:16/9;background:var(--slide);color:var(--sink);
+ box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:calc(var(--u)*.6);overflow:hidden;padding:calc(var(--u)*5) calc(var(--u)*6) calc(var(--u)*7.5) calc(var(--u)*7);flex-direction:column}
+.slide.cur{display:flex}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(var(--u)*1.1);background:var(--accent)}
+.sk{font-weight:600;font-size:calc(var(--u)*1.35);letter-spacing:.14em;text-transform:uppercase;color:#4f46e5;margin-bottom:calc(var(--u)*1.6)}
+.slide h2,.slide h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;line-height:1.12;margin:0 0 calc(var(--u)*2.6);font-size:calc(var(--u)*3.9);letter-spacing:-.005em}
+.slide ul{margin:0;padding-left:calc(var(--u)*2.4);font-size:calc(var(--u)*2.05);line-height:1.38}
+.slide li{margin-bottom:calc(var(--u)*1.05)}
+.slide li::marker{color:#4f46e5}
+.slide table{border-collapse:collapse;font-size:calc(var(--u)*1.85);margin:0 0 calc(var(--u)*2.2);width:100%}
+.slide th{text-align:left;font-weight:600;color:#4f46e5;border-bottom:2px solid #4f46e5;padding:calc(var(--u)*.5) calc(var(--u)*1)}
+.slide td{border-bottom:1px solid #ddd8cc;padding:calc(var(--u)*.6) calc(var(--u)*1);vertical-align:top}
+.slide .q{margin-top:auto;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.4);border-left:calc(var(--u)*.35) solid #4f46e5;padding-left:calc(var(--u)*1.5);color:#3a4152}
+.k-title{justify-content:center}.k-title h1{font-size:calc(var(--u)*5.6)}.k-title ul{list-style:none;padding:0;color:#5f6675;font-style:italic;font-family:"EB Garamond",serif;font-size:calc(var(--u)*2.6)}
+.k-quote{justify-content:center}.k-quote h2{font-size:calc(var(--u)*4.6);font-style:italic}
+.sf{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*4);bottom:calc(var(--u)*2.2);display:flex;align-items:center;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*1.15);color:#6b7280}
+.sf .tt{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sf .refs a{color:#4f46e5;text-decoration:none;margin-left:.35em;cursor:pointer}
+.sf button{font:600 calc(var(--u)*1.15) Inter,sans-serif;color:#4f46e5;background:#f1f0fb;border:1px solid #d6d3f5;border-radius:calc(var(--u)*.5);padding:calc(var(--u)*.45) calc(var(--u)*1.1);cursor:pointer}
+.sf button:hover{background:#e4e1fb}
+.sf .no{font-variant-numeric:tabular-nums;min-width:4.5em;text-align:right}
+.ctl{flex:none;display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 0 10px;font:500 13px Inter,sans-serif;color:var(--muted)}
+.ctl button{font:600 15px Inter,sans-serif;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;padding:6px 14px;cursor:pointer}
+.ctl .cnt{min-width:5em;text-align:center;font-variant-numeric:tabular-nums}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);transition:width .2s}
+/* overview */
+html.embed .slide{--u:calc(min(96vw,(100vh - 80px)*16/9)/100)}
+body.grid{overflow:auto}body.grid #stage{display:block;overflow:auto}
+body.grid .deck.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-content:start;height:auto}
+body.grid .slide{--u:3.2px;display:flex;cursor:pointer;width:320px;max-width:100%}
+body.grid .slide.cur{outline:3px solid var(--accent)}
+body.grid .sf button{pointer-events:none}
+/* narrow portrait screens: slides grow to their content */
+@media (max-aspect-ratio:1/1){.slide,html.embed .slide{--u:1vw;aspect-ratio:auto;min-height:calc(var(--u)*120);width:96vw;padding:calc(var(--u)*7) calc(var(--u)*6) calc(var(--u)*24) calc(var(--u)*8)}
+ .slide ul{font-size:calc(var(--u)*4.4)}.slide table{font-size:calc(var(--u)*3.8)}.slide h2{font-size:calc(var(--u)*6.8)}.k-title h1{font-size:calc(var(--u)*9)}.k-quote h2{font-size:calc(var(--u)*7.4)}
+ .sk{font-size:calc(var(--u)*2.9)}.slide .q{font-size:calc(var(--u)*4.6)}.k-title ul{font-size:calc(var(--u)*5)}
+ .sf{left:calc(var(--u)*8);bottom:calc(var(--u)*4);font-size:calc(var(--u)*3.1);flex-wrap:wrap;row-gap:calc(var(--u)*2)}.sf button{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*1.4) calc(var(--u)*2.4)}.sf .tt{display:none}
+ #stage{display:block;overflow:auto;padding:2vw}.deck.on{display:block;height:auto}.slide{margin:0 auto}
+ }
+@media print{@page{size:landscape;margin:0}body{display:block;overflow:visible;background:#fff}header.top,.ctl,.prog{display:none}
+ .deck.on{display:block}.slide{--u:2.8mm;display:flex!important;box-shadow:none;border-radius:0;page-break-after:always;break-after:page}.sf button{display:none}}
+/* Illustrated slides (rule E-6): slide kind "figure" in public/slides.json.
+   Layout: drawing on the left, caption on the right (stacked on narrow portrait screens).
+   Drawing kit: the visual language of the PhD deck slide s12 (flat nodes with a light
+   indigo rim, one filled indigo "core", dashed ring, thin lavender connectors, pastel
+   tints, small semibold Inter labels, spaced monospace caps). Use these classes inside
+   public/figures/<name>.svg; see template/figure-kit.svg for every primitive and README.md. */
+.k-figure h2{margin-bottom:calc(var(--u)*1.8)}
+.k-figure .fig{flex:1;min-height:0;display:flex;gap:calc(var(--u)*3.2);align-items:center}
+.k-figure .art{flex:0 0 58%;align-self:stretch;min-height:0;display:flex;align-items:center;justify-content:center}
+.k-figure .art svg{display:block;width:100%;height:100%;overflow:visible}
+.k-figure .cap{flex:1;font-size:calc(var(--u)*1.55);line-height:1.45;color:#3a3f4d}
+.k-figure .cap p{margin:0 0 calc(var(--u)*1)}
+.k-figure .cap .by{font-size:calc(var(--u)*1.15);line-height:1.4;color:#6b7080;border-top:1px solid #e4e0d6;padding-top:calc(var(--u)*.9);margin-top:calc(var(--u)*1.5)}
+@media (max-aspect-ratio:1/1){
+ .k-figure .fig{flex-direction:column;align-items:stretch;gap:calc(var(--u)*4)}
+ .k-figure .art{flex:none;margin:0 calc(var(--u)*-3) 0 calc(var(--u)*-4)}
+ .k-figure .art svg{height:auto}
+ .k-figure .cap{font-size:calc(var(--u)*4)}
+ .k-figure .cap .by{font-size:calc(var(--u)*3.2)}}
+/* --- drawing kit (s12) --- */
+.art svg{font-family:Inter,system-ui,-apple-system,sans-serif;color:#151821;fill:#151821}
+.art .nd{fill:#fff;stroke:#c9c5f2;stroke-width:2}                 /* node */
+.art .core{fill:#4038b8;stroke:none}                                /* the one filled node */
+.art .ring{fill:none;stroke:#8a84d6;stroke-width:2;stroke-dasharray:6 6}
+.art .ln{fill:none;stroke:#b7b2e6;stroke-width:1.5}                 /* connector */
+.art .ar{fill:none;stroke:#6b7080;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}  /* arrow, draw the head as a path */
+.art .acl{fill:none;stroke:#4038b8;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round} /* emphasised line */
+.art .ink{fill:none;stroke:#1f2430;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round} /* pictogram line */
+.art .inkf{fill:#fff;stroke:#1f2430;stroke-width:1.6;stroke-linejoin:round}
+.art .bg{fill:#f1f2f5;stroke:none}                                  /* pictogram backdrop */
+.art .pane{fill:#faf9f6;stroke:#e4e0d6;stroke-width:1.2}
+.art .hot{fill:none;stroke:#c0392b;stroke-width:2;stroke-dasharray:4 4}
+.art .t-in{fill:#e4e2f8;stroke:#c9c5f2;stroke-width:2}
+.art .t-pe{fill:#fde6d8;stroke:#f6c3a6;stroke-width:2}
+.art .t-mi{fill:#d9efe9;stroke:#b5dfd4;stroke-width:2}
+.art .t-te{fill:#dcebf1;stroke:#9cc6d6;stroke-width:2}
+.art .t-am{fill:#fbefd9;stroke:#ecc98f;stroke-width:2}
+.art .lb{font-size:15px;font-weight:600}                            /* label */
+.art .sm{font-size:13.5px;font-weight:500;fill:#3a3f4d}             /* secondary label */
+.art .mt{font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:12.5px;font-weight:600;letter-spacing:1.4px;fill:#6b7080}
+.art .lw{fill:#fff}.art .lw2{fill:#d8d5fb}
+.art .acc{fill:#4038b8}.art .teal{fill:#1f6f8b}.art .amb{fill:#b86e0b}.art .red{fill:#c0392b}.art .mut{fill:#6b7080}
+.art .it{font-style:italic;font-family:"EB Garamond",Georgia,serif;font-weight:500}
+.art .mid{text-anchor:middle}.art .end{text-anchor:end}
+
+/* text ↔ slides overlay (essay and summary pages) */
+.ovnav{display:flex;gap:4px;margin-right:auto}
+.ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
+.ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
+header.top .site{margin-right:0}
+.slref{font:600 11px Inter,sans-serif;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:5px;padding:1px 6px;margin-left:6px;cursor:pointer;vertical-align:2px;white-space:nowrap}
+.slref:hover{border-color:var(--accent)}
+.ovbtn{position:fixed;right:16px;bottom:16px;z-index:35;font:600 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.62);display:flex;align-items:center;justify-content:center;padding:2vmin}
+.ovl[hidden]{display:none}
+.ovbox{width:min(1280px,100%);height:min(100%,calc((100vw - 4vmin)*9/16 + 44px));min-height:60vh;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ovbar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--rule);font:500 12px Inter,sans-serif}
+.ovbar .ovt{margin-right:auto;color:var(--muted)}
+.ovbar a,.ovbar button{font:500 12px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;cursor:pointer;text-decoration:none}
+.ovl iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:transparent}}
+html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
+html.embed .hero{padding-top:24px}
+@media print{.ovbtn,.slref,.ovl{display:none!important}}
+header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
+header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
+header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
+@media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
+</style>
+<script>
+window.__MYPA_SITE__='essays';
+window.__MYPA_ENDPOINT__='https://mypa.longshoreforrest.workers.dev/collect';
+window.__MYPA_IDENTITY_KEY__='unitas:identity';
+window.__MYPA_EXTRA__={v:'2026-12-14/slides',view:'slides'};
+</script>
+<script src="./vendor/mypa/analytics.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="site home" id="home" href="../?lang=fi"><span class="ar" aria-hidden="true">&#8249;</span> <span class="hl">Kaikki esseet</span><span class="hs">Esseet</span></a>
+  <span style="margin-left:auto"></span>
+  <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
+  <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
+</div></header>
+<script>(function(){var a=document.getElementById('home');if(!a)return;var L={fi:'Kaikki esseet',en:'All essays'},S={fi:'Esseet',en:'Essays'};
+function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?lang='+l;a.querySelector('.hl').textContent=L[l];a.querySelector('.hs').textContent=S[l];a.title=l==='en'?'All essays (front page)':'Kaikki esseet (etusivu)'}
+u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
+<div id="stage">
+<div class="deck" lang="fi" data-lang="fi"><section class="slide k-title" id="fi-s1" data-n="1"><div class="sk">Essee · Tapio Pitkäranta · 14.12.2026</div><h1>Ajaja, hevoset ja kone</h1><ul><li>Maalin asettaminen ja reitin linjaaminen</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><span class="no">1 / 25</span></footer></section><section class="slide k-claim" id="fi-s2" data-n="2"><div class="sk">Kysymys</div><h2>Kuka asettaa maalin ja kuka linjaa reitin?</h2><ul><li>Edellinen essee kysyi, mistä suunta tulee: tiedämme sen usein ennen kuin osaamme perustella sen.</li><li>Tämä essee kysyy seuraavan kysymyksen: kun suunta on olemassa, kuka asettaa maalin ja kuka linjaa reitin sinne?</li><li>Kysymys alkaa yhden ihmisen päästä ja päättyy pankkiin, jossa tuhannet agentit tekevät päätöksiä.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><button type="button" data-go="tldr" data-at="1">Tiivistelmässä ›</button><span class="no">2 / 25</span></footer></section><section class="slide k-figure" id="fi-s3" data-n="3" data-illustrated="1"><div class="sk">I · Ajaja ja kaksi hevosta · Vertauskuva</div><h2>Ajaja ja kaksi siivekästä hevosta</h2><div class="fig"><div class="art" role="img" aria-label="Ajaja ja kaksi siivekästä hevosta"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="mt" x="20" y="28">FAIDROS</text>
+  <rect class="bg" x="52" y="132" width="96" height="44" rx="8"/>
+  <circle class="inkf" cx="80" cy="196" r="24"/><path class="ink" d="M80 172 V220 M56 196 H104 M63 179 L97 213 M97 179 L63 213"/>
+  <circle class="core" cx="100" cy="96" r="32"/>
+  <text class="lb mid lw" x="100" y="101">Ajaja</text>
+  <text class="sm mid" x="100" y="246">näkee kokonaisuuden</text>
+  <path class="ln" d="M130 88 L262 76 M130 104 L262 188"/>
+  <circle class="t-mi" cx="296" cy="76" r="32"/><text class="lb mid" x="296" y="81">Jalo</text>
+  <text class="sm mid" x="296" y="128">tottelee sanaa</text>
+  <circle class="t-pe" cx="296" cy="192" r="32"/><text class="lb mid" x="296" y="197">Uhmakas</text>
+  <text class="sm mid" x="296" y="244">vetää kohti halua</text>
+  <path class="acl" d="M330 76 H420 m-8 -6 l8 6 l-8 6"/>
+  <path class="hot" d="M330 198 C370 206 392 226 408 252"/>
+  <path class="ar" d="M400 246 l8 6 l1 -10"/>
+  <text class="it acc end" x="430" y="60" style="font-size:18px">maali</text>
+</svg></div><div class="cap"><p>Platon kuvaa Faidroksessa sielua vaunuina. Jalo hevonen tottelee sanaa, uhmakas vetää kohti sitä, mitä se haluaa juuri nyt.</p><p>Ajajan tehtävä on saada ne vetämään samaan suuntaan. Sama kuva tunnetaan Katha-upanishadista.</p><p class="by">Vertauskuva: Platon, Faidros 246a–254e; Katha-upanishad 1.3.3–4 [7, 9].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a><a href="./#fi-l9" data-go="essay" data-at="ref/9">9</a></span><button type="button" data-go="essay" data-at="osa-1/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="2">Tiivistelmässä ›</button><span class="no">3 / 25</span></footer></section><section class="slide k-figure" id="fi-s4" data-n="4" data-illustrated="1"><div class="sk">II · Sielusta kaupunkiin · Vertauskuva</div><h2>Kaupunki on sielu isoin kirjaimin</h2><div class="fig"><div class="art" role="img" aria-label="Kaupunki on sielu isoin kirjaimin"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="pane" x="14" y="8" width="412" height="72" rx="10"/>
+  <rect class="pane" x="14" y="92" width="412" height="72" rx="10"/>
+  <rect class="pane" x="14" y="176" width="412" height="72" rx="10"/>
+  <circle class="core" cx="50" cy="44" r="22"/>
+  <circle class="t-in" cx="50" cy="128" r="22"/>
+  <circle class="t-am" cx="50" cy="212" r="22"/>
+  <path class="ar" d="M50 70 V102 M50 154 V186"/>
+  <text class="lb" x="86" y="34">Hallitsijat · järki</text><text class="sm" x="86" y="53">näkee kokonaisuuden ja asettaa maalin</text><text class="mt acc" x="86" y="72">PANKISSA: HALLITUS JA JOHTO</text>
+  <text class="lb" x="86" y="118">Vartijat · tahto</text><text class="sm" x="86" y="137">pitää suunnan</text><text class="mt" x="86" y="156">PANKISSA: KESKIJOHTO</text>
+  <text class="lb" x="86" y="202">Tuottajat · halut</text><text class="sm" x="86" y="221">vetävät kohti välitöntä</text><text class="mt amb" x="86" y="240">PANKISSA: LUOTONANTO, PALVELU, RISKIT</text>
+  <path class="hot" d="M380 70 V200"/>
+  <text class="sm red mid" x="220" y="272">Kerrosten väliin syntyy vuoto: johto toivoo yhtä ja palkitsee toista.</text>
+</svg></div><div class="cap"><p>Valtiossa sielulla on kolme osaa ja kaupungilla kolme säätyä: hallitsijat, vartijat ja tuottajat vastaavat järkeä, tahtoa ja haluja.</p><p>Yksilön ja yhteisön linjaus on sama rakenne kahdessa koossa. Pankissa sama hierarkia näkyy selvästi.</p><p class="by">Vertauskuva: Platon, Valtio II ja IV [7].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-2/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="2">Tiivistelmässä ›</button><span class="no">4 / 25</span></footer></section><section class="slide k-figure" id="fi-s5" data-n="5" data-illustrated="1"><div class="sk">III · Minne ajaja on menossa · Vertauskuva</div><h2>Jokaisen tason päämäärä on ylemmän väline</h2><div class="fig"><div class="art" role="img" aria-label="Jokaisen tason päämäärä on ylemmän väline"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="core" cx="40" cy="34" r="20"/>
+  <circle class="t-in" cx="40" cy="98" r="20"/>
+  <circle class="t-in" cx="40" cy="162" r="20"/>
+  <circle class="t-am" cx="40" cy="226" r="20"/>
+  <path class="ar" d="M40 204 V122 m-6 8 l6 -8 l6 8 M40 76 V58 m-6 8 l6 -8 l6 8 M40 140 V122"/>
+  <text class="lb" x="74" y="32">Valtiotaito</text><text class="sm" x="74" y="50">arkkitehtoninen taito</text>
+  <text class="lb" x="74" y="96">Sodanjohto</text><text class="sm" x="74" y="114">palvelee valtiotaitoa</text>
+  <text class="lb" x="74" y="160">Ratsastus</text><text class="sm" x="74" y="178">palvelee sodanjohtoa</text>
+  <text class="lb" x="74" y="224">Suitsien tekeminen</text><text class="sm" x="74" y="242">palvelee ratsastusta</text>
+  <rect class="pane" x="262" y="54" width="166" height="170" rx="10"/>
+  <text class="mt acc" x="278" y="84">ARKKITEHTI</text>
+  <text class="it acc" x="278" y="110" style="font-size:20px">tietää miksi</text>
+  <path class="ln" d="M278 132 H412"/>
+  <text class="mt" x="278" y="164">KÄSITYÖLÄINEN</text>
+  <text class="it" x="278" y="190" style="font-size:20px">tietää vain että</text>
+  <text class="sm mut" x="278" y="212">Metafysiikka I.1</text>
+</svg></div><div class="cap"><p>Aristoteles vastaa kysymykseen, mihin kaikki tähtää, ketjulla: suitset palvelevat ratsastusta, ratsastus sodanjohtoa ja sodanjohto valtiotaitoa.</p><p>Ylin taito on arkkitehtoninen. Arkkitehti tietää, miksi jokin tehdään, käsityöläinen vain, että se tehdään.</p><p class="by">Vertauskuva: Aristoteles, Nikomakhoksen etiikka I.1–2 ja Metafysiikka I.1 [8].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-3/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="3">Tiivistelmässä ›</button><span class="no">5 / 25</span></footer></section><section class="slide k-point" id="fi-s6" data-n="6"><div class="sk">III · Minne ajaja on menossa</div><h2>Kaksi kysymystä, jotka usein sekoitetaan</h2><ul><li>Kuka asettaa maalin? Arkkitehtonisen taidon kysymys: valta ja oikeutus.</li><li>Kuka linjaa reitin? Ohjauksen kysymys: miten maali käännetään kerros kerrallaan tekemiseksi.</li><li>Kreikan kieli piti nämä erillään: strategos johti sotajoukkoa, taktiikka asetti järjestyksen kentällä.</li><li>Valtiomies: arkkitehdin tieto arvioi ja käskee, se ei toteuta itse.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a><a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-3/4">Esseessä ›</button><button type="button" data-go="tldr" data-at="3">Tiivistelmässä ›</button><span class="no">6 / 25</span></footer></section><section class="slide k-figure" id="fi-s7" data-n="7" data-illustrated="1"><div class="sk">IV · Laiva: kenellä on oikeus ruoriin · Vertauskuva</div><h2>Platonin laiva</h2><div class="fig"><div class="art" role="img" aria-label="Platonin laiva"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ink" d="M226 54 V150"/>
+  <path class="inkf" d="M232 62 L296 138 H232 Z"/>
+  <path class="inkf" d="M220 72 L176 138 H220 Z"/>
+  <path class="inkf" d="M92 150 H352 L330 188 H116 Z"/>
+  <path class="ln" d="M20 206 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+  <circle class="t-pe" cx="124" cy="141" r="8"/><circle class="t-pe" cx="146" cy="141" r="8"/><circle class="t-pe" cx="314" cy="141" r="8"/>
+  <path class="hot" d="M132 128 C200 104 260 104 306 128"/>
+  <circle class="ink" cx="336" cy="134" r="10"/><path class="ink" d="M336 122 V146 M324 134 H348"/>
+  <circle class="core" cx="56" cy="60" r="16"/>
+  <path class="acl" d="M50 28 l6 -12 l6 12 l-12 -7 h12 z"/>
+  <text class="lb" x="82" y="56">Perämies</text>
+  <text class="it" x="82" y="76" style="font-size:16px">”tähtien tuijottaja”</text>
+  <text class="sm end" x="430" y="20">merimiehet riitelevät ruorista</text>
+  <text class="sm end" x="430" y="38">omistaja: vahva, kuuro, likinäköinen</text>
+  <rect class="pane" x="20" y="220" width="400" height="54" rx="10"/>
+  <text class="lb mid" x="220" y="243">Riita ei koske reittiä,</text>
+  <text class="sm mid" x="220" y="263">vaan sitä, kuka saa asettaa maalin.</text>
+</svg></div><div class="cap"><p>Laivan omistaja on vahva mutta hieman kuuro ja likinäköinen. Merimiehet riitelevät ruorista, eikä kukaan edes myönnä, että ohjaaminen on taito.</p><p>Todellista perämiestä, joka tuntee vuodenajat, tähdet ja tuulet, pidetään hyödyttömänä tähtien tuijottajana. Kukaan ei ole omasta mielestään väärässä, ja silti laiva ei mene minnekään.</p><p class="by">Vertauskuva: Platon, Valtio VI 488a–489a [7].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-4/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="4">Tiivistelmässä ›</button><span class="no">7 / 25</span></footer></section><section class="slide k-figure" id="fi-s8" data-n="8" data-illustrated="1"><div class="sk">V · Pankki isoin kirjaimin · Vertauskuva</div><h2>Johto toivoo yhtä ja palkitsee toista</h2><div class="fig"><div class="art" role="img" aria-label="Johto toivoo yhtä ja palkitsee toista"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="mt mid" x="220" y="22">VALTIO VIII · KONFUTSE · KERR 1975</text>
+  <circle class="t-te" cx="80" cy="84" r="38"/><text class="lb mid" x="80" y="94" style="font-size:30px">B</text>
+  <text class="mt mid teal" x="80" y="140">TOIVOTTU</text><text class="sm mid" x="80" y="158">hyveellisiä</text><text class="sm mid" x="80" y="174">kansalaisia</text>
+  <circle class="t-am" cx="360" cy="84" r="38"/><text class="lb mid" x="360" y="94" style="font-size:30px">A</text>
+  <text class="mt mid amb" x="360" y="140">PALKITTU</text><text class="sm mid" x="360" y="158">varallisuutta</text><text class="sm mid" x="360" y="174">ja rahaa</text>
+  <path class="hot" d="M118 96 C160 120 180 160 196 190"/>
+  <text class="lb mid mut" x="148" y="172" style="font-size:20px">?</text>
+  <path class="acl" d="M322 96 C280 120 260 160 246 192 m-8 -6 l8 6 l3 -9"/>
+  <circle class="core" cx="220" cy="214" r="30"/><text class="lb mid lw" x="220" y="223" style="font-size:26px">A</text>
+  <text class="lb mid" x="220" y="268">Organisaatio tottelee palkkiota</text>
+</svg></div><div class="cap"><p>Platon: mitä kaupungissa kunnioitetaan, sitä harjoitetaan. Jos kaupunki palkitsee varallisuutta, kansalaisista tulee rahan rakastajia, vaikka toivottiin hyveellisiä.</p><p>Konfutse: rangaistuksilla ohjattu kansa oppii välttelemään niitä mutta ei tunne häpeää. Kerr antoi saman havainnon nimen 1975.</p><p class="by">Vertauskuva: Platon, Valtio VIII; Konfutse, Keskustelut 2.3 [7, 9]; myöhempi nimeäjä Kerr 1975 [5].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a><a href="./#fi-l9" data-go="essay" data-at="ref/9">9</a><a href="./#fi-l5" data-go="essay" data-at="ref/5">5</a></span><button type="button" data-go="essay" data-at="osa-5/3">Esseessä ›</button><button type="button" data-go="tldr" data-at="5">Tiivistelmässä ›</button><span class="no">8 / 25</span></footer></section><section class="slide k-point" id="fi-s9" data-n="9"><div class="sk">V · Pankki isoin kirjaimin</div><h2>Laivalle nousee uusi miehistö</h2><ul><li>Hallitus ja johto asettavat strategian, keskijohto kääntää sen tavoitteiksi ja budjeteiksi, ja luotonanto, palvelu ja riskienhallinta tekevät päätökset.</li><li>Nyt alimpaan kerrokseen tulee tuhansia ohjelmistoagentteja, jotka päättävät nopeammin kuin kukaan ehtii seurata.</li><li>Ne tottelevat sitä, mitä niille kirjoitetaan, eivät sitä, mitä johto toivoi.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="osa-5/4">Esseessä ›</button><button type="button" data-go="tldr" data-at="5">Tiivistelmässä ›</button><span class="no">9 / 25</span></footer></section><section class="slide k-point" id="fi-s10" data-n="10"><div class="sk">VI · Kun toive toteutuu väärin</div><h2>Toive toteutuu täsmälleen</h2><ul><li>Midas toivoo, että kaikki, mihin hän koskee, muuttuu kullaksi. Leipäkin muuttuu kullaksi hänen kädessään.</li><li>Goethen taikurin oppipoika: luuta kantaa vettä eikä lopeta, koska pysäyttävä sana on unohtunut.</li><li>Aristoteles, Politiikka: jos työkalu tekisi työnsä käskystä, mestari ei tarvitsisi apulaisia.</li><li>Kone, joka tekee työnsä itse, on vanha unelma. Linjausongelma on sen varjo.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l9" data-go="essay" data-at="ref/9">9</a><a href="./#fi-l10" data-go="essay" data-at="ref/10">10</a><a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-6/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="6">Tiivistelmässä ›</button><span class="no">10 / 25</span></footer></section><section class="slide k-point" id="fi-s11" data-n="11"><div class="sk">VII · Mistä tietää, että linjaus pitää</div><h2>Linjaus on aina asteittaista</h2><ul><li>Maali ilmaistaan käsitteillä: hyvä, oikeudenmukainen, kannattava, turvallinen. Filebos: ne sallivat enemmän ja vähemmän.</li><li>Oresme piirsi laadun asteen kuvioksi; Leibniz ja Euler antoivat funktiolle nimen ja määritelmän.</li><li>Käsite on funktio, joka ottaa asian ja palauttaa asteen.</li><li>Ajajan tehtävä on nähdä jatkuvasti, kuinka paljon hevoset poikkeavat, ja korjata suuntaa. Augustinus: ordo amoris.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l7" data-go="essay" data-at="ref/7">7</a><a href="./#fi-l10" data-go="essay" data-at="ref/10">10</a><a href="./#fi-l9" data-go="essay" data-at="ref/9">9</a></span><button type="button" data-go="essay" data-at="osa-7/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="6">Tiivistelmässä ›</button><span class="no">11 / 25</span></footer></section><section class="slide k-figure" id="fi-s12" data-n="12" data-illustrated="1"><div class="sk">VIII · OKR: tavoitteen asettamisen viitekehys · Kuva</div><h2>Viitekehykset aikajanalla</h2><div class="fig"><div class="art" role="img" aria-label="Viitekehykset aikajanalla"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ln" d="M100 22 V250"/>
+  <text class="mt end" x="88" y="32">1954</text><circle class="nd" cx="100" cy="28" r="7"/><text class="lb" x="116" y="32">Drucker: tavoitejohtaminen</text><text class="sm mut" x="116" y="49">The Practice of Management</text>
+  <text class="mt end" x="88" y="72">1981</text><circle class="nd" cx="100" cy="68" r="7"/><text class="lb" x="116" y="72">SMART-tavoitteet</text><text class="sm mut" x="116" y="89">Doran</text>
+  <text class="mt end acc" x="88" y="112">1983</text><circle class="core" cx="100" cy="108" r="8"/><text class="lb acc" x="116" y="112">Grove: OKR Intelillä</text><text class="sm mut" x="116" y="129">High Output Management</text>
+  <text class="mt end" x="88" y="152">1990</text><circle class="nd" cx="100" cy="148" r="7"/><text class="lb" x="116" y="152">Tavoiteteoria</text><text class="sm mut" x="116" y="169">Locke &amp; Latham</text>
+  <text class="mt end" x="88" y="192">1992</text><circle class="nd" cx="100" cy="188" r="7"/><text class="lb" x="116" y="192">Balanced Scorecard</text><text class="sm mut" x="116" y="209">Kaplan &amp; Norton</text>
+  <text class="mt end acc" x="88" y="232">1999/2018</text><circle class="core" cx="100" cy="228" r="8"/><text class="lb acc" x="116" y="232">OKR Googleen; kirja</text><text class="sm mut" x="116" y="249">Doerr: Measure What Matters</text>
+</svg></div><div class="cap"><p>Nykyorganisaatiossa maali asetetaan yleensä viitekehyksellä. Drucker esitti tavoitejohtamisen 1954.</p><p>Andrew Grove rakensi OKR:n Druckerin päälle Intelillä, ja John Doerr toi menetelmän Googleen 1999.</p><p class="by">Lähteet: alaviite 1 [1].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l1" data-go="essay" data-at="ref/1">1</a></span><button type="button" data-go="essay" data-at="osa-8/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="7">Tiivistelmässä ›</button><span class="no">12 / 25</span></footer></section><section class="slide k-figure" id="fi-s13" data-n="13" data-illustrated="1"><div class="sk">VIII · OKR: tavoitteen asettamisen viitekehys · Kuva</div><h2>OKR ja sen heikko kohta</h2><div class="fig"><div class="art" role="img" aria-label="OKR ja sen heikko kohta"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="core" x="130" y="10" width="180" height="48" rx="24"/>
+  <text class="lb mid lw" x="220" y="31">Objective</text><text class="sm mid lw2" x="220" y="49">laadullinen suunta</text>
+  <path class="ln" d="M220 58 L80 100 M220 58 V100 M220 58 L360 100 M80 146 V176 M220 146 V176 M360 146 V176"/>
+  <rect class="hot" x="10" y="92" width="420" height="62" rx="12"/>
+  <rect class="t-am" x="22" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="80" y="120">Key Result 1</text><text class="sm mid" x="80" y="137">mitattava tulos</text>
+  <rect class="t-am" x="162" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="220" y="120">Key Result 2</text><text class="sm mid" x="220" y="137">mitattava tulos</text>
+  <rect class="t-am" x="302" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="360" y="120">Key Result 3</text><text class="sm mid" x="360" y="137">mitattava tulos</text>
+  <rect class="nd" x="30" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="80" y="198">toimenpiteet</text>
+  <rect class="nd" x="170" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="220" y="198">toimenpiteet</text>
+  <rect class="nd" x="310" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="360" y="198">toimenpiteet</text>
+  <text class="sm red mid" x="220" y="240">Heikko kohta: Key Resultista tulee itse tavoite.</text>
+  <text class="mt mid" x="220" y="268">SAMA RAKENNE KUIN ARISTOTELEEN KETJU</text>
+</svg></div><div class="cap"><p>OKR:ssä Objective on laadullinen suunta, jokaisella on muutama Key Result, ja niiden alla ovat toimenpiteet.</p><p>Rakenne on sama kuin Aristoteleen ketju: ylempi päämäärä, alempi väline.</p><p class="by">Lähteet: alaviite 1 [1].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l1" data-go="essay" data-at="ref/1">1</a><a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-8/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="7">Tiivistelmässä ›</button><span class="no">13 / 25</span></footer></section><section class="slide k-figure" id="fi-s14" data-n="14" data-illustrated="1"><div class="sk">VIII · OKR: tavoitteen asettamisen viitekehys · Vertauskuva</div><h2>Stoalaisten jousiampuja</h2><div class="fig"><div class="art" role="img" aria-label="Stoalaisten jousiampuja"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="inkf" cx="34" cy="70" r="9"/>
+  <path class="inkf" d="M22 122 C22 96 26 84 34 84 C42 84 46 96 46 122 Z"/>
+  <path class="ink" d="M44 92 L70 104"/>
+  <path class="ink" stroke-width="2.6" d="M70 50 C100 76 100 132 70 158"/>
+  <path class="ink" d="M70 50 L58 104 L70 158"/>
+  <path class="acl" d="M58 104 H300 m-8 -6 l8 6 l-8 6"/>
+  <circle class="t-pe" cx="350" cy="104" r="62"/>
+  <circle class="nd" cx="350" cy="104" r="44"/>
+  <circle class="t-pe" cx="350" cy="104" r="26"/>
+  <circle class="core" cx="350" cy="104" r="10"/>
+  <text class="sm mid" x="46" y="186">jousiampuja</text>
+  <text class="sm mid" x="350" y="186">maalitaulu</text>
+  <rect class="pane" x="8" y="198" width="216" height="76" rx="10"/>
+  <text class="mt teal" x="20" y="220">TELOS</text><text class="lb" x="20" y="242">= Objective</text><text class="sm" x="20" y="262" style="font-size:12.5px">tehdä kaikki taitonsa mukaan</text>
+  <rect class="pane" x="232" y="198" width="200" height="76" rx="10"/>
+  <text class="mt amb" x="246" y="220">SKOPOS</text><text class="lb" x="246" y="242">= Key Result</text><text class="sm" x="246" y="262" style="font-size:12.5px">kohde, johon tähdätään</text>
+</svg></div><div class="cap"><p>Ciceron De Finibuksessa ampujan päämäärä, telos, on tehdä kaikki taitonsa mukaan osuakseen, ja maalitaulu, skopos, on kohde. OKR:ssä telos on Objective ja skopos Key Result.</p><p>Kuva sisältää varoituksen: jos osumasta tulee itse päämäärä, ampuja alkaa muokata maalitaulua.</p><p class="by">Vertauskuva: Cicero, De Finibus III [2]. Rinnastus OKR:ään on esseen oma.</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l2" data-go="essay" data-at="ref/2">2</a></span><button type="button" data-go="essay" data-at="osa-8/3">Esseessä ›</button><button type="button" data-go="tldr" data-at="7">Tiivistelmässä ›</button><span class="no">14 / 25</span></footer></section><section class="slide k-figure" id="fi-s15" data-n="15" data-illustrated="1"><div class="sk">VIII · OKR: tavoitteen asettamisen viitekehys · Kuva</div><h2>Kun mitasta tulee tavoite</h2><div class="fig"><div class="art" role="img" aria-label="Kun mitasta tulee tavoite"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ar" d="M40 230 H420 m-8 -6 l8 6 l-8 6 M40 230 V20 m-6 8 l6 -8 l6 8"/>
+  <path d="M40 206 C130 180 230 110 410 46" fill="none" stroke="#b86e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M40 176 C120 110 190 96 240 104 C300 116 350 176 410 214" fill="none" stroke="#1f6f8b" stroke-width="3.5" stroke-linecap="round"/>
+  <text class="lb amb end" x="410" y="36">mittarin lukema</text>
+  <text class="lb teal" x="104" y="84">todellinen tavoite</text>
+  <text class="sm mut mid" x="230" y="252">paine mittariin →</text>
+  <text class="mt mid" x="230" y="274">KUVAANNOLLINEN, EI MITATTU</text>
+</svg></div><div class="cap"><p>Goodhartin laki: kun mitasta tulee tavoite, se lakkaa olemasta hyvä mitta.</p><p>Kaavio on kuvaannollinen: lukema nousee, vaikka se, mitä lukeman piti mitata, heikkenee.</p><p class="by">Goodhart 1975, Strathern 1997, Campbell 1979 [3].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l3" data-go="essay" data-at="ref/3">3</a></span><button type="button" data-go="essay" data-at="osa-8/4">Esseessä ›</button><button type="button" data-go="tldr" data-at="7">Tiivistelmässä ›</button><span class="no">15 / 25</span></footer></section><section class="slide k-figure" id="fi-s16" data-n="16" data-illustrated="1"><div class="sk">IX · Piilotettu palkkiokanava · Vertauskuva</div><h2>Taidon oma päämäärä ja palkkataito</h2><div class="fig"><div class="art" role="img" aria-label="Taidon oma päämäärä ja palkkataito"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="nd" cx="220" cy="40" r="30"/><text class="lb mid" x="220" y="45">Taito</text>
+  <text class="sm mut" x="258" y="45">esimerkiksi lääkärin</text>
+  <path class="ln" d="M196 58 L112 112 M244 58 L328 112"/>
+  <circle class="t-te" cx="100" cy="138" r="30"/>
+  <text class="lb mid" x="100" y="190">Oma päämäärä</text><text class="sm mid" x="100" y="208">lääkäri parantaa</text>
+  <circle class="t-am" cx="340" cy="138" r="30"/>
+  <text class="mt mid amb" x="340" y="143">MISTHŌTIKĒ</text>
+  <text class="lb mid" x="340" y="190">Palkkataito</text><text class="sm mid" x="340" y="208">tuo palkan</text>
+  <path class="hot" d="M340 214 V236"/>
+  <rect class="pane" x="120" y="236" width="300" height="40" rx="10"/>
+  <text class="lb red" x="134" y="254" style="font-size:14px">Krematistiikka</text>
+  <text class="sm" x="134" y="270">jokainen taito käännetään rahaksi</text>
+</svg></div><div class="cap"><p>Valtion ensimmäisessä kirjassa jokaisella taidolla on oma hyötynsä: lääkäri parantaa, laivuri ohjaa. Palkkaa tuo eri taito, palkkataito, joka kulkee kaikkien muiden mukana.</p><p>Aristoteles menee pidemmälle: kun rahanhankinta ottaa vallan, jokainen taito käännetään rahaksi.</p><p class="by">Vertauskuva: Platon, Valtio I 346; Aristoteles, Politiikka I, 1258a [4].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l4" data-go="essay" data-at="ref/4">4</a></span><button type="button" data-go="essay" data-at="osa-9/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="8">Tiivistelmässä ›</button><span class="no">16 / 25</span></footer></section><section class="slide k-figure" id="fi-s17" data-n="17" data-illustrated="1"><div class="sk">IX · Piilotettu palkkiokanava · Kuva</div><h2>Kaksi kanavaa</h2><div class="fig"><div class="art" role="img" aria-label="Kaksi kanavaa"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="t-te" cx="64" cy="64" r="40"/><text class="lb mid" x="64" y="72" style="font-size:24px">J_d</text>
+  <text class="lb" x="10" y="130">Julistettu tavoite</text><text class="sm" x="10" y="148">OKR, strategia, kalvot</text>
+  <circle class="t-am" cx="376" cy="64" r="40"/><text class="lb mid" x="376" y="72" style="font-size:24px">R</text>
+  <text class="lb end" x="430" y="130">Todellinen palkkio</text><text class="sm end" x="430" y="148">palkka, bonus, mittarit</text>
+  <path d="M110 80 C150 110 180 150 196 186" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <path d="M330 80 C290 110 262 150 248 186" fill="none" stroke="#b86e0b" stroke-width="8" stroke-linecap="round"/>
+  <text class="sm teal" x="166" y="102">ohut</text>
+  <text class="lb amb end" x="276" y="102">paksu</text>
+  <circle class="core" cx="222" cy="214" r="30"/><text class="lb mid lw" x="222" y="222" style="font-size:22px">a</text>
+  <text class="sm mid" x="222" y="268">toiminta: mihin aika oikeasti menee</text>
+</svg></div><div class="cap"><p>Palkkiokanava on piilotettu, koska se ei esiinny tavoitelistoilla: kukaan ei kirjoita OKR:ään ”haluan korkeamman palkan”.</p><p>Se on silti mukana joka kerta, kun ihminen valitsee, mihin aikansa käyttää.</p><p class="by">Kerr 1975 [5].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l5" data-go="essay" data-at="ref/5">5</a></span><button type="button" data-go="essay" data-at="osa-9/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="8">Tiivistelmässä ›</button><span class="no">17 / 25</span></footer></section><section class="slide k-point" id="fi-s18" data-n="18"><div class="sk">X · Julistettu tavoite J_d ja todellinen palkkio R</div><h2>Aikajaon määrää r, ei w</h2><ul><li>Ihmisellä on aikaa T ja n työlajia; aikajako a, Σaᵢ ≤ T.</li><li>Julistettu tavoite J_d(a) = w · a; todellinen palkkio R(a) = r · a.</li><li>Jos ihminen valitsee palkkionsa mukaan, a* = argmax R(a): koko aika menee työlajiin, jonka rᵢ on suurin.</li><li>Tavoitetyökalu, joka muuttaa vain w:n näkyvyyttä mutta ei r:ää, ei muuta aikajakoa.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l6" data-go="essay" data-at="ref/6">6</a></span><button type="button" data-go="essay" data-at="osa-10/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="9">Tiivistelmässä ›</button><span class="no">18 / 25</span></footer></section><section class="slide k-figure" id="fi-s19" data-n="19" data-illustrated="1"><div class="sk">X · Julistettu tavoite J_d ja todellinen palkkio R · Kuva</div><h2>Sama työ, eri painot</h2><div class="fig"><div class="art" role="img" aria-label="Sama työ, eri painot"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="lb" x="10" y="38">Asiakastyö</text>
+  <rect x="150" y="24" width="36" height="16" fill="#1f6f8b"/><text class="sm teal" x="194" y="37">w = 0,15</text>
+  <rect x="150" y="44" width="240" height="16" fill="#b86e0b"/><text class="sm lw" x="160" y="57">r = 1</text>
+  <text class="lb" x="10" y="102">OKR-työ</text>
+  <rect x="150" y="88" width="156" height="16" fill="#1f6f8b"/><text class="sm teal" x="314" y="101">w = 0,65</text>
+  <rect x="150" y="108" width="2" height="16" fill="#b86e0b"/><text class="sm amb" x="160" y="121">r = 0</text>
+  <text class="lb" x="10" y="166">Muu työ</text>
+  <rect x="150" y="152" width="48" height="16" fill="#1f6f8b"/><text class="sm teal" x="206" y="165">w = 0,20</text>
+  <rect x="150" y="172" width="2" height="16" fill="#b86e0b"/><text class="sm amb" x="160" y="185">r = 0</text>
+  <rect class="pane" x="10" y="204" width="420" height="70" rx="10"/>
+  <text class="mt acc" x="24" y="226">a* = ARGMAX R(a), Σaᵢ ≤ T</text>
+  <text class="sm" x="24" y="246">⇒ kaikki aika asiakastyöhön: J_d(a*) = 0,15 T.</text>
+  <text class="sm" x="24" y="264">OKR-työhön 0 h, vaikka sen paino w on 0,65.</text>
+</svg></div><div class="cap"><p>Kolme työlajia: tavoitteisiin kirjatut painot w ja palkkion painot r. Luvut ovat havainnollistavia.</p><p>Jos tavoite kytketään palkkioon kertoimella λ, uusi palkkio on r + λw. Holmström ja Milgrom osoittivat, että mitattavan tehtävän palkitseminen syrjäyttää mittaamattoman.</p><p class="by">Malli: esseen oma; monitehtävämalli Holmström ja Milgrom 1991 [6].</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l6" data-go="essay" data-at="ref/6">6</a></span><button type="button" data-go="essay" data-at="osa-10/4">Esseessä ›</button><button type="button" data-go="tldr" data-at="9">Tiivistelmässä ›</button><span class="no">19 / 25</span></footer></section><section class="slide k-figure" id="fi-s20" data-n="20" data-illustrated="1"><div class="sk">XI · Esimerkki: kuvitteellinen yritys · Kuva</div><h2>Työkalu muutti näkyvyyttä, ei palkkiota</h2><div class="fig"><div class="art" role="img" aria-label="Työkalu muutti näkyvyyttä, ei palkkiota"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="sm mut" x="20" y="22">Kuukausi 160 h. Havainnollistavat luvut, ei mitattua dataa.</text>
+  <text class="lb" x="20" y="54">Ennen OKR-työkalua</text>
+  <rect x="20" y="64" width="320" height="38" fill="#b86e0b"/><rect x="340" y="64" width="80" height="38" fill="#9aa1ad"/>
+  <text class="sm lw mid" x="180" y="88">asiakastyö 128 h</text><text class="sm lw mid" x="380" y="88">muu 32 h</text>
+  <text class="lb" x="20" y="136">OKR-työkalun jälkeen</text>
+  <rect x="20" y="146" width="320" height="38" fill="#b86e0b"/><rect x="340" y="146" width="75" height="38" fill="#9aa1ad"/><rect x="415" y="146" width="5" height="38" fill="#1f6f8b"/>
+  <text class="sm lw mid" x="180" y="170">asiakastyö 128 h</text><text class="sm lw mid" x="377" y="170">30 h</text>
+  <path class="ar" d="M417 188 V200"/>
+  <text class="sm teal end" x="420" y="214">OKR-merkinnät noin 2 h</text>
+  <rect class="pane" x="20" y="224" width="400" height="50" rx="10"/>
+  <text class="lb" x="34" y="245" style="font-size:14px">Ainoa maksettu tavoite: asiakastyön tunnit</text>
+  <text class="sm" x="34" y="264" style="font-size:12.5px">Palkka ja bonus riippuvat niistä, OKR:ssä ne eivät näy.</text>
+</svg></div><div class="cap"><p>Kuvitellaan yritys, joka ottaa käyttöön OKR-työkalun. Muutaman kuukauden jälkeen havaitaan, että työkalu ei muuttanut tekemistä.</p><p>Asiakastyön tunnit eivät näy OKR:ssä ja ovat ainoa maksettu tavoite: r = (1, 0, 0).</p><p class="by">Esimerkki on kuvitteellinen, ja sen luvut ovat havainnollistavia.</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="osa-11/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="10">Tiivistelmässä ›</button><span class="no">20 / 25</span></footer></section><section class="slide k-point" id="fi-s21" data-n="21"><div class="sk">XII · Arkkitehtoninen kerros koneelle</div><h2>Syy kirjoitetaan sinne, mistä kone sen voi lukea</h2><ul><li>Yksilölle sisäinen ääni riittää, koska ajaja ja hevoset ovat samassa ruumiissa. Organisaatiossa ei riitä.</li><li>Kone, joka ei kerro syytä, on Aristoteleen käsityöläinen.</li><li>HADA-arkkitehtuurin kolme kerrosta ovat strategia, johdon ohjaus ja operatiivinen ohjaus, eli Aristoteleen ketju.</li><li>Arkkitehtuuri ei poista ajajaa. Se antaa ajajalle välineen nähdä, mihin jokainen hevonen vetää.</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><span class="refs">Lähteet<a href="./#fi-l8" data-go="essay" data-at="ref/8">8</a><a href="./#fi-l11" data-go="essay" data-at="ref/11">11</a></span><button type="button" data-go="essay" data-at="osa-12/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="11">Tiivistelmässä ›</button><span class="no">21 / 25</span></footer></section><section class="slide k-figure" id="fi-s22" data-n="22" data-illustrated="1"><div class="sk">XIII · Diagnoosi · Kuva</div><h2>Diagnoosi</h2><div class="fig"><div class="art" role="img" aria-label="Diagnoosi"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="pane" x="12" y="12" width="290" height="256" rx="14"/>
+  <text class="mt acc" x="28" y="36">IHMISORGANISAATIO</text>
+  <rect class="t-te" x="40" y="50" width="234" height="48" rx="10"/><text class="lb mid" x="157" y="71">Julistettu tavoite J_d</text><text class="sm mid" x="157" y="89">OKR, strategia</text>
+  <rect class="t-am" x="40" y="186" width="234" height="48" rx="10"/><text class="lb mid" x="157" y="207">Piilotettu palkkiokanava R</text><text class="sm mid" x="157" y="225">palkka, asema, ura</text>
+  <path d="M157 100 V126" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <path d="M157 184 V158" fill="none" stroke="#b86e0b" stroke-width="7" stroke-linecap="round"/>
+  <circle class="core" cx="157" cy="142" r="14"/>
+  <text class="sm" x="180" y="147">toiminta</text>
+  <text class="sm mid mut" x="157" y="256">kulkevat aina rinnakkain</text>
+  <rect x="318" y="70" width="112" height="140" rx="12" fill="none" stroke="#9aa1ad" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <text class="lb mid mut" x="374" y="120">Agentti-</text><text class="lb mid mut" x="374" y="138">organisaatiot</text>
+  <text class="sm mid mut" x="374" y="166">rajattu</text><text class="sm mid mut" x="374" y="182">ulkopuolelle</text>
+</svg></div><div class="cap"><p>Väite on olemassaoloväite: palkkiokanava on jokaisessa ihmisorganisaatiossa, koska ihmiset elävät palkasta ja asemasta.</p><p>Kanava voittaa, kun kanavat osoittavat eri suuntiin eikä sisäinen motivaatio riitä kantamaan eroa. Agenttiorganisaatiot on rajattu tämän diagnoosin ulkopuolelle.</p><p class="by">Essee päättyy diagnoosiin, ei ratkaisuun.</p></div></div><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="osa-13/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="12">Tiivistelmässä ›</button><span class="no">22 / 25</span></footer></section><section class="slide k-quote" id="fi-s23" data-n="23"><h2>Kaikissa mahdollisissa ihmisorganisaatioissa julistetun tavoitteen rinnalla kulkee piilotettu palkkiokanava, joka ohjaa toimintaa.</h2><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="osa-13/2">Esseessä ›</button><button type="button" data-go="tldr" data-at="12">Tiivistelmässä ›</button><span class="no">23 / 25</span></footer></section><section class="slide k-point" id="fi-s24" data-n="24"><div class="sk">XIV · Indeksi: myöhemmät uudelleennimeäjät</div><h2>Viittaus alkuperäiseen, uusi nimi indeksiin</h2><table><thead><tr><th>Alkuperäinen havainto</th><th>Myöhempi nimeäjä</th></tr></thead><tbody><tr><td>Platon, Valtio VIII; Konfutse 2.3</td><td>Kerr 1975</td></tr><tr><td>Aristoteles, Nikomakhoksen etiikka I.1–2</td><td>Anthony 1965</td></tr><tr><td>Platon, Filebos; Oresme, Leibniz, Euler</td><td>Zadeh 1965</td></tr><tr><td>Midas, oppipoika; Aristoteles, Politiikka I.4</td><td>Wiener 1960</td></tr><tr><td>Platon, Valtio IV</td><td>Drucker 1954</td></tr><tr><td>Aristoteles; Leibniz ja Euler</td><td>Frege 1891</td></tr></tbody></table><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="osa-14/1">Esseessä ›</button><span class="no">24 / 25</span></footer></section><section class="slide k-sources" id="fi-s25" data-n="25"><div class="sk">Lähteet</div><h2>11 lähdettä esseen lopussa</h2><ul><li>Platon: Faidros, Valtio, Valtiomies, Filebos · Aristoteles: Nikomakhoksen etiikka, Metafysiikka, Politiikka</li><li>Konfutse · Katha-upanishad · Augustinus · Ovidius · Cicero · Oresme · Euler · Goethe</li><li>Drucker · Doran · Locke &amp; Latham · Kaplan &amp; Norton · Grove · Doerr · Goodhart · Campbell · Kerr · Holmström &amp; Milgrom</li></ul><footer class="sf"><span class="tt">Ajaja, hevoset ja kone</span><button type="button" data-go="essay" data-at="lahteet">Esseessä ›</button><span class="no">25 / 25</span></footer></section></div>
+<div class="deck" lang="en" data-lang="en"><section class="slide k-title" id="en-s1" data-n="1"><div class="sk">Essay · Tapio Pitkäranta · 14.12.2026</div><h1>The Charioteer, the Horses and the Machine</h1><ul><li>Setting the goal and aligning the route</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="top">In the essay ›</button><span class="no">1 / 25</span></footer></section><section class="slide k-claim" id="en-s2" data-n="2"><div class="sk">Question</div><h2>Who sets the goal and who aligns the route?</h2><ul><li>The previous essay asked where direction comes from: we often know it before we can justify it.</li><li>This essay asks the next question: once there is a direction, who sets the goal and who aligns the route to it?</li><li>The question begins inside one person&#x27;s head and ends in a bank where thousands of agents make decisions.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="top">In the essay ›</button><button type="button" data-go="tldr" data-at="1">In the summary ›</button><span class="no">2 / 25</span></footer></section><section class="slide k-figure" id="en-s3" data-n="3" data-illustrated="1"><div class="sk">I · The charioteer and two horses · Metaphor</div><h2>The charioteer and two winged horses</h2><div class="fig"><div class="art" role="img" aria-label="The charioteer and two winged horses"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="mt" x="20" y="28">PHAEDRUS</text>
+  <rect class="bg" x="52" y="132" width="96" height="44" rx="8"/>
+  <circle class="inkf" cx="80" cy="196" r="24"/><path class="ink" d="M80 172 V220 M56 196 H104 M63 179 L97 213 M97 179 L63 213"/>
+  <circle class="core" cx="100" cy="96" r="32"/>
+  <text class="lb mid lw" x="100" y="101">Charioteer</text>
+  <text class="sm mid" x="100" y="246">sees the whole</text>
+  <path class="ln" d="M130 88 L262 76 M130 104 L262 188"/>
+  <circle class="t-mi" cx="296" cy="76" r="32"/><text class="lb mid" x="296" y="81">Noble</text>
+  <text class="sm mid" x="296" y="128">obeys the word</text>
+  <circle class="t-pe" cx="296" cy="192" r="32"/><text class="lb mid" x="296" y="197">Unruly</text>
+  <text class="sm mid" x="296" y="244">pulls towards desire</text>
+  <path class="acl" d="M330 76 H420 m-8 -6 l8 6 l-8 6"/>
+  <path class="hot" d="M330 198 C370 206 392 226 408 252"/>
+  <path class="ar" d="M400 246 l8 6 l1 -10"/>
+  <text class="it acc end" x="430" y="60" style="font-size:18px">goal</text>
+</svg></div><div class="cap"><p>In the Phaedrus, Plato pictures the soul as a chariot. The noble horse obeys the word; the unruly one pulls towards whatever it wants right now.</p><p>The charioteer&#x27;s task is to make them pull in the same direction. The same image is known from the Katha Upanishad.</p><p class="by">Metaphor: Plato, Phaedrus 246a–254e; Katha Upanishad 1.3.3–4 [7, 9].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a><a href="./#en-l9" data-go="essay" data-at="ref/9">9</a></span><button type="button" data-go="essay" data-at="osa-1/1">In the essay ›</button><button type="button" data-go="tldr" data-at="2">In the summary ›</button><span class="no">3 / 25</span></footer></section><section class="slide k-figure" id="en-s4" data-n="4" data-illustrated="1"><div class="sk">II · From the soul to the city · Metaphor</div><h2>The city is the soul in large letters</h2><div class="fig"><div class="art" role="img" aria-label="The city is the soul in large letters"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="pane" x="14" y="8" width="412" height="72" rx="10"/>
+  <rect class="pane" x="14" y="92" width="412" height="72" rx="10"/>
+  <rect class="pane" x="14" y="176" width="412" height="72" rx="10"/>
+  <circle class="core" cx="50" cy="44" r="22"/>
+  <circle class="t-in" cx="50" cy="128" r="22"/>
+  <circle class="t-am" cx="50" cy="212" r="22"/>
+  <path class="ar" d="M50 70 V102 M50 154 V186"/>
+  <text class="lb" x="86" y="34">Rulers · reason</text><text class="sm" x="86" y="53">sees the whole and sets the goal</text><text class="mt acc" x="86" y="72">IN A BANK: BOARD AND EXECUTIVES</text>
+  <text class="lb" x="86" y="118">Guardians · spirit</text><text class="sm" x="86" y="137">holds the course</text><text class="mt" x="86" y="156">IN A BANK: MIDDLE MANAGEMENT</text>
+  <text class="lb" x="86" y="202">Producers · appetites</text><text class="sm" x="86" y="221">pull towards the immediate</text><text class="mt amb" x="86" y="240">IN A BANK: LENDING, SERVICE, RISK</text>
+  <path class="hot" d="M380 70 V200"/>
+  <text class="sm red mid" x="220" y="272">Leak between the layers: hoping for one thing, rewarding another.</text>
+</svg></div><div class="cap"><p>In the Republic the soul has three parts and the city three classes: rulers, guardians and producers correspond to reason, spirit and the appetites.</p><p>The alignment of the individual and of the community is the same structure in two sizes. In a bank the same hierarchy is plain to see.</p><p class="by">Metaphor: Plato, Republic II and IV [7].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-2/2">In the essay ›</button><button type="button" data-go="tldr" data-at="2">In the summary ›</button><span class="no">4 / 25</span></footer></section><section class="slide k-figure" id="en-s5" data-n="5" data-illustrated="1"><div class="sk">III · Where is the charioteer going · Metaphor</div><h2>The end of each level is a means for the one above</h2><div class="fig"><div class="art" role="img" aria-label="The end of each level is a means for the one above"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="core" cx="40" cy="34" r="20"/>
+  <circle class="t-in" cx="40" cy="98" r="20"/>
+  <circle class="t-in" cx="40" cy="162" r="20"/>
+  <circle class="t-am" cx="40" cy="226" r="20"/>
+  <path class="ar" d="M40 204 V122 m-6 8 l6 -8 l6 8 M40 76 V58 m-6 8 l6 -8 l6 8 M40 140 V122"/>
+  <text class="lb" x="74" y="32">Statecraft</text><text class="sm" x="74" y="50">the architectonic art</text>
+  <text class="lb" x="74" y="96">Generalship</text><text class="sm" x="74" y="114">serves statecraft</text>
+  <text class="lb" x="74" y="160">Horsemanship</text><text class="sm" x="74" y="178">serves generalship</text>
+  <text class="lb" x="74" y="224">Bridle-making</text><text class="sm" x="74" y="242">serves horsemanship</text>
+  <rect class="pane" x="262" y="54" width="166" height="170" rx="10"/>
+  <text class="mt acc" x="278" y="84">ARCHITECT</text>
+  <text class="it acc" x="278" y="110" style="font-size:20px">knows why</text>
+  <path class="ln" d="M278 132 H412"/>
+  <text class="mt" x="278" y="164">MANUAL WORKER</text>
+  <text class="it" x="278" y="190" style="font-size:20px">knows only that</text>
+  <text class="sm mut" x="278" y="212">Metaphysics I.1</text>
+</svg></div><div class="cap"><p>Aristotle answers the question of what everything aims at with a chain: bridles serve horsemanship, horsemanship serves generalship, and generalship serves statecraft.</p><p>The highest art is architectonic. The architect knows why something is done, the manual worker only that it is done.</p><p class="by">Metaphor: Aristotle, Nicomachean Ethics I.1–2 and Metaphysics I.1 [8].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-3/1">In the essay ›</button><button type="button" data-go="tldr" data-at="3">In the summary ›</button><span class="no">5 / 25</span></footer></section><section class="slide k-point" id="en-s6" data-n="6"><div class="sk">III · Where is the charioteer going</div><h2>Two questions that are often confused</h2><ul><li>Who sets the goal? A question of the architectonic art: power and legitimacy.</li><li>Who aligns the route? A question of control: how the goal is turned, layer by layer, into doing.</li><li>The Greek language kept these apart: the strategos led the army, tactics set the order on the field.</li><li>Statesman: the architect&#x27;s knowledge judges and commands; it does not carry things out itself.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a><a href="./#en-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-3/4">In the essay ›</button><button type="button" data-go="tldr" data-at="3">In the summary ›</button><span class="no">6 / 25</span></footer></section><section class="slide k-figure" id="en-s7" data-n="7" data-illustrated="1"><div class="sk">IV · The ship: who has the right to the helm · Metaphor</div><h2>Plato&#x27;s ship</h2><div class="fig"><div class="art" role="img" aria-label="Plato&#x27;s ship"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ink" d="M226 54 V150"/>
+  <path class="inkf" d="M232 62 L296 138 H232 Z"/>
+  <path class="inkf" d="M220 72 L176 138 H220 Z"/>
+  <path class="inkf" d="M92 150 H352 L330 188 H116 Z"/>
+  <path class="ln" d="M20 206 q20 -10 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/>
+  <circle class="t-pe" cx="124" cy="141" r="8"/><circle class="t-pe" cx="146" cy="141" r="8"/><circle class="t-pe" cx="314" cy="141" r="8"/>
+  <path class="hot" d="M132 128 C200 104 260 104 306 128"/>
+  <circle class="ink" cx="336" cy="134" r="10"/><path class="ink" d="M336 122 V146 M324 134 H348"/>
+  <circle class="core" cx="56" cy="60" r="16"/>
+  <path class="acl" d="M50 28 l6 -12 l6 12 l-12 -7 h12 z"/>
+  <text class="lb" x="82" y="56">Navigator</text>
+  <text class="it" x="82" y="76" style="font-size:16px">“a stargazer”</text>
+  <text class="sm end" x="430" y="20">sailors quarrel over the helm</text>
+  <text class="sm end" x="430" y="38">owner: strong, deaf, short-sighted</text>
+  <rect class="pane" x="20" y="220" width="400" height="54" rx="10"/>
+  <text class="lb mid" x="220" y="243">The quarrel is not about the route,</text>
+  <text class="sm mid" x="220" y="263">but about who may set the goal.</text>
+</svg></div><div class="cap"><p>The shipowner is strong but a little deaf and short-sighted. The sailors quarrel over the helm, and no one even admits that steering is an art.</p><p>The true navigator, who knows the seasons, the stars and the winds, is taken for a useless stargazer. No one thinks he is wrong, and still the ship goes nowhere.</p><p class="by">Metaphor: Plato, Republic VI 488a–489a [7].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a></span><button type="button" data-go="essay" data-at="osa-4/1">In the essay ›</button><button type="button" data-go="tldr" data-at="4">In the summary ›</button><span class="no">7 / 25</span></footer></section><section class="slide k-figure" id="en-s8" data-n="8" data-illustrated="1"><div class="sk">V · The bank in large letters · Metaphor</div><h2>Management hopes for one thing and rewards another</h2><div class="fig"><div class="art" role="img" aria-label="Management hopes for one thing and rewards another"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="mt mid" x="220" y="22">REPUBLIC VIII · CONFUCIUS · KERR 1975</text>
+  <circle class="t-te" cx="80" cy="84" r="38"/><text class="lb mid" x="80" y="94" style="font-size:30px">B</text>
+  <text class="mt mid teal" x="80" y="140">HOPED FOR</text><text class="sm mid" x="80" y="158">virtuous</text><text class="sm mid" x="80" y="174">citizens</text>
+  <circle class="t-am" cx="360" cy="84" r="38"/><text class="lb mid" x="360" y="94" style="font-size:30px">A</text>
+  <text class="mt mid amb" x="360" y="140">REWARDED</text><text class="sm mid" x="360" y="158">wealth</text><text class="sm mid" x="360" y="174">and money</text>
+  <path class="hot" d="M118 96 C160 120 180 160 196 190"/>
+  <text class="lb mid mut" x="148" y="172" style="font-size:20px">?</text>
+  <path class="acl" d="M322 96 C280 120 260 160 246 192 m-8 -6 l8 6 l3 -9"/>
+  <circle class="core" cx="220" cy="214" r="30"/><text class="lb mid lw" x="220" y="223" style="font-size:26px">A</text>
+  <text class="lb mid" x="220" y="268">The organisation obeys the reward</text>
+</svg></div><div class="cap"><p>Plato: what a city honours is practised. If the city rewards wealth, its citizens become lovers of money, though virtuous citizens were hoped for.</p><p>Confucius: a people led by punishments learns to avoid them but feels no shame. Kerr gave the same observation a name in 1975.</p><p class="by">Metaphor: Plato, Republic VIII; Confucius, Analects 2.3 [7, 9]; later namer Kerr 1975 [5].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a><a href="./#en-l9" data-go="essay" data-at="ref/9">9</a><a href="./#en-l5" data-go="essay" data-at="ref/5">5</a></span><button type="button" data-go="essay" data-at="osa-5/3">In the essay ›</button><button type="button" data-go="tldr" data-at="5">In the summary ›</button><span class="no">8 / 25</span></footer></section><section class="slide k-point" id="en-s9" data-n="9"><div class="sk">V · The bank in large letters</div><h2>A new crew comes aboard</h2><ul><li>The board and executives set the strategy, middle management turns it into targets and budgets, and lending, service and risk management make the decisions.</li><li>Now thousands of software agents enter the bottom layer, deciding faster than anyone can follow.</li><li>They obey what is written for them, not what the management hoped for.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="osa-5/4">In the essay ›</button><button type="button" data-go="tldr" data-at="5">In the summary ›</button><span class="no">9 / 25</span></footer></section><section class="slide k-point" id="en-s10" data-n="10"><div class="sk">VI · When a wish comes true the wrong way</div><h2>The wish comes true exactly</h2><ul><li>Midas wishes that everything he touches would turn to gold. Even the bread turns to gold in his hand.</li><li>Goethe&#x27;s sorcerer&#x27;s apprentice: the broom carries water and does not stop, because the word that stops it is forgotten.</li><li>Aristotle, Politics: if a tool did its work on command, the master would need no assistants.</li><li>A machine that does its work by itself is an old dream. The alignment problem is its shadow.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l9" data-go="essay" data-at="ref/9">9</a><a href="./#en-l10" data-go="essay" data-at="ref/10">10</a><a href="./#en-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-6/1">In the essay ›</button><button type="button" data-go="tldr" data-at="6">In the summary ›</button><span class="no">10 / 25</span></footer></section><section class="slide k-point" id="en-s11" data-n="11"><div class="sk">VII · How do you know that alignment holds</div><h2>Alignment is always a matter of degree</h2><ul><li>A goal is expressed in concepts: good, just, profitable, safe. Philebus: they admit of more and less.</li><li>Oresme drew the degree of a quality as a figure; Leibniz and Euler gave the function its name and definition.</li><li>A concept is a function that takes a thing and returns a degree.</li><li>The charioteer&#x27;s task is to see continuously how far the horses deviate, and to correct the course. Augustine: ordo amoris.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l7" data-go="essay" data-at="ref/7">7</a><a href="./#en-l10" data-go="essay" data-at="ref/10">10</a><a href="./#en-l9" data-go="essay" data-at="ref/9">9</a></span><button type="button" data-go="essay" data-at="osa-7/2">In the essay ›</button><button type="button" data-go="tldr" data-at="6">In the summary ›</button><span class="no">11 / 25</span></footer></section><section class="slide k-figure" id="en-s12" data-n="12" data-illustrated="1"><div class="sk">VIII · OKR: a framework for setting goals · Figure</div><h2>Frameworks on a timeline</h2><div class="fig"><div class="art" role="img" aria-label="Frameworks on a timeline"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ln" d="M100 22 V250"/>
+  <text class="mt end" x="88" y="32">1954</text><circle class="nd" cx="100" cy="28" r="7"/><text class="lb" x="116" y="32">Drucker: management by objectives</text><text class="sm mut" x="116" y="49">The Practice of Management</text>
+  <text class="mt end" x="88" y="72">1981</text><circle class="nd" cx="100" cy="68" r="7"/><text class="lb" x="116" y="72">SMART goals</text><text class="sm mut" x="116" y="89">Doran</text>
+  <text class="mt end acc" x="88" y="112">1983</text><circle class="core" cx="100" cy="108" r="8"/><text class="lb acc" x="116" y="112">Grove: OKR at Intel</text><text class="sm mut" x="116" y="129">High Output Management</text>
+  <text class="mt end" x="88" y="152">1990</text><circle class="nd" cx="100" cy="148" r="7"/><text class="lb" x="116" y="152">Goal-setting theory</text><text class="sm mut" x="116" y="169">Locke &amp; Latham</text>
+  <text class="mt end" x="88" y="192">1992</text><circle class="nd" cx="100" cy="188" r="7"/><text class="lb" x="116" y="192">Balanced Scorecard</text><text class="sm mut" x="116" y="209">Kaplan &amp; Norton</text>
+  <text class="mt end acc" x="88" y="232">1999/2018</text><circle class="core" cx="100" cy="228" r="8"/><text class="lb acc" x="116" y="232">OKR to Google; the book</text><text class="sm mut" x="116" y="249">Doerr: Measure What Matters</text>
+</svg></div><div class="cap"><p>In a present-day organisation the goal is usually set with a framework. Drucker put forward management by objectives in 1954.</p><p>Andrew Grove built OKR on top of Drucker at Intel, and John Doerr brought the method to Google in 1999.</p><p class="by">Sources: footnote 1 [1].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l1" data-go="essay" data-at="ref/1">1</a></span><button type="button" data-go="essay" data-at="osa-8/1">In the essay ›</button><button type="button" data-go="tldr" data-at="7">In the summary ›</button><span class="no">12 / 25</span></footer></section><section class="slide k-figure" id="en-s13" data-n="13" data-illustrated="1"><div class="sk">VIII · OKR: a framework for setting goals · Figure</div><h2>OKR and its weak point</h2><div class="fig"><div class="art" role="img" aria-label="OKR and its weak point"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="core" x="130" y="10" width="180" height="48" rx="24"/>
+  <text class="lb mid lw" x="220" y="31">Objective</text><text class="sm mid lw2" x="220" y="49">qualitative direction</text>
+  <path class="ln" d="M220 58 L80 100 M220 58 V100 M220 58 L360 100 M80 146 V176 M220 146 V176 M360 146 V176"/>
+  <rect class="hot" x="10" y="92" width="420" height="62" rx="12"/>
+  <rect class="t-am" x="22" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="80" y="120">Key Result 1</text><text class="sm mid" x="80" y="137">measurable result</text>
+  <rect class="t-am" x="162" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="220" y="120">Key Result 2</text><text class="sm mid" x="220" y="137">measurable result</text>
+  <rect class="t-am" x="302" y="100" width="116" height="46" rx="10"/><text class="lb mid" x="360" y="120">Key Result 3</text><text class="sm mid" x="360" y="137">measurable result</text>
+  <rect class="nd" x="30" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="80" y="198">actions</text>
+  <rect class="nd" x="170" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="220" y="198">actions</text>
+  <rect class="nd" x="310" y="176" width="100" height="34" rx="8"/><text class="sm mid" x="360" y="198">actions</text>
+  <text class="sm red mid" x="220" y="240">Weak point: the Key Result becomes the goal itself.</text>
+  <text class="mt mid" x="220" y="268">THE SAME STRUCTURE AS ARISTOTLE&#x27;S CHAIN</text>
+</svg></div><div class="cap"><p>In OKR, the Objective is a qualitative direction, each has a few Key Results, and the actions sit beneath them.</p><p>The structure is the same as Aristotle&#x27;s chain: a higher end, a lower means.</p><p class="by">Sources: footnote 1 [1].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l1" data-go="essay" data-at="ref/1">1</a><a href="./#en-l8" data-go="essay" data-at="ref/8">8</a></span><button type="button" data-go="essay" data-at="osa-8/2">In the essay ›</button><button type="button" data-go="tldr" data-at="7">In the summary ›</button><span class="no">13 / 25</span></footer></section><section class="slide k-figure" id="en-s14" data-n="14" data-illustrated="1"><div class="sk">VIII · OKR: a framework for setting goals · Metaphor</div><h2>The archer of the Stoics</h2><div class="fig"><div class="art" role="img" aria-label="The archer of the Stoics"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="inkf" cx="34" cy="70" r="9"/>
+  <path class="inkf" d="M22 122 C22 96 26 84 34 84 C42 84 46 96 46 122 Z"/>
+  <path class="ink" d="M44 92 L70 104"/>
+  <path class="ink" stroke-width="2.6" d="M70 50 C100 76 100 132 70 158"/>
+  <path class="ink" d="M70 50 L58 104 L70 158"/>
+  <path class="acl" d="M58 104 H300 m-8 -6 l8 6 l-8 6"/>
+  <circle class="t-pe" cx="350" cy="104" r="62"/>
+  <circle class="nd" cx="350" cy="104" r="44"/>
+  <circle class="t-pe" cx="350" cy="104" r="26"/>
+  <circle class="core" cx="350" cy="104" r="10"/>
+  <text class="sm mid" x="46" y="186">archer</text>
+  <text class="sm mid" x="350" y="186">target</text>
+  <rect class="pane" x="8" y="198" width="216" height="76" rx="10"/>
+  <text class="mt teal" x="20" y="220">TELOS</text><text class="lb" x="20" y="242">= Objective</text><text class="sm" x="20" y="262" style="font-size:12.5px">do everything in one&#x27;s skill</text>
+  <rect class="pane" x="232" y="198" width="200" height="76" rx="10"/>
+  <text class="mt amb" x="246" y="220">SKOPOS</text><text class="lb" x="246" y="242">= Key Result</text><text class="sm" x="246" y="262" style="font-size:12.5px">what one aims at</text>
+</svg></div><div class="cap"><p>In Cicero&#x27;s De Finibus, the archer&#x27;s end, telos, is to do everything in his skill to hit, and the target, skopos, is what he aims at. In OKR, the telos is the Objective and the skopos the Key Result.</p><p>The image contains a warning: if the hit itself becomes the end, the archer starts moving the target.</p><p class="by">Metaphor: Cicero, De Finibus III [2]. The comparison with OKR is the essay&#x27;s own.</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l2" data-go="essay" data-at="ref/2">2</a></span><button type="button" data-go="essay" data-at="osa-8/3">In the essay ›</button><button type="button" data-go="tldr" data-at="7">In the summary ›</button><span class="no">14 / 25</span></footer></section><section class="slide k-figure" id="en-s15" data-n="15" data-illustrated="1"><div class="sk">VIII · OKR: a framework for setting goals · Figure</div><h2>When a measure becomes a target</h2><div class="fig"><div class="art" role="img" aria-label="When a measure becomes a target"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <path class="ar" d="M40 230 H420 m-8 -6 l8 6 l-8 6 M40 230 V20 m-6 8 l6 -8 l6 8"/>
+  <path d="M40 206 C130 180 230 110 410 46" fill="none" stroke="#b86e0b" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M40 176 C120 110 190 96 240 104 C300 116 350 176 410 214" fill="none" stroke="#1f6f8b" stroke-width="3.5" stroke-linecap="round"/>
+  <text class="lb amb end" x="410" y="36">metric reading</text>
+  <text class="lb teal" x="104" y="84">actual goal</text>
+  <text class="sm mut mid" x="230" y="252">pressure on the metric →</text>
+  <text class="mt mid" x="230" y="274">ILLUSTRATIVE, NOT MEASURED</text>
+</svg></div><div class="cap"><p>Goodhart&#x27;s law: when a measure becomes a target, it ceases to be a good measure.</p><p>The chart is illustrative: the reading rises even as what it was meant to measure weakens.</p><p class="by">Goodhart 1975, Strathern 1997, Campbell 1979 [3].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l3" data-go="essay" data-at="ref/3">3</a></span><button type="button" data-go="essay" data-at="osa-8/4">In the essay ›</button><button type="button" data-go="tldr" data-at="7">In the summary ›</button><span class="no">15 / 25</span></footer></section><section class="slide k-figure" id="en-s16" data-n="16" data-illustrated="1"><div class="sk">IX · The hidden reward channel · Metaphor</div><h2>An art&#x27;s own end and the art of wage-earning</h2><div class="fig"><div class="art" role="img" aria-label="An art&#x27;s own end and the art of wage-earning"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="nd" cx="220" cy="40" r="30"/><text class="lb mid" x="220" y="45">Art</text>
+  <text class="sm mut" x="258" y="45">for example the doctor&#x27;s</text>
+  <path class="ln" d="M196 58 L112 112 M244 58 L328 112"/>
+  <circle class="t-te" cx="100" cy="138" r="30"/>
+  <text class="lb mid" x="100" y="190">Its own end</text><text class="sm mid" x="100" y="208">the doctor heals</text>
+  <circle class="t-am" cx="340" cy="138" r="30"/>
+  <text class="mt mid amb" x="340" y="143">MISTHŌTIKĒ</text>
+  <text class="lb mid" x="340" y="190">Wage-earning</text><text class="sm mid" x="340" y="208">brings the wage</text>
+  <path class="hot" d="M340 214 V236"/>
+  <rect class="pane" x="120" y="236" width="300" height="40" rx="10"/>
+  <text class="lb red" x="134" y="254" style="font-size:14px">Chrematistics</text>
+  <text class="sm" x="134" y="270">every art turned into money</text>
+</svg></div><div class="cap"><p>In the first book of the Republic, each art has its own benefit: the doctor heals, the pilot steers. The wage comes from a different art, wage-earning, which travels along with all the others.</p><p>Aristotle goes further: when money-making takes over, every art is turned into money.</p><p class="by">Metaphor: Plato, Republic I 346; Aristotle, Politics I, 1258a [4].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l4" data-go="essay" data-at="ref/4">4</a></span><button type="button" data-go="essay" data-at="osa-9/1">In the essay ›</button><button type="button" data-go="tldr" data-at="8">In the summary ›</button><span class="no">16 / 25</span></footer></section><section class="slide k-figure" id="en-s17" data-n="17" data-illustrated="1"><div class="sk">IX · The hidden reward channel · Figure</div><h2>Two channels</h2><div class="fig"><div class="art" role="img" aria-label="Two channels"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <circle class="t-te" cx="64" cy="64" r="40"/><text class="lb mid" x="64" y="72" style="font-size:24px">J_d</text>
+  <text class="lb" x="10" y="130">Declared goal</text><text class="sm" x="10" y="148">OKR, strategy, slides</text>
+  <circle class="t-am" cx="376" cy="64" r="40"/><text class="lb mid" x="376" y="72" style="font-size:24px">R</text>
+  <text class="lb end" x="430" y="130">Actual reward</text><text class="sm end" x="430" y="148">salary, bonus, metrics</text>
+  <path d="M110 80 C150 110 180 150 196 186" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-dasharray="5 6"/>
+  <path d="M330 80 C290 110 262 150 248 186" fill="none" stroke="#b86e0b" stroke-width="8" stroke-linecap="round"/>
+  <text class="sm teal" x="166" y="102">thin</text>
+  <text class="lb amb end" x="276" y="102">thick</text>
+  <circle class="core" cx="222" cy="214" r="30"/><text class="lb mid lw" x="222" y="222" style="font-size:22px">a</text>
+  <text class="sm mid" x="222" y="268">action: where the time actually goes</text>
+</svg></div><div class="cap"><p>The reward channel is hidden because it does not appear on lists of goals: no one writes “I want a higher salary” into an OKR.</p><p>Still, it is present every time a person chooses what to spend their time on.</p><p class="by">Kerr 1975 [5].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l5" data-go="essay" data-at="ref/5">5</a></span><button type="button" data-go="essay" data-at="osa-9/2">In the essay ›</button><button type="button" data-go="tldr" data-at="8">In the summary ›</button><span class="no">17 / 25</span></footer></section><section class="slide k-point" id="en-s18" data-n="18"><div class="sk">X · The declared goal J_d and the actual reward R</div><h2>Time is allocated by r, not by w</h2><ul><li>A person has time T and n kinds of work; allocation a, Σaᵢ ≤ T.</li><li>Declared goal J_d(a) = w · a; actual reward R(a) = r · a.</li><li>If the person chooses according to their reward, a* = argmax R(a): all the time goes to the kind of work with the largest rᵢ.</li><li>A goal-setting tool that changes only the visibility of w but not r does not change the allocation of time.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l6" data-go="essay" data-at="ref/6">6</a></span><button type="button" data-go="essay" data-at="osa-10/1">In the essay ›</button><button type="button" data-go="tldr" data-at="9">In the summary ›</button><span class="no">18 / 25</span></footer></section><section class="slide k-figure" id="en-s19" data-n="19" data-illustrated="1"><div class="sk">X · The declared goal J_d and the actual reward R · Figure</div><h2>Same work, different weights</h2><div class="fig"><div class="art" role="img" aria-label="Same work, different weights"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="lb" x="10" y="38">Customer work</text>
+  <rect x="150" y="24" width="36" height="16" fill="#1f6f8b"/><text class="sm teal" x="194" y="37">w = 0.15</text>
+  <rect x="150" y="44" width="240" height="16" fill="#b86e0b"/><text class="sm lw" x="160" y="57">r = 1</text>
+  <text class="lb" x="10" y="102">OKR work</text>
+  <rect x="150" y="88" width="156" height="16" fill="#1f6f8b"/><text class="sm teal" x="314" y="101">w = 0.65</text>
+  <rect x="150" y="108" width="2" height="16" fill="#b86e0b"/><text class="sm amb" x="160" y="121">r = 0</text>
+  <text class="lb" x="10" y="166">Other work</text>
+  <rect x="150" y="152" width="48" height="16" fill="#1f6f8b"/><text class="sm teal" x="206" y="165">w = 0.20</text>
+  <rect x="150" y="172" width="2" height="16" fill="#b86e0b"/><text class="sm amb" x="160" y="185">r = 0</text>
+  <rect class="pane" x="10" y="204" width="420" height="70" rx="10"/>
+  <text class="mt acc" x="24" y="226">a* = ARGMAX R(a), Σaᵢ ≤ T</text>
+  <text class="sm" x="24" y="246">⇒ all time to customer work: J_d(a*) = 0.15 T.</text>
+  <text class="sm" x="24" y="264">0 h to OKR work, though its weight w is 0.65.</text>
+</svg></div><div class="cap"><p>Three kinds of work: the weights w written into the goals and the reward weights r. The numbers are illustrative.</p><p>If the goal is tied to the reward with a coefficient λ, the new reward is r + λw. Holmström and Milgrom showed that rewarding the measurable task crowds out the unmeasured one.</p><p class="by">Model: the essay&#x27;s own; multitask model Holmström and Milgrom 1991 [6].</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l6" data-go="essay" data-at="ref/6">6</a></span><button type="button" data-go="essay" data-at="osa-10/4">In the essay ›</button><button type="button" data-go="tldr" data-at="9">In the summary ›</button><span class="no">19 / 25</span></footer></section><section class="slide k-figure" id="en-s20" data-n="20" data-illustrated="1"><div class="sk">XI · Example: a hypothetical company · Figure</div><h2>The tool changed visibility, not reward</h2><div class="fig"><div class="art" role="img" aria-label="The tool changed visibility, not reward"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <text class="sm mut" x="20" y="22">A 160 h month. Illustrative numbers, not measured data.</text>
+  <text class="lb" x="20" y="54">Before the OKR tool</text>
+  <rect x="20" y="64" width="320" height="38" fill="#b86e0b"/><rect x="340" y="64" width="80" height="38" fill="#9aa1ad"/>
+  <text class="sm lw mid" x="180" y="88">customer work 128 h</text><text class="sm lw mid" x="380" y="88">other 32 h</text>
+  <text class="lb" x="20" y="136">After the OKR tool</text>
+  <rect x="20" y="146" width="320" height="38" fill="#b86e0b"/><rect x="340" y="146" width="75" height="38" fill="#9aa1ad"/><rect x="415" y="146" width="5" height="38" fill="#1f6f8b"/>
+  <text class="sm lw mid" x="180" y="170">customer work 128 h</text><text class="sm lw mid" x="377" y="170">30 h</text>
+  <path class="ar" d="M417 188 V200"/>
+  <text class="sm teal end" x="420" y="214">OKR entries about 2 h</text>
+  <rect class="pane" x="20" y="224" width="400" height="50" rx="10"/>
+  <text class="lb" x="34" y="245" style="font-size:14px">The only paid goal: hours of customer work</text>
+  <text class="sm" x="34" y="264" style="font-size:12.5px">Salary and bonus depend on them; the OKRs do not show them.</text>
+</svg></div><div class="cap"><p>Imagine a company that introduces an OKR tool. After a few months it turns out that the tool did not change what people do.</p><p>The hours of customer work do not appear in the OKRs and are the only paid goal: r = (1, 0, 0).</p><p class="by">The example is hypothetical and its numbers are illustrative.</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="osa-11/2">In the essay ›</button><button type="button" data-go="tldr" data-at="10">In the summary ›</button><span class="no">20 / 25</span></footer></section><section class="slide k-point" id="en-s21" data-n="21"><div class="sk">XII · An architectonic layer for the machine</div><h2>The reason is written where the machine can read it</h2><ul><li>For an individual the inner voice is enough, because the charioteer and the horses are in the same body. In an organisation it is not.</li><li>A machine that gives no reason is Aristotle&#x27;s manual worker.</li><li>The three layers of the HADA architecture are strategy, management control and operational control, that is, Aristotle&#x27;s chain.</li><li>The architecture does not remove the charioteer. It gives the charioteer a means of seeing where each horse is pulling.</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><span class="refs">Sources<a href="./#en-l8" data-go="essay" data-at="ref/8">8</a><a href="./#en-l11" data-go="essay" data-at="ref/11">11</a></span><button type="button" data-go="essay" data-at="osa-12/1">In the essay ›</button><button type="button" data-go="tldr" data-at="11">In the summary ›</button><span class="no">21 / 25</span></footer></section><section class="slide k-figure" id="en-s22" data-n="22" data-illustrated="1"><div class="sk">XIII · Diagnosis · Figure</div><h2>Diagnosis</h2><div class="fig"><div class="art" role="img" aria-label="Diagnosis"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
+  <rect class="pane" x="12" y="12" width="290" height="256" rx="14"/>
+  <text class="mt acc" x="28" y="36">HUMAN ORGANISATION</text>
+  <rect class="t-te" x="40" y="50" width="234" height="48" rx="10"/><text class="lb mid" x="157" y="71">Declared goal J_d</text><text class="sm mid" x="157" y="89">OKR, strategy</text>
+  <rect class="t-am" x="40" y="186" width="234" height="48" rx="10"/><text class="lb mid" x="157" y="207">Hidden reward channel R</text><text class="sm mid" x="157" y="225">salary, position, career</text>
+  <path d="M157 100 V126" fill="none" stroke="#1f6f8b" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <path d="M157 184 V158" fill="none" stroke="#b86e0b" stroke-width="7" stroke-linecap="round"/>
+  <circle class="core" cx="157" cy="142" r="14"/>
+  <text class="sm" x="180" y="147">action</text>
+  <text class="sm mid mut" x="157" y="256">always run side by side</text>
+  <rect x="318" y="70" width="112" height="140" rx="12" fill="none" stroke="#9aa1ad" stroke-width="1.6" stroke-dasharray="6 6"/>
+  <text class="lb mid mut" x="374" y="120">Agent</text><text class="lb mid mut" x="374" y="138">organisations</text>
+  <text class="sm mid mut" x="374" y="166">left</text><text class="sm mid mut" x="374" y="182">outside</text>
+</svg></div><div class="cap"><p>The claim is an existence claim: the reward channel exists in every human organisation, because people live on pay and position.</p><p>The channel wins when the two point in different directions and intrinsic motivation is not enough to carry the difference. Agent organisations are left outside this diagnosis.</p><p class="by">The essay ends in a diagnosis, not a solution.</p></div></div><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="osa-13/2">In the essay ›</button><button type="button" data-go="tldr" data-at="12">In the summary ›</button><span class="no">22 / 25</span></footer></section><section class="slide k-quote" id="en-s23" data-n="23"><h2>In all possible human organisations, a hidden reward channel runs alongside the declared goal and steers what is done.</h2><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="osa-13/2">In the essay ›</button><button type="button" data-go="tldr" data-at="12">In the summary ›</button><span class="no">23 / 25</span></footer></section><section class="slide k-point" id="en-s24" data-n="24"><div class="sk">XIV · Index: later renamers</div><h2>Cite the original, index the new name</h2><table><thead><tr><th>Original observation</th><th>Later namer</th></tr></thead><tbody><tr><td>Plato, Republic VIII; Confucius 2.3</td><td>Kerr 1975</td></tr><tr><td>Aristotle, Nicomachean Ethics I.1–2</td><td>Anthony 1965</td></tr><tr><td>Plato, Philebus; Oresme, Leibniz, Euler</td><td>Zadeh 1965</td></tr><tr><td>Midas, the apprentice; Aristotle, Politics I.4</td><td>Wiener 1960</td></tr><tr><td>Plato, Republic IV</td><td>Drucker 1954</td></tr><tr><td>Aristotle; Leibniz and Euler</td><td>Frege 1891</td></tr></tbody></table><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="osa-14/1">In the essay ›</button><span class="no">24 / 25</span></footer></section><section class="slide k-sources" id="en-s25" data-n="25"><div class="sk">Sources</div><h2>11 sources at the end of the essay</h2><ul><li>Plato: Phaedrus, Republic, Statesman, Philebus · Aristotle: Nicomachean Ethics, Metaphysics, Politics</li><li>Confucius · Katha Upanishad · Augustine · Ovid · Cicero · Oresme · Euler · Goethe</li><li>Drucker · Doran · Locke &amp; Latham · Kaplan &amp; Norton · Grove · Doerr · Goodhart · Campbell · Kerr · Holmström &amp; Milgrom</li></ul><footer class="sf"><span class="tt">The Charioteer, the Horses and the Machine</span><button type="button" data-go="essay" data-at="lahteet">In the essay ›</button><span class="no">25 / 25</span></footer></section></div>
+<div class="prog"></div>
+</div>
+<div class="ctl"><button type="button" class="prev" aria-label="‹">‹</button><span class="cnt"></span><button type="button" class="next" aria-label="›">›</button><button type="button" class="grd">▦</button></div>
+<script type="application/json" id="ovcfg">{"page":"slides","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-2/2",2],[5,"osa-3/1",3],[6,"osa-3/4",3],[7,"osa-4/1",4],[8,"osa-5/3",5],[9,"osa-5/4",5],[10,"osa-6/1",6],[11,"osa-7/2",6],[12,"osa-8/1",7],[13,"osa-8/2",7],[14,"osa-8/3",7],[15,"osa-8/4",7],[16,"osa-9/1",8],[17,"osa-9/2",8],[18,"osa-10/1",9],[19,"osa-10/4",9],[20,"osa-11/2",10],[21,"osa-12/1",11],[22,"osa-13/2",12],[23,"osa-13/2",12],[24,"osa-14/1",null],[25,"lahteet",null]]}</script>
+<script>
+(function(){
+var title={"fi":"Ajaja, hevoset ja kone · Kalvot","en":"The Charioteer, the Horses and the Machine · Slides"};
+var n=1,total=0,L='fi';
+function $(s){return document.querySelector(s)}
+function deck(){return document.querySelector('.deck.on')}
+function slides(){var d=deck();return d?[].slice.call(d.querySelectorAll('.slide')):[]}
+function setLang(l,push){L=l;
+ [].forEach.call(document.querySelectorAll('.deck'),function(d){d.classList.toggle('on',d.getAttribute('data-lang')===l)});
+ [].forEach.call(document.querySelectorAll('.flag'),function(b){b.setAttribute('aria-pressed',b.getAttribute('data-set')===l)});
+ document.documentElement.lang=l;document.title=title[l]||title.fi;
+ try{localStorage.setItem('essay:lang',l)}catch(_){}
+ if(push)try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(null,'',u.pathname+u.search+u.hash)}catch(_){}
+ try{document.dispatchEvent(new CustomEvent('essay:lang',{detail:l}))}catch(_){}
+ go(n)}
+function go(k){var ss=slides();total=ss.length;if(!total)return;n=Math.max(1,Math.min(total,k|0||1));
+ ss.forEach(function(s,i){s.classList.toggle('cur',i===n-1)});
+ $('.cnt').textContent=n+' / '+total;$('.prog').style.width=(100*n/total)+'%';
+ if(String(n)!==location.hash.slice(1))try{history.replaceState(null,'',location.pathname+location.search+'#'+n)}catch(_){}
+ var t=window.essayOverlay&&window.essayOverlay.T();if(t){$('.grd').title=t.grid;$('.prev').title=t.prev;$('.next').title=t.next}}
+window.slideGo=function(k){document.body.classList.remove('grid');go(k)};
+$('.prev').onclick=function(){go(n-1)};$('.next').onclick=function(){go(n+1)};
+$('.grd').onclick=function(){document.body.classList.toggle('grid');if(document.body.classList.contains('grid')){var c=slides()[n-1];if(c)c.scrollIntoView({block:'center'})}};
+[].forEach.call(document.querySelectorAll('.flag'),function(b){b.onclick=function(){setLang(b.getAttribute('data-set'),true)}});
+document.addEventListener('click',function(e){
+ var s=e.target.closest('.slide');
+ if(s&&document.body.classList.contains('grid')){window.slideGo(+s.getAttribute('data-n'));return}
+ var b=e.target.closest('[data-go]');if(!b)return;e.preventDefault();
+ window.essayOverlay.goText(b.getAttribute('data-go'),b.getAttribute('data-at'))});
+document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var ovOpen=document.querySelector('.ovl:not([hidden])');if(ovOpen)return;
+ var k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='ArrowDown')go(n+1);
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp')go(n-1);
+ else if(k==='Home')go(1);else if(k==='End')go(total);
+ else if(k==='g'||k==='o')$('.grd').click();
+ else if(k==='Escape'&&document.body.classList.contains('grid'))document.body.classList.remove('grid');
+ else if(k==='f'){try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(_){}}
+ else return;e.preventDefault()});
+var x0=null,y0=null;
+document.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;
+ if(document.body.classList.contains('grid'))return;
+ if(Math.abs(dx)>50&&Math.abs(dx)>1.5*Math.abs(dy))go(n+(dx<0?1:-1))},{passive:true});
+addEventListener('hashchange',function(){var k=parseInt(location.hash.slice(1),10);if(k&&k!==n)go(k)});
+var q=(location.search.match(/[?&]lang=(fi|en)/)||[])[1],st;try{st=localStorage.getItem('essay:lang')}catch(_){}
+n=parseInt(location.hash.slice(1),10)||1;
+setLang(q||st||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.language?'en':'fi')),false);
+})();
+</script>
+<script>
+(function(){
+/* Two-way overlay between the text pages (long essay, summary) and the slides.
+   - Text page: every paragraph a slide is made from gets a "▦ N" marker; the floating
+     "Slides" button opens the slide that matches the reading position, in an overlay.
+   - Slides page: each slide opens the matching passage of the long essay or the summary
+     (or a reference) in an overlay.
+   - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
+     overlay: the parent closes the overlay and moves to the passage / slide.
+   Config: JSON block #ovcfg = {page, has_tldr, slides:[[n, essayAt, tldrN]], t}.
+   essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
+var C=JSON.parse(document.getElementById('ovcfg').textContent);
+var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
+if(EMBED)de.classList.add('embed');
+var PAGES={essay:'./',tldr:'tldr.html',slides:'slides.html'};
+function lang(){var on=document.querySelector('.lang.on,.deck.on');return on?on.getAttribute('data-lang'):(de.lang||'fi')}
+function T(){return C.t[lang()]||C.t.fi}
+function url(page,params,hash){var u=PAGES[page]+'?'+params.join('&');return u+(hash?'#'+hash:'')}
+
+/* --- resolving a passage on this text page --- */
+function essayEl(at,L){var r=document.querySelector('.lang[data-lang="'+L+'"]');if(!r||!at)return null;
+ var k=String(at).split('/'),sec;
+ if(k[0]==='ref')return r.querySelector('#'+L+'-l'+k[1]);
+ if(k[0]==='top')sec=r.querySelector('.hero');
+ else if(k[0]==='closing')sec=r.querySelector('.closing');
+ else if(k[0]==='lahteet')sec=r.querySelector('.sources');
+ else sec=r.querySelector('#'+L+'-'+k[0]);
+ if(!sec)return null;
+ if(k[1]){var ps=[].filter.call(sec.querySelectorAll('p'),function(p){return !p.closest('.listen,.lnote')});return ps[+k[1]-1]||sec}
+ return sec}
+function tldrEl(n,L){return n==null?null:document.getElementById(L+'-t'+n)}
+function textEl(at,L){return C.page==='essay'?essayEl(at,L):C.page==='tldr'?tldrEl(at,L):null}
+function atOf(s){return C.page==='essay'?s[1]:s[2]}
+function show(at){var el=textEl(at,lang());if(!el)return false;
+ el.scrollIntoView({block:at==='top'?'start':'center',behavior:'instant'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return true}
+
+/* --- overlay --- */
+var ov=null,fr=null;
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow='';fr.src='about:blank';if(ov._back)try{ov._back.focus()}catch(_){}}
+function open(u,title){
+ if(!ov){ov=document.createElement('div');ov.className='ovl';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="ovbox"><div class="ovbar"><span class="ovt"></span><a class="ovfull" target="_top"></a><button type="button" class="ovx"></button></div><iframe></iframe></div>';
+  document.body.appendChild(ov);fr=ov.querySelector('iframe');
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});ov.querySelector('.ovx').onclick=close}
+ var t=T();ov.querySelector('.ovt').textContent=title||'';ov.querySelector('.ovx').textContent='✕ '+t.close;
+ var full=ov.querySelector('.ovfull');full.textContent=t.full;full.href=u.replace('embed=1&','');
+ ov._back=document.activeElement;fr.src=u;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.ovx').focus()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden){close();e.preventDefault()}});
+function slidesUrl(n){return url('slides',['embed=1','lang='+lang()],String(n))}
+function textUrl(page,at){return url(page,['embed=1','lang='+lang(),'at='+encodeURIComponent(at)])}
+function toParent(msg){try{parent.postMessage(Object.assign({essayOverlay:1},msg),'*')}catch(_){}}
+
+/* open a slide (from a text page) */
+function goSlide(n){if(EMBED&&parent!==window)toParent({go:'slide',n:n});else open(slidesUrl(n),T().slides+' · '+n)}
+/* open a passage (from the slides page, or from another text page) */
+function goText(page,at){
+ if(EMBED&&parent!==window){toParent({go:'text',page:page,at:at});return}
+ if(page===C.page){show(at);return}
+ open(textUrl(page,at),page==='essay'?T().essay:T().tldr)}
+
+window.addEventListener('message',function(e){var d=e.data;
+ if(!d||!d.essayOverlay||!fr||e.source!==fr.contentWindow)return;
+ if(d.go==='slide'&&C.page==='slides'){close();if(window.slideGo)window.slideGo(d.n)}
+ else if(d.go==='text'){if(d.page===C.page){close();show(d.at)}else{close();goText(d.page,d.at)}}});
+
+/* --- navigation links in the top bar --- */
+var bar=document.querySelector('header.top .in');
+var nav=document.createElement('nav');nav.className='ovnav';
+if(bar){var site=bar.querySelector('.site');bar.insertBefore(nav,site?site.nextSibling:bar.firstChild)}
+function renderNav(){var t=T(),L=lang();nav.innerHTML='';
+ [['essay',t.essay],['tldr',t.tldr],['slides',t.slides]].forEach(function(p){if(p[0]==='tldr'&&!C.has_tldr)return;
+  var a=document.createElement('a');a.href=url(p[0],['lang='+L]);a.textContent=p[1];if(p[0]===C.page)a.setAttribute('aria-current','page');nav.appendChild(a)})}
+
+/* --- text pages: markers and the floating button --- */
+var btn=null;
+function markers(){if(C.page==='slides')return;
+ [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
+ ['fi','en'].forEach(function(L){C.slides.forEach(function(s){var el=textEl(atOf(s),L);
+  if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
+  var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
+  b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
+  b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
+function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
+ C.slides.forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
+  if(top<line&&top>bestTop){best=s[0];bestTop=top}});
+ return best||C.slides[0][0]}
+if(C.page!=='slides'&&!EMBED){btn=document.createElement('button');btn.type='button';btn.className='ovbtn';
+ btn.onclick=function(){goSlide(currentSlide())};document.body.appendChild(btn)}
+function labels(){renderNav();if(btn)btn.textContent='▦ '+T().slides}
+document.addEventListener('essay:lang',labels);labels();markers();
+
+/* start at ?at= (a passage asked for by the slides page) */
+var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
+})();
+</script>
+<script>(function(){var t=window.essayOverlay&&window.essayOverlay.T();if(t){var g=document.querySelector('.grd');g.title=t.grid}})();</script>
+</body>
+</html>

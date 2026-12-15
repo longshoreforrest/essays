@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajaja, hevoset ja kone · Tiivistelmä · The Charioteer, the Horses and the Machine · Summary</title>
+<meta name="description" content="Essee: Ajaja, hevoset ja kone / The Charioteer, the Horses and the Machine — Tapio Pitkäranta (tiivistelmä / summary)">
+<link rel="preconnect" href="https://accounts.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5;--panel:#fff;--hl:rgba(255,214,10,.4)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#e6e4de;--muted:#9aa1b0;--rule:#2d323d;--accent:#8b83ff;--panel:#1c2029;--hl:rgba(255,214,10,.28)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:20px;line-height:1.62}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--muted)}
+header.top .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header.top .site{margin-right:auto;letter-spacing:.04em}
+.flag{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:4px 7px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px Inter,sans-serif}
+.flag[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.flag svg{width:22px;height:15px;border-radius:2px;display:block}
+#who{display:flex;align-items:center;gap:8px}
+#who button,.btn{font:500 12px Inter,sans-serif;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:5px 9px;cursor:pointer}
+#who img{width:20px;height:20px;border-radius:50%}
+main{max-width:760px;margin:0 auto;padding:0 16px 80px}
+.lang{display:none}.lang.on{display:block}
+.hero{padding:64px 0 28px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:500;margin:0 0 20px;letter-spacing:-.01em}
+.lede{font-size:23px;font-style:italic;color:var(--muted);margin:0 0 18px}
+.by{font:13px Inter,sans-serif;color:var(--muted);margin:0}
+.part{display:grid;grid-template-columns:54px 1fr;gap:0 8px;margin-top:44px}
+.num{font:500 15px Inter,sans-serif;color:var(--accent);padding-top:12px;letter-spacing:.1em}
+h2{font-size:27px;font-weight:500;margin:0 0 14px;line-height:1.25}
+p{margin:0 0 1.05em;hyphens:auto}
+sup{font:600 11px Inter,sans-serif;line-height:0}sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.closing{margin-top:56px;padding:26px 0 0;border-top:1px solid var(--rule)}
+.closing p:last-child{font-style:italic;font-size:22px}
+.sources{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+.sources h2{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sources ol{padding-left:28px}.sources li{margin-bottom:.55em}.sources a{color:var(--accent)}
+li:target,p:target{background:var(--hl)}
+@media(max-width:600px){body{font-size:18.5px}.part{grid-template-columns:1fr}.num{padding:0}}
+mark.mine{background:var(--hl);color:inherit}
+#cbtn{position:absolute;z-index:30;display:none;font:500 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#composer{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px;font:14px Inter,sans-serif;display:none}
+#composer q{display:block;color:var(--muted);font:italic 15px "EB Garamond",serif;margin-bottom:8px;max-height:3.4em;overflow:hidden}
+#composer textarea{width:100%;min-height:84px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:8px;font:15px Inter,sans-serif;resize:vertical}
+#composer .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+#composer .row span{margin-right:auto;color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font:13px Inter,sans-serif;padding:8px 14px;border-radius:8px;z-index:50;display:none}
+footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--rule);font:13px Inter,sans-serif;color:var(--muted)}
+.more{font:13px Inter,sans-serif;color:var(--muted);margin:-6px 0 16px}.more a{color:var(--accent)}
+/* Listen player: one compact row that sticks under the site header while reading. */
+.lang [id]{scroll-margin-top:calc(var(--toph,49px) + 66px)}
+.listen{position:sticky;top:var(--toph,49px);z-index:15;margin:14px -16px 0;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--rule);font:14px Inter,system-ui,sans-serif;color:var(--muted)}
+.listen.stuck{box-shadow:0 6px 12px -10px rgba(0,0,0,.45)}
+.listen .lbar{position:relative;display:flex;align-items:center;gap:2px;height:52px}
+.listen .lb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 4px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.listen .lb:hover{background:var(--rule)}
+.listen .lb svg{width:16px;height:16px;fill:currentColor}
+.listen .lb.lplay{width:44px;background:var(--accent);color:#fff}
+.listen .lb.lplay:hover{background:var(--accent);filter:brightness(1.1)}
+.listen .i-pause,.listen.playing .i-play{display:none}.listen.playing .i-pause{display:block}
+.listen .lb[hidden]{display:none}
+.listen button:focus-visible,.listen input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.listen .lmid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 4px}
+.listen .linfo{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:16px;white-space:nowrap}
+.listen .lpart{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0;border:0;background:none;color:var(--ink);font:500 12px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.listen .lpart:empty{cursor:default}
+.listen .ltime{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.listen .lseek{display:block;width:100%;height:22px;margin:0;accent-color:var(--accent);background:transparent;touch-action:none;cursor:pointer}
+.listen .lmenu{position:absolute;right:0;top:calc(100% - 2px);z-index:2;display:flex;flex-direction:column;min-width:92px;padding:4px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.listen .lmenu[hidden]{display:none}
+.listen .lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer}
+.listen .lmenu button[aria-checked=true]{background:var(--accent);color:#fff}
+.lnote{margin:6px 0 0;font:12px Inter,system-ui,sans-serif;color:var(--muted)}
+/* text ↔ slides overlay (essay and summary pages) */
+.ovnav{display:flex;gap:4px;margin-right:auto}
+.ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
+.ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
+header.top .site{margin-right:0}
+.slref{font:600 11px Inter,sans-serif;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:5px;padding:1px 6px;margin-left:6px;cursor:pointer;vertical-align:2px;white-space:nowrap}
+.slref:hover{border-color:var(--accent)}
+.ovbtn{position:fixed;right:16px;bottom:16px;z-index:35;font:600 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:22px;padding:10px 16px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.ovl{position:fixed;inset:0;z-index:60;background:rgba(10,12,18,.62);display:flex;align-items:center;justify-content:center;padding:2vmin}
+.ovl[hidden]{display:none}
+.ovbox{width:min(1280px,100%);height:min(100%,calc((100vw - 4vmin)*9/16 + 44px));min-height:60vh;background:var(--panel);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.ovbar{display:flex;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid var(--rule);font:500 12px Inter,sans-serif}
+.ovbar .ovt{margin-right:auto;color:var(--muted)}
+.ovbar a,.ovbar button{font:500 12px Inter,sans-serif;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:6px;padding:4px 9px;cursor:pointer;text-decoration:none}
+.ovl iframe{flex:1;width:100%;border:0;background:var(--bg)}
+.flash{animation:flash 2.4s ease-out}
+@keyframes flash{0%,40%{background:var(--hl)}100%{background:transparent}}
+html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
+html.embed .hero{padding-top:24px}
+@media print{.ovbtn,.slref,.ovl{display:none!important}}
+header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
+header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
+header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
+@media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
+</style>
+<script>
+window.__MYPA_SITE__='essays';
+window.__MYPA_ENDPOINT__='https://mypa.longshoreforrest.workers.dev/collect';
+window.__MYPA_IDENTITY_KEY__='unitas:identity';
+window.__MYPA_EXTRA__={v:'2026-12-14/tldr'};
+</script>
+<script src="./vendor/mypa/analytics.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="site home" id="home" href="../?lang=fi"><span class="ar" aria-hidden="true">&#8249;</span> <span class="hl">Kaikki esseet</span><span class="hs">Esseet</span></a>
+  <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
+  <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
+  <span id="who"></span>
+</div></header>
+<script>(function(){var a=document.getElementById('home');if(!a)return;var L={fi:'Kaikki esseet',en:'All essays'},S={fi:'Esseet',en:'Essays'};
+function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?lang='+l;a.querySelector('.hl').textContent=L[l];a.querySelector('.hs').textContent=S[l];a.title=l==='en'?'All essays (front page)':'Kaikki esseet (etusivu)'}
+u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
+<main>
+<div class="lang" lang="fi" data-lang="fi">
+<header class="hero"><p class="kicker">Tiivistelmä</p><h1>Ajaja, hevoset ja kone</h1><p class="lede">Esseen ydin kolmessa minuutissa.</p><div class="more">Koko essee lähteineen: <a href="./">pitkä versio</a> · <a href="slides.html">kalvot</a></div><p class="by">Tapio Pitkäranta · 14.12.2026</p></header><div class="listen" data-duration="217.200" data-play="Kuuntele" data-pause="Tauko" data-title="Ajaja, hevoset ja kone · Tiivistelmä" data-decimal="," role="region" aria-label="Kuuntelu">
+<audio preload="metadata" src="audio/tldr-fi.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","Ajaja, hevoset ja kone"],[3.102,"p","Esseen ydin kolmessa minuutissa."],[6.238,"p","14.12.2026"],[10.416,"p","Edellinen essee kysyi, mistä suunta tulee. Tämä essee kysyy "],[30.494,"p","Platon kuvaa sielua vaunuina. Ajajalla on kaksi hevosta: toi"],[52.013,"p","Aristoteleen ketjussa jokaisen tason päämäärä on ylemmän tas"],[72.859,"p","Platonin laivassa merimiehet riitelevät ruorista. Riita ei k"],[81.467,"p","Pankissa sama hierarkia näkyy selvästi, ja kerrosten väliin "],[103.705,"p","Linjaus on aina asteittaista, koska maalia kuvaavat käsittee"],[117.511,"p","Nykyorganisaatiossa maali asetetaan yleensä viitekehyksellä,"],[133.956,"p","Julistetun tavoitteen rinnalla kulkee piilotettu palkkiokana"],[149.491,"p","Mallissa julistettu tavoite ja todellinen palkkio painottava"],[169.419,"p","Kuvitellaan yritys, joka ottaa käyttöön OKR-työkalun, eikä t"],[182.322,"p","Organisaatiossa arkkitehtoninen kerros on kirjoitettava auki"],[203.228,"p","Essee päättyy diagnoosiin, ei ratkaisuun. Kaikissa mahdollis"]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Kuuntele" title="Kuuntele"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="15 sekuntia taaksepäin" title="15 sekuntia taaksepäin"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="15 sekuntia eteenpäin" title="15 sekuntia eteenpäin"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Näytä kohta, jota luetaan ääneen" aria-label="Näytä kohta, jota luetaan ääneen"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">3:37</span></span></div>
+<input class="lseek" type="range" min="0" max="217" step="1" value="0" aria-label="Kohta äänitteessä" aria-valuetext="0:00 / 3:37"></div>
+<button type="button" class="lb lhere" aria-label="Kuuntele tästä kohdasta" title="Kuuntele tästä kohdasta" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Nopeus" title="Nopeus"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Nopeus" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0,8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1,25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1,5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1,75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2,5×</button></div>
+</div>
+</div>
+<p class="lnote">Ääni on synteettinen: teksti on luettu puhesynteesillä.</p>
+<article class="tldr">
+<p id="fi-t1" data-slide="2">Edellinen essee kysyi, mistä suunta tulee. Tämä essee kysyy seuraavan kysymyksen: kun suunta on olemassa, kuka asettaa maalin ja kuka linjaa reitin sinne? Kysymys alkaa yhden ihmisen päästä ja päättyy pankkiin, jossa tuhannet agentit tekevät päätöksiä.</p>
+<p id="fi-t2" data-slide="3">Platon kuvaa sielua vaunuina. Ajajalla on kaksi hevosta: toinen tottelee sanaa, toinen vetää kohti sitä, mitä se haluaa juuri nyt. Valtiossa sielun kolme osaa, järki, tahto ja halut, vastaavat kaupungin kolmea säätyä. Kaupunki on sielu isoin kirjaimin.</p>
+<p id="fi-t3" data-slide="5">Aristoteleen ketjussa jokaisen tason päämäärä on ylemmän tason väline. Ylin taito on arkkitehtoninen: arkkitehti tietää, miksi jokin tehdään, käsityöläinen vain, että se tehdään. Siksi on erotettava kaksi kysymystä: kuka asettaa maalin ja kuka linjaa reitin.</p>
+<p id="fi-t4" data-slide="7">Platonin laivassa merimiehet riitelevät ruorista. Riita ei koske reittiä vaan sitä, kuka saa asettaa maalin.</p>
+<p id="fi-t5" data-slide="8">Pankissa sama hierarkia näkyy selvästi, ja kerrosten väliin syntyy vuoto. Mitä kaupungissa kunnioitetaan, sitä harjoitetaan. Johto toivoo yhtä ja palkitsee toista, ja organisaatio tottelee palkkiota. Nyt alimpaan kerrokseen tulee ohjelmistoagentteja, jotka tottelevat sitä, mitä niille kirjoitetaan.</p>
+<p id="fi-t6" data-slide="11">Linjaus on aina asteittaista, koska maalia kuvaavat käsitteet ovat asteittaisia. Ajajan tehtävä on nähdä jatkuvasti, kuinka paljon hevoset poikkeavat, ja korjata suuntaa.</p>
+<p id="fi-t7" data-slide="12">Nykyorganisaatiossa maali asetetaan yleensä viitekehyksellä, kuten OKR:llä. Rakenne on sama kuin Aristoteleen ketju. Heikko kohta on Goodhartin laki: kun mitasta tulee tavoite, se lakkaa olemasta hyvä mitta.</p>
+<p id="fi-t8" data-slide="16">Julistetun tavoitteen rinnalla kulkee piilotettu palkkiokanava. Kukaan ei kirjoita tavoitelistaan haluavansa korkeamman palkan, mutta palkkio on mukana joka kerta, kun ihminen valitsee, mihin aikansa käyttää.</p>
+<p id="fi-t9" data-slide="18">Mallissa julistettu tavoite ja todellinen palkkio painottavat samoja työlajeja eri tavoin. Jos ihminen valitsee palkkionsa mukaan, aikajaon määrää palkkio, ei julistettu tavoite. Tavoitetyökalu, joka muuttaa vain tavoitteiden näkyvyyttä, ei muuta aikajakoa.</p>
+<p id="fi-t10" data-slide="20">Kuvitellaan yritys, joka ottaa käyttöön OKR-työkalun, eikä tekeminen muutu. Asiakastyön tunnit eivät näy OKR:ssä, ja ne ovat ainoa maksettu tavoite.</p>
+<p id="fi-t11" data-slide="21">Organisaatiossa arkkitehtoninen kerros on kirjoitettava auki, jotta alemmat kerrokset voivat linjata reitin. Kone, joka ei kerro syytä, on Aristoteleen käsityöläinen. Arkkitehtuuri ei poista ajajaa, vaan antaa sille välineen nähdä, mihin jokainen hevonen vetää.</p>
+<p id="fi-t12" data-slide="22">Essee päättyy diagnoosiin, ei ratkaisuun. Kaikissa mahdollisissa ihmisorganisaatioissa julistetun tavoitteen rinnalla kulkee piilotettu palkkiokanava, joka ohjaa toimintaa.</p>
+</article>
+</div>
+<div class="lang" lang="en" data-lang="en">
+<header class="hero"><p class="kicker">Summary</p><h1>The Charioteer, the Horses and the Machine</h1><p class="lede">The core of the essay in three minutes.</p><div class="more">The whole essay with its sources: <a href="./?lang=en">long version</a> · <a href="slides.html?lang=en">slides</a></div><p class="by">Tapio Pitkäranta · 14.12.2026</p></header><div class="listen" data-duration="192.500" data-play="Listen" data-pause="Pause" data-title="The Charioteer, the Horses and the Machine · Summary" data-decimal="." role="region" aria-label="Listen">
+<audio preload="metadata" src="audio/tldr-en.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","The Charioteer, the Horses and the Machine"],[3.51,"p","The core of the essay in three minutes."],[6.152,"p","14.12.2026"],[9.218,"p","The previous essay asked where direction comes from. This es"],[26.217,"p","Plato pictures the soul as a chariot. The charioteer drives "],[46.303,"p","In Aristotle's chain, the end of each level is a means for t"],[64.566,"p","On Plato's ship the sailors quarrel over the helm. The quarr"],[71.597,"p","In a bank the same hierarchy is plain to see, and a leak app"],[89.915,"p","Alignment is always a matter of degree, because the concepts"],[102.844,"p","In a present-day organisation the goal is usually set with a"],[117.802,"p","A hidden reward channel runs alongside the declared goal. No"],[130.987,"p","In the model, the declared goal and the actual reward weight"],[150.797,"p","Imagine a company that introduces an OKR tool, and nothing c"],[162.476,"p","In an organisation the architectonic layer has to be written"],[180.402,"p","The essay ends in a diagnosis, not a solution. In all possib"]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Listen" title="Listen"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="Back 15 seconds" title="Back 15 seconds"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="Forward 15 seconds" title="Forward 15 seconds"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Show the passage being read aloud" aria-label="Show the passage being read aloud"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">3:12</span></span></div>
+<input class="lseek" type="range" min="0" max="192" step="1" value="0" aria-label="Position in the recording" aria-valuetext="0:00 / 3:12"></div>
+<button type="button" class="lb lhere" aria-label="Listen from here" title="Listen from here" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Speed" title="Speed"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Speed" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0.8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1.25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1.5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1.75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2.5×</button></div>
+</div>
+</div>
+<p class="lnote">The audio is synthetic: the text is read by speech synthesis.</p>
+<article class="tldr">
+<p id="en-t1" data-slide="2">The previous essay asked where direction comes from. This essay asks the next question: once there is a direction, who sets the goal and who aligns the route to it? The question begins inside one person's head and ends in a bank where thousands of agents make decisions.</p>
+<p id="en-t2" data-slide="3">Plato pictures the soul as a chariot. The charioteer drives two horses: one obeys the word, the other pulls towards whatever it wants right now. In the Republic, the three parts of the soul, reason, spirit and the appetites, correspond to the three classes of the city. The city is the soul written in large letters.</p>
+<p id="en-t3" data-slide="5">In Aristotle's chain, the end of each level is a means for the level above. The highest art is architectonic: the architect knows why something is done, the manual worker only that it is done. That is why two questions must be kept apart: who sets the goal and who aligns the route.</p>
+<p id="en-t4" data-slide="7">On Plato's ship the sailors quarrel over the helm. The quarrel is not about the route but about who may set the goal.</p>
+<p id="en-t5" data-slide="8">In a bank the same hierarchy is plain to see, and a leak appears between the layers. What a city honours is practised. The management hopes for one thing and rewards another, and the organisation obeys the reward. Now software agents are entering the bottom layer, and they obey what is written for them.</p>
+<p id="en-t6" data-slide="11">Alignment is always a matter of degree, because the concepts that describe the goal are matters of degree. The charioteer's task is to see continuously how far the horses deviate, and to correct the course.</p>
+<p id="en-t7" data-slide="12">In a present-day organisation the goal is usually set with a framework such as OKR. Its structure is the same as Aristotle's chain. Its weak point is Goodhart's law: when a measure becomes a target, it ceases to be a good measure.</p>
+<p id="en-t8" data-slide="16">A hidden reward channel runs alongside the declared goal. No one writes into a list of goals that they want a higher salary, but the reward is present every time a person chooses what to spend their time on.</p>
+<p id="en-t9" data-slide="18">In the model, the declared goal and the actual reward weight the same kinds of work differently. If a person chooses according to their reward, the allocation of time is set by the reward, not by the declared goal. A goal-setting tool that only changes the visibility of the goals does not change the allocation of time.</p>
+<p id="en-t10" data-slide="20">Imagine a company that introduces an OKR tool, and nothing changes in what people do. The hours of customer work do not appear in the OKRs, and they are the only paid goal.</p>
+<p id="en-t11" data-slide="21">In an organisation the architectonic layer has to be written out, so that the lower layers can align the route. A machine that gives no reason is Aristotle's manual worker. The architecture does not remove the charioteer; it gives the charioteer a means of seeing where each horse is pulling.</p>
+<p id="en-t12" data-slide="22">The essay ends in a diagnosis, not a solution. In all possible human organisations, a hidden reward channel runs alongside the declared goal and steers what is done.</p>
+</article>
+</div>
+</main>
+<footer><span data-i="fi">Voit valita tekstiä ja jättää kommentin; kommentointi vaatii Google-kirjautumisen, ja kommentti tallentuu nimelläsi.</span><span data-i="en" hidden>Select text to leave a comment; commenting requires Google sign-in and the comment is stored under your name.</span></footer>
+<button id="cbtn"></button>
+<div id="composer"><q id="cq"></q><textarea id="ct"></textarea><div class="row"><span id="cs"></span><button class="btn" id="cx"></button><button class="btn" id="csend" style="background:var(--accent);color:#fff;border-color:var(--accent)"></button></div></div>
+<div id="toast"></div>
+<script>
+(function(){
+var CFG={site:'essays',endpoint:'https://mypa.longshoreforrest.workers.dev/collect',
+ gid:'605639423178-s3pu2m6mkf9r50u69709u0mhchf0ha97.apps.googleusercontent.com',idKey:'unitas:identity'};
+var T={fi:{c:'Kommentoi',send:'Lähetä',cancel:'Peruuta',signin:'Kirjaudu kommentoidaksesi',out:'Kirjaudu ulos',ph:'Kirjoita kommentti…',sending:'Lähetetään…',ok:'Kiitos! Kommentti tallennettu.',fail:'Lähetys epäonnistui: ',need:'Kirjaudu ensin Googlella.',as:'Kommentoit nimellä '},
+ en:{c:'Comment',send:'Send',cancel:'Cancel',signin:'Sign in to comment',out:'Sign out',ph:'Write a comment…',sending:'Sending…',ok:'Thank you! Comment saved.',fail:'Sending failed: ',need:'Please sign in with Google first.',as:'Commenting as '}};
+var lang='fi';
+function $(s){return document.querySelector(s)}
+function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
+function setLang(l,push){lang=l;
+ document.querySelectorAll('.lang').forEach(function(e){e.classList.toggle('on',e.dataset.lang===l)});
+ document.querySelectorAll('.flag').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+ document.documentElement.lang=l;
+ document.title=l==='en'?'The Charioteer, the Horses and the Machine · Summary':'Ajaja, hevoset ja kone · Tiivistelmä';
+ document.querySelectorAll('footer [data-i]').forEach(function(e){e.hidden=e.dataset.i!==l});
+ var t=T[l];$('#csend').textContent=t.send;$('#cx').textContent=t.cancel;$('#ct').placeholder=t.ph;$('#cbtn').textContent=t.c;
+ renderWho();
+ try{localStorage.setItem('essay:lang',l)}catch(_){}
+ /* ?lang= in the URL: set on every switch; other query parameters and the hash are kept */
+ if(push)try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(_){}
+ try{document.dispatchEvent(new CustomEvent('essay:lang',{detail:l}))}catch(_){}
+ if(window.mypa&&window.mypa.track)try{window.mypa.track('lang_switch',{lang:l})}catch(_){}
+}
+document.querySelectorAll('.flag').forEach(function(b){b.onclick=function(){setLang(b.dataset.set,true)}});
+var q=(location.search.match(/[?&]lang=(fi|en)/)||[])[1];
+var st;try{st=localStorage.getItem('essay:lang')}catch(_){}
+setLang(q||st||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.language?'en':'fi')),false);
+/* --- Google sign-in --- */
+function idn(){try{var r=JSON.parse(localStorage.getItem(CFG.idKey)||'null');if(r&&r.idToken&&(!r.exp||r.exp*1000>Date.now()))return r}catch(_){}return null}
+function jwt(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(_){return null}}
+var gis=false;
+function onCred(r){var c=r&&r.credential&&jwt(r.credential);if(!c)return;
+ try{localStorage.setItem(CFG.idKey,JSON.stringify({email:c.email||'',name:c.name||c.email||'',sub:c.sub||'',picture:c.picture||'',idToken:r.credential,exp:c.exp||0,t:Date.now()}))}catch(_){}
+ renderWho()}
+function renderWho(){var w=$('#who'),i=idn(),t=T[lang];w.innerHTML='';
+ if(i){if(i.picture){var im=document.createElement('img');im.src=i.picture;im.referrerPolicy='no-referrer';w.appendChild(im)}
+  var n=document.createElement('span');n.textContent=i.name;w.appendChild(n);
+  var b=document.createElement('button');b.textContent=t.out;b.onclick=function(){try{localStorage.removeItem(CFG.idKey)}catch(_){}try{google.accounts.id.disableAutoSelect()}catch(_){}renderWho()};w.appendChild(b)}
+ else{var d=document.createElement('span');w.appendChild(d);
+  if(gis)google.accounts.id.renderButton(d,{type:'standard',size:'medium',theme:'outline',text:'signin_with',locale:lang});
+  else{var b2=document.createElement('button');b2.textContent=t.signin;w.appendChild(b2)}}}
+var gs=document.createElement('script');gs.src='https://accounts.google.com/gsi/client';gs.async=true;
+gs.onload=function(){try{google.accounts.id.initialize({client_id:CFG.gid,callback:onCred,auto_select:true,use_fedcm_for_prompt:true});gis=true;renderWho()}catch(e){console.warn(e)}};
+document.head.appendChild(gs);
+/* --- kommentointi: tekstin valinta --- */
+var sel=null;
+function activeLang(){return document.querySelector('.lang.on')}
+document.addEventListener('selectionchange',function(){
+ var s=getSelection(),b=$('#cbtn');
+ if(!s||s.isCollapsed||!s.rangeCount){if(document.activeElement!==b)b.style.display='none';return}
+ var r=s.getRangeAt(0),a=activeLang();
+ if(!a||!a.contains(r.commonAncestorContainer)){b.style.display='none';return}
+ var txt=s.toString().trim();if(txt.length<3){b.style.display='none';return}
+ var rc=r.getBoundingClientRect();
+ sel={quote:txt.slice(0,600),section:(r.startContainer.parentElement.closest('section')||{}).id||''};
+ b.style.display='block';b.style.left=Math.max(8,rc.left+scrollX)+'px';b.style.top=(rc.bottom+scrollY+8)+'px'});
+$('#cbtn').onmousedown=function(e){e.preventDefault()};
+$('#cbtn').onclick=function(){
+ if(!idn()){toast(T[lang].need);return}
+ $('#cq').textContent='“'+sel.quote+'”';$('#cs').textContent=T[lang].as+idn().name;$('#ct').value='';
+ $('#composer').style.display='block';$('#cbtn').style.display='none';$('#ct').focus()};
+$('#cx').onclick=function(){$('#composer').style.display='none'};
+$('#csend').onclick=async function(){
+ var i=idn(),m=$('#ct').value.trim().slice(0,4000);if(!i){toast(T[lang].need);return}if(!m)return;
+ var b=$('#csend'),lbl=b.textContent;b.disabled=true;b.textContent=T[lang].sending;
+ try{
+  var body=JSON.stringify({site:CFG.site,path:location.pathname,event:'feedback',
+   extra:{kind:'selection',category:'comment',message:m,quote:sel.quote,section:sel.section,lang:lang,v:'2026-12-14/tldr',url:location.origin+location.pathname},
+   user:{email:i.email,name:i.name,sub:i.sub},idToken:i.idToken});
+  var r=await fetch(CFG.endpoint,{method:'POST',mode:'cors',keepalive:true,headers:{'content-type':'text/plain;charset=UTF-8'},body:body});
+  if(!r.ok&&r.status!==204&&r.status!==0)throw new Error('HTTP '+r.status);
+  toast(T[lang].ok);$('#composer').style.display='none';
+ }catch(e){toast(T[lang].fail+(e.message||e))}
+ b.disabled=false;b.textContent=lbl};
+})();
+</script>
+<script>
+(function(){
+/* Essay audio player: one compact sticky bar per language (only when that audio exists).
+   - First play starts from the reader's position (heading/paragraph start times from the
+     embedded timings, measured when the audio was made); after that play resumes where it paused.
+   - "From here" moves playback to the current reading position on request.
+   - The bar shows the current part; the page never scrolls by itself. */
+var RATE_KEY='essay:rate',SKIP=15;
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x}
+function norm(s){return (s||'').replace(/\s+/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim()}
+function plain(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('sup'),function(s){s.remove()});return norm(c.textContent)}
+var topbar=document.querySelector('header.top');
+function topH(){return topbar?topbar.getBoundingClientRect().height:0}
+function setTopH(){document.documentElement.style.setProperty('--toph',Math.round(topH())+'px')}
+setTopH();addEventListener('resize',setTopH);
+if(topbar&&window.ResizeObserver)new ResizeObserver(setTopH).observe(topbar);
+var players=[].slice.call(document.querySelectorAll('.listen'));
+function savedRate(){var r;try{r=parseFloat(localStorage.getItem(RATE_KEY))}catch(_){}return r}
+function activePlayer(){for(var i=0;i<players.length;i++){var l=players[i].closest('.lang');if(!l||l.classList.contains('on'))return players[i]}return null}
+
+players.forEach(function(box){
+ var a=box.querySelector('audio'),btn=box.querySelector('.lplay'),back=box.querySelector('.lback'),fwd=box.querySelector('.lfwd'),
+  here=box.querySelector('.lhere'),rbtn=box.querySelector('.lrate'),rv=box.querySelector('.lrv'),menu=box.querySelector('.lmenu'),
+  seek=box.querySelector('.lseek'),cur=box.querySelector('.lcur'),tot=box.querySelector('.ltot'),part=box.querySelector('.lpart'),
+  root=box.closest('.lang')||document,seeking=false,started=false,positioned=false,rateV=1,curBlock=-1,lastPos=0;
+ /* timings → readable elements of this language, in reading order (same rules as audio_text.py) */
+ var times=[];try{times=JSON.parse(box.querySelector('.ltimes').textContent)||[]}catch(_){}
+ var cands=[].filter.call(root.querySelectorAll('h1,h2,p'),function(e){return !e.closest('.listen,.lnote,.sources,.kicker,.num')});
+ var blocks=[],ci=0;
+ times.forEach(function(t){var want=norm(t[2]).slice(0,40);
+  for(var j=ci;j<Math.min(cands.length,ci+4);j++){var got=plain(cands[j]);
+   if(want&&(got.indexOf(want)===0||got.indexOf(want)>=0&&want.length<16)){blocks.push({t:t[0],el:cands[j]});ci=j+1;return}}});
+ box.dataset.mapped=blocks.length+'/'+times.length;
+ function label(el){var s=el.closest('section');if(!s)return plain(root.querySelector('h1')||el);
+  var n=s.querySelector('.num'),h=s.querySelector('h2');return (n?n.textContent.trim()+' ':'')+(h?plain(h):'')}
+ function total(){return isFinite(a.duration)&&a.duration>0?a.duration:parseFloat(box.dataset.duration)||0}
+ function setTime(t){a.currentTime=Math.min(Math.max(0,t),Math.max(0,total()-0.25));positioned=true;sync()}
+ function blockAt(t){var k=-1;for(var i=0;i<blocks.length;i++){if(blocks[i].t<=t+0.05)k=i;else break}return k}
+ /* reading position: first readable element not yet scrolled past the top bars */
+ function readingBlock(){if(!blocks.length)return -1;
+  var line=topH()+(box.getBoundingClientRect().top<=topH()+1?box.getBoundingClientRect().height:0)+24;
+  for(var i=0;i<blocks.length;i++)if(blocks[i].el.getBoundingClientRect().bottom>line)return i;
+  return blocks.length-1}
+ function readingTime(){var i=readingBlock();return i<=0?0:blocks[i].t}
+ function applyRate(){a.defaultPlaybackRate=rateV;a.playbackRate=rateV;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+  rv.textContent=String(rateV).replace('.',box.dataset.decimal||'.')+'×';
+  [].forEach.call(menu.querySelectorAll('[data-rate]'),function(b){b.setAttribute('aria-checked',parseFloat(b.dataset.rate)===rateV)})}
+ function setRate(r,share){rateV=r;applyRate();if(!share)return;try{localStorage.setItem(RATE_KEY,String(r))}catch(_){}
+  players.forEach(function(o){if(o!==box&&o._setRate)o._setRate(r,false)})}
+ box._setRate=setRate;
+ function sync(){var t=a.currentTime||0,T=total();if(!seeking)seek.value=Math.floor(t);seek.max=Math.max(1,Math.floor(T));
+  cur.textContent=fmtTime(t);tot.textContent=fmtTime(T);seek.setAttribute('aria-valuetext',fmtTime(t)+' / '+fmtTime(T));
+  var k=blockAt(t);if(k!==curBlock){curBlock=k;part.textContent=k>=0&&started?label(blocks[k].el):''}
+  if(started&&'mediaSession'in navigator&&navigator.mediaSession.setPositionState&&Math.abs(t-lastPos)>2){lastPos=t;
+   try{navigator.mediaSession.setPositionState({duration:T,playbackRate:rateV,position:Math.min(t,T)})}catch(_){}}}
+ function state(){var p=!a.paused&&!a.ended;box.classList.toggle('playing',p);
+  var l=p?box.dataset.pause:box.dataset.play;btn.setAttribute('aria-label',l);btn.title=l;
+  if(p){if(!started){started=true;here.hidden=false;curBlock=-2;sync()}session()}
+  if('mediaSession'in navigator)try{navigator.mediaSession.playbackState=p?'playing':'paused'}catch(_){}}
+ function session(){if(!('mediaSession'in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:box.dataset.title,artist:'Tapio Pitkäranta',album:'Essays'})}catch(_){}
+  var h={play:play,pause:function(){a.pause()},
+   seekbackward:function(d){skip(-((d&&d.seekOffset)||SKIP))},seekforward:function(d){skip((d&&d.seekOffset)||SKIP)},
+   seekto:function(d){setTime(d.seekTime)}};
+  for(var k in h)try{navigator.mediaSession.setActionHandler(k,h[k])}catch(_){}}
+ function play(){players.forEach(function(o){var oa=o.querySelector('audio');if(oa!==a)oa.pause()});
+  if(!started&&!positioned){var t=readingTime();if(t>0)setTime(t)}
+  applyRate();var p=a.play();if(p&&p.catch)p.catch(function(){})}
+ function toggle(){if(a.paused)play();else a.pause()}
+ function skip(d){setTime((a.currentTime||0)+d)}
+ box._toggle=toggle;box._skip=skip;
+ var r0=savedRate();rateV=r0&&menu.querySelector('[data-rate="'+r0+'"]')?r0:(parseFloat((menu.querySelector('[aria-checked=true]')||{dataset:{}}).dataset.rate)||1);
+ applyRate();sync();
+ btn.addEventListener('click',toggle);
+ back.addEventListener('click',function(){skip(-SKIP)});
+ fwd.addEventListener('click',function(){skip(SKIP)});
+ here.addEventListener('click',function(){setTime(readingTime());if(a.paused)play()});
+ part.addEventListener('click',function(){if(curBlock>=0&&blocks[curBlock])blocks[curBlock].el.scrollIntoView({block:'start'})});
+ function closeMenu(focus){menu.hidden=true;rbtn.setAttribute('aria-expanded','false');if(focus)rbtn.focus()}
+ rbtn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;rbtn.setAttribute('aria-expanded',String(open));
+  if(open)(menu.querySelector('[aria-checked=true]')||menu.querySelector('button')).focus()});
+ menu.addEventListener('click',function(e){var b=e.target.closest('[data-rate]');if(!b)return;setRate(parseFloat(b.dataset.rate),true);closeMenu(true)});
+ menu.addEventListener('keydown',function(e){var bs=[].slice.call(menu.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+  if(e.key==='Escape'){closeMenu(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}else return;e.preventDefault()});
+ document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.lrate,.lmenu'))closeMenu(false)});
+ seek.addEventListener('input',function(){seeking=true;cur.textContent=fmtTime(+seek.value)});
+ seek.addEventListener('change',function(){seeking=false;setTime(+seek.value)});
+ seek.addEventListener('keydown',function(e){var d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-30,PageUp:30}[e.key];
+  if(e.key==='Home'||e.key==='End'){setTime(e.key==='Home'?0:total())}else if(d){skip(d)}else return;e.preventDefault()});
+ a.addEventListener('loadedmetadata',sync);a.addEventListener('durationchange',sync);a.addEventListener('timeupdate',sync);
+ a.addEventListener('seeked',sync);
+ ['play','pause','ended'].forEach(function(ev){a.addEventListener(ev,state)});
+ a.addEventListener('ratechange',function(){if(Math.abs(a.playbackRate-rateV)>1e-6)applyRate()});
+ a.addEventListener('error',function(){a.pause();box.hidden=true;var n=box.nextElementSibling;if(n&&n.classList.contains('lnote'))n.hidden=true});
+ function stuck(){box.classList.toggle('stuck',box.getBoundingClientRect().top<=topH()+1)}
+ addEventListener('scroll',stuck,{passive:true});stuck();
+});
+/* keyboard: Space = play/pause, ←/→ = 15 s, when focus is on the page (not in a control or text field) */
+document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,button,a,[contenteditable],#composer'))return;
+ var p=activePlayer();if(!p||p.hidden)return;
+ if(e.key===' '||e.key==='Spacebar'){p._toggle()}else if(e.key==='ArrowLeft'){p._skip(-SKIP)}else if(e.key==='ArrowRight'){p._skip(SKIP)}else return;
+ e.preventDefault()});
+document.addEventListener('essay:lang',function(e){players.forEach(function(o){if(!o.closest('[data-lang="'+e.detail+'"]'))o.querySelector('audio').pause()})});
+})();
+</script>
+<script type="application/json" id="ovcfg">{"page":"tldr","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-2/2",2],[5,"osa-3/1",3],[6,"osa-3/4",3],[7,"osa-4/1",4],[8,"osa-5/3",5],[9,"osa-5/4",5],[10,"osa-6/1",6],[11,"osa-7/2",6],[12,"osa-8/1",7],[13,"osa-8/2",7],[14,"osa-8/3",7],[15,"osa-8/4",7],[16,"osa-9/1",8],[17,"osa-9/2",8],[18,"osa-10/1",9],[19,"osa-10/4",9],[20,"osa-11/2",10],[21,"osa-12/1",11],[22,"osa-13/2",12],[23,"osa-13/2",12],[24,"osa-14/1",null],[25,"lahteet",null]]}</script>
+<script>
+(function(){
+/* Two-way overlay between the text pages (long essay, summary) and the slides.
+   - Text page: every paragraph a slide is made from gets a "▦ N" marker; the floating
+     "Slides" button opens the slide that matches the reading position, in an overlay.
+   - Slides page: each slide opens the matching passage of the long essay or the summary
+     (or a reference) in an overlay.
+   - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
+     overlay: the parent closes the overlay and moves to the passage / slide.
+   Config: JSON block #ovcfg = {page, has_tldr, slides:[[n, essayAt, tldrN]], t}.
+   essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
+var C=JSON.parse(document.getElementById('ovcfg').textContent);
+var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
+if(EMBED)de.classList.add('embed');
+var PAGES={essay:'./',tldr:'tldr.html',slides:'slides.html'};
+function lang(){var on=document.querySelector('.lang.on,.deck.on');return on?on.getAttribute('data-lang'):(de.lang||'fi')}
+function T(){return C.t[lang()]||C.t.fi}
+function url(page,params,hash){var u=PAGES[page]+'?'+params.join('&');return u+(hash?'#'+hash:'')}
+
+/* --- resolving a passage on this text page --- */
+function essayEl(at,L){var r=document.querySelector('.lang[data-lang="'+L+'"]');if(!r||!at)return null;
+ var k=String(at).split('/'),sec;
+ if(k[0]==='ref')return r.querySelector('#'+L+'-l'+k[1]);
+ if(k[0]==='top')sec=r.querySelector('.hero');
+ else if(k[0]==='closing')sec=r.querySelector('.closing');
+ else if(k[0]==='lahteet')sec=r.querySelector('.sources');
+ else sec=r.querySelector('#'+L+'-'+k[0]);
+ if(!sec)return null;
+ if(k[1]){var ps=[].filter.call(sec.querySelectorAll('p'),function(p){return !p.closest('.listen,.lnote')});return ps[+k[1]-1]||sec}
+ return sec}
+function tldrEl(n,L){return n==null?null:document.getElementById(L+'-t'+n)}
+function textEl(at,L){return C.page==='essay'?essayEl(at,L):C.page==='tldr'?tldrEl(at,L):null}
+function atOf(s){return C.page==='essay'?s[1]:s[2]}
+function show(at){var el=textEl(at,lang());if(!el)return false;
+ el.scrollIntoView({block:at==='top'?'start':'center',behavior:'instant'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return true}
+
+/* --- overlay --- */
+var ov=null,fr=null;
+function close(){if(!ov||ov.hidden)return;ov.hidden=true;document.body.style.overflow='';fr.src='about:blank';if(ov._back)try{ov._back.focus()}catch(_){}}
+function open(u,title){
+ if(!ov){ov=document.createElement('div');ov.className='ovl';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
+  ov.innerHTML='<div class="ovbox"><div class="ovbar"><span class="ovt"></span><a class="ovfull" target="_top"></a><button type="button" class="ovx"></button></div><iframe></iframe></div>';
+  document.body.appendChild(ov);fr=ov.querySelector('iframe');
+  ov.addEventListener('click',function(e){if(e.target===ov)close()});ov.querySelector('.ovx').onclick=close}
+ var t=T();ov.querySelector('.ovt').textContent=title||'';ov.querySelector('.ovx').textContent='✕ '+t.close;
+ var full=ov.querySelector('.ovfull');full.textContent=t.full;full.href=u.replace('embed=1&','');
+ ov._back=document.activeElement;fr.src=u;ov.hidden=false;document.body.style.overflow='hidden';ov.querySelector('.ovx').focus()}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&ov&&!ov.hidden){close();e.preventDefault()}});
+function slidesUrl(n){return url('slides',['embed=1','lang='+lang()],String(n))}
+function textUrl(page,at){return url(page,['embed=1','lang='+lang(),'at='+encodeURIComponent(at)])}
+function toParent(msg){try{parent.postMessage(Object.assign({essayOverlay:1},msg),'*')}catch(_){}}
+
+/* open a slide (from a text page) */
+function goSlide(n){if(EMBED&&parent!==window)toParent({go:'slide',n:n});else open(slidesUrl(n),T().slides+' · '+n)}
+/* open a passage (from the slides page, or from another text page) */
+function goText(page,at){
+ if(EMBED&&parent!==window){toParent({go:'text',page:page,at:at});return}
+ if(page===C.page){show(at);return}
+ open(textUrl(page,at),page==='essay'?T().essay:T().tldr)}
+
+window.addEventListener('message',function(e){var d=e.data;
+ if(!d||!d.essayOverlay||!fr||e.source!==fr.contentWindow)return;
+ if(d.go==='slide'&&C.page==='slides'){close();if(window.slideGo)window.slideGo(d.n)}
+ else if(d.go==='text'){if(d.page===C.page){close();show(d.at)}else{close();goText(d.page,d.at)}}});
+
+/* --- navigation links in the top bar --- */
+var bar=document.querySelector('header.top .in');
+var nav=document.createElement('nav');nav.className='ovnav';
+if(bar){var site=bar.querySelector('.site');bar.insertBefore(nav,site?site.nextSibling:bar.firstChild)}
+function renderNav(){var t=T(),L=lang();nav.innerHTML='';
+ [['essay',t.essay],['tldr',t.tldr],['slides',t.slides]].forEach(function(p){if(p[0]==='tldr'&&!C.has_tldr)return;
+  var a=document.createElement('a');a.href=url(p[0],['lang='+L]);a.textContent=p[1];if(p[0]===C.page)a.setAttribute('aria-current','page');nav.appendChild(a)})}
+
+/* --- text pages: markers and the floating button --- */
+var btn=null;
+function markers(){if(C.page==='slides')return;
+ [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
+ ['fi','en'].forEach(function(L){C.slides.forEach(function(s){var el=textEl(atOf(s),L);
+  if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
+  var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
+  b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
+  b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
+function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
+ C.slides.forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
+  if(top<line&&top>bestTop){best=s[0];bestTop=top}});
+ return best||C.slides[0][0]}
+if(C.page!=='slides'&&!EMBED){btn=document.createElement('button');btn.type='button';btn.className='ovbtn';
+ btn.onclick=function(){goSlide(currentSlide())};document.body.appendChild(btn)}
+function labels(){renderNav();if(btn)btn.textContent='▦ '+T().slides}
+document.addEventListener('essay:lang',labels);labels();markers();
+
+/* start at ?at= (a passage asked for by the slides page) */
+var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
+})();
+</script>
+</body>
+</html>
