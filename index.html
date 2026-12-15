@@ -80,14 +80,16 @@ main{max-width:1080px;margin:0 auto;padding:0 20px 72px}
 .go-main:hover{background:transparent;color:var(--accent)}
 a.go[type="audio/mp4"] .ic{fill:currentColor;stroke:none}
 
-.feature{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:40px 0 0}
-.feature .art{border-bottom:0;border-right:1px solid var(--rule);min-height:360px;padding:18px}
-.feature .body{padding:44px 44px 40px;align-self:center}
-.feature .ttl{font-size:clamp(32px,3.6vw,46px)}
-.feature .lede{font-size:22px;font-style:italic}
+/* every essay card has the same full-width layout (newest only adds the "latest" kicker);
+   earlier essays stack below it in one column, so new essays need no per-card styling */
+.essay{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:40px 0 0}
+.essay .art{border-bottom:0;border-right:1px solid var(--rule);min-height:360px;padding:18px}
+.essay .body{padding:44px 44px 40px;align-self:center}
+.essay .ttl{font-size:clamp(32px,3.6vw,46px)}
+.essay .lede{font-size:22px;font-style:italic}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:28px}
-.grid .art{aspect-ratio:16/9;padding:6px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;margin-top:28px}
+.grid .essay{margin:0}
 
 /* motif vocabulary (site/motifs/*.svg and generated ones) */
 .motif .m-grid circle{fill:var(--dot)}
@@ -119,15 +121,15 @@ footer.foot{max-width:1040px;margin:0 auto;padding:22px 0 44px;border-top:1px so
  .mast{grid-template-columns:1fr;padding:40px 0 24px;gap:14px}
  .ribbon{max-width:420px}
  .count{text-align:left}
- .feature{grid-template-columns:1fr;margin-top:28px}
- .feature .art{border-right:0;border-bottom:1px solid var(--rule);min-height:0;aspect-ratio:16/10;padding:8px}
- .feature .body{padding:26px 22px 26px}
+ .essay{grid-template-columns:1fr;margin-top:28px}
+ .essay .art{border-right:0;border-bottom:1px solid var(--rule);min-height:0;aspect-ratio:16/10;padding:8px}
+ .essay .body{padding:26px 22px 26px}
 }
 @media (max-width:480px){
  body{font-size:18.5px}
  header.top .in{padding:8px 14px}
  main{padding:0 14px 56px}
- .feature .lede,.lede{font-size:19px}
+ .essay .lede{font-size:19px}
  .go{padding:8px 12px}
  .mast h1 .other{display:block}
  footer.foot{margin:0 14px}
