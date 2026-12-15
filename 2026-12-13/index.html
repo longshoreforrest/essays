@@ -97,6 +97,11 @@ header.top .site{margin-right:0}
 html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
 html.embed .hero{padding-top:24px}
 @media print{.ovbtn,.slref,.ovl{display:none!important}}
+header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
+header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
+header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
+@media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
 </style>
 <script>
 window.__MYPA_SITE__='essays';
@@ -108,11 +113,14 @@ window.__MYPA_EXTRA__={v:'2026-12-13'};
 </head>
 <body>
 <header class="top"><div class="in">
-  <span class="site">Tapio Pitkäranta · Essays</span>
+  <a class="site home" id="home" href="../?lang=fi"><span class="ar" aria-hidden="true">&#8249;</span> <span class="hl">Kaikki esseet</span><span class="hs">Esseet</span></a>
   <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
   <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
   <span id="who"></span>
 </div></header>
+<script>(function(){var a=document.getElementById('home');if(!a)return;var L={fi:'Kaikki esseet',en:'All essays'},S={fi:'Esseet',en:'Essays'};
+function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?lang='+l;a.querySelector('.hl').textContent=L[l];a.querySelector('.hs').textContent=S[l];a.title=l==='en'?'All essays (front page)':'Kaikki esseet (etusivu)'}
+u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
 <main>
 <div class="lang" lang="fi" data-lang="fi">
 <header class="hero"><p class="kicker">Essee</p><h1>Sisäinen ääni, joka ei kerro syytä</h1><p class="lede">Tiedämme usein suunnan ennen kuin osaamme perustella sen. Selitys tulee jälkikäteen, ja se voi olla tosi tai pelkkä hyvä tarina. Sama koskee kokonaisia yhteisöjä. Mitä on velkaa se, joka tälle äänelle puhuu?</p><p class="by">Tapio Pitkäranta · 13.12.2026</p></header><div class="listen" data-duration="1087.000" data-play="Kuuntele" data-pause="Tauko" data-title="Sisäinen ääni, joka ei kerro syytä" data-decimal="," role="region" aria-label="Kuuntelu">

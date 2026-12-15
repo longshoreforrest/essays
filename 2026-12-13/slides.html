@@ -61,7 +61,7 @@ body.grid .sf button{pointer-events:none}
  .sk{font-size:calc(var(--u)*2.9)}.slide .q{font-size:calc(var(--u)*4.6)}.k-title ul{font-size:calc(var(--u)*5)}
  .sf{left:calc(var(--u)*8);bottom:calc(var(--u)*4);font-size:calc(var(--u)*3.1);flex-wrap:wrap;row-gap:calc(var(--u)*2)}.sf button{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*1.4) calc(var(--u)*2.4)}.sf .tt{display:none}
  #stage{display:block;overflow:auto;padding:2vw}.deck.on{display:block;height:auto}.slide{margin:0 auto}
- header.top .site{display:none}}
+ }
 @media print{@page{size:landscape;margin:0}body{display:block;overflow:visible;background:#fff}header.top,.ctl,.prog{display:none}
  .deck.on{display:block}.slide{--u:2.8mm;display:flex!important;box-shadow:none;border-radius:0;page-break-after:always;break-after:page}.sf button{display:none}}
 /* Illustrated slides (rule E-6): slide kind "figure" in public/slides.json.
@@ -129,6 +129,11 @@ header.top .site{margin-right:0}
 html.embed header.top,html.embed body>footer,html.embed .ovbtn,html.embed #cbtn{display:none!important}
 html.embed .hero{padding-top:24px}
 @media print{.ovbtn,.slref,.ovl{display:none!important}}
+header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
+header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
+header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
+@media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
 </style>
 <script>
 window.__MYPA_SITE__='essays';
@@ -140,11 +145,14 @@ window.__MYPA_EXTRA__={v:'2026-12-13/slides',view:'slides'};
 </head>
 <body>
 <header class="top"><div class="in">
-  <span class="site">Tapio Pitkäranta · Essays</span>
+  <a class="site home" id="home" href="../?lang=fi"><span class="ar" aria-hidden="true">&#8249;</span> <span class="hl">Kaikki esseet</span><span class="hs">Esseet</span></a>
   <span style="margin-left:auto"></span>
   <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
   <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
 </div></header>
+<script>(function(){var a=document.getElementById('home');if(!a)return;var L={fi:'Kaikki esseet',en:'All essays'},S={fi:'Esseet',en:'Essays'};
+function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?lang='+l;a.querySelector('.hl').textContent=L[l];a.querySelector('.hs').textContent=S[l];a.title=l==='en'?'All essays (front page)':'Kaikki esseet (etusivu)'}
+u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
 <div id="stage">
 <div class="deck" lang="fi" data-lang="fi"><section class="slide k-title" id="fi-s1" data-n="1"><div class="sk">Essee · Tapio Pitkäranta · 13.12.2026</div><h1>Sisäinen ääni, joka ei kerro syytä</h1><ul><li>Vaisto, selitys ja tarinoiden taistelu</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><span class="no">1 / 27</span></footer></section><section class="slide k-claim" id="fi-s2" data-n="2"><div class="sk">Väite</div><h2>Suunta tulee ensin, selitys jälkikäteen</h2><ul><li>Tiedämme usein suunnan ennen kuin osaamme perustella sen.</li><li>Jälkikäteinen selitys voi olla tosi tai pelkkä hyvä tarina.</li><li>Sama koskee kokonaisia yhteisöjä.</li></ul><p class="q">Mitä on velkaa se, joka tälle äänelle puhuu?</p><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><button type="button" data-go="essay" data-at="top">Esseessä ›</button><button type="button" data-go="tldr" data-at="1">Tiivistelmässä ›</button><span class="no">2 / 27</span></footer></section><section class="slide k-point" id="fi-s3" data-n="3"><div class="sk">I · Vaisto kulkee edellä</div><h2>Ääni, joka pysäyttää mutta ei perustele</h2><ul><li>Sokrates, 399 eaa.: ääni ei käske, se vain pysäyttää, eikä kerro syytä.</li><li>Menon: oikea käsitys vie perille kuin tieto, mutta karkaa, ellei sitä sidota syyllä.</li><li>Vaisto = oikea käsitys, jota ei ole vielä sidottu.</li><li>Jobs: pisteet voi yhdistää vasta taaksepäin katsoen.</li></ul><footer class="sf"><span class="tt">Sisäinen ääni, joka ei kerro syytä</span><span class="refs">Lähteet<a href="./#fi-l1" data-go="essay" data-at="ref/1">1</a><a href="./#fi-l2" data-go="essay" data-at="ref/2">2</a><a href="./#fi-l3" data-go="essay" data-at="ref/3">3</a></span><button type="button" data-go="essay" data-at="osa-1/1">Esseessä ›</button><button type="button" data-go="tldr" data-at="2">Tiivistelmässä ›</button><span class="no">3 / 27</span></footer></section><section class="slide k-figure" id="fi-s4" data-n="4" data-illustrated="1"><div class="sk">I · Vaisto kulkee edellä · Vertauskuva</div><h2>Pisteet yhdistyvät vasta taaksepäin katsoen</h2><div class="fig"><div class="art" role="img" aria-label="Pisteet yhdistyvät vasta taaksepäin katsoen"><svg viewBox="0 0 440 280" xmlns="http://www.w3.org/2000/svg">
   <rect class="pane" x="1" y="1" width="208" height="276" rx="10"/>
