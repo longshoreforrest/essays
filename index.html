@@ -1,33 +1,192 @@
 <!doctype html>
-<html lang="fi">
+<html lang="fi" data-l="fi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tapio Pitkäranta · Esseet · Essays</title>
+<title>Esseet · Tapio Pitkäranta</title>
 <meta name="description" content="Tapio Pitkärannan esseet: pitkä versio, tiivistelmä, kalvot ja ääni suomeksi ja englanniksi. Essays by Tapio Pitkäranta in Finnish and English.">
-<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2712%27 cy=%2716%27 r=%276%27 fill=%27%23c4470f%27/%3E%3Cpath d=%27M20 8a11 11 0 0 1 0 16%27 fill=%27none%27 stroke=%27%234f46e5%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
+<script>
+/* language before first paint: ?lang= > the reader's last choice on any essay page > browser */
+(function(){var q=(location.search.match(/[?&]lang=(fi|en)/)||[])[1],s;try{s=localStorage.getItem('essay:lang')}catch(_){}
+var l=q||s||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.language?'en':'fi'));
+document.documentElement.lang=l;document.documentElement.setAttribute('data-l',l)})();
+</script>
 <style>
-:root{--bg:#faf8f4;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5}
-@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#e6e4de;--muted:#9aa1b0;--rule:#2d323d;--accent:#8b83ff}}
-body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.5 "EB Garamond",Georgia,serif}
-main{max-width:760px;margin:0 auto;padding:56px 16px 80px}
-h1{font-weight:500;font-size:40px;margin:0 0 6px}
-.sub{font:14px Inter,sans-serif;color:var(--muted);margin:0 0 36px}
-ol{list-style:none;padding:0;margin:0}
-li{border-top:1px solid var(--rule);padding:18px 0;display:grid;gap:2px}
-.d{font:600 12px Inter,sans-serif;letter-spacing:.12em;color:var(--accent)}
-.t{font-size:27px;color:var(--ink);text-decoration:none;line-height:1.2}.t:hover{text-decoration:underline}
-.e{font-style:italic;color:var(--muted)}
-.l{font:13px Inter,sans-serif;margin-top:6px}.l a{color:var(--accent)}
+:root{--bg:#faf8f4;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5;--on-accent:#fff;--panel:#fff;
+ --soft:#e9e7fa;--soft2:#f3f1e9;--warm:#c4470f;--warm-soft:#fde6d8;--teal:#0d7a6b;--dot:#cfc9ba;
+ --serif:"EB Garamond","Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+ --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#e6e4de;--muted:#a3aab8;--rule:#2d323d;--accent:#8b83ff;--on-accent:#12131a;--panel:#1b1f28;
+ --soft:#232744;--soft2:#1f232d;--warm:#ff9a68;--warm-soft:#3b2a24;--teal:#4cc3ae;--dot:#363c49}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:20px;line-height:1.5}
+html[data-l=fi] .lang[data-lang=en],html[data-l=en] .lang[data-lang=fi]{display:none!important}
+html[data-l=fi] [data-i=en],html[data-l=en] [data-i=fi]{display:none!important}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--panel);padding:8px 12px;z-index:30;font:14px var(--sans)}
+.skip:focus{left:8px}
+
+/* top bar: same as the essay pages */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:13px;color:var(--muted)}
+header.top .in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:10px}
+header.top .site{margin-right:auto;letter-spacing:.04em}
+.flag{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:5px 8px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px var(--sans);min-height:32px}
+.flag[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.flag svg{width:22px;height:15px;border-radius:2px;display:block}
+
+main{max-width:1080px;margin:0 auto;padding:0 20px 72px}
+
+/* masthead */
+.mast{display:grid;grid-template-columns:1fr minmax(0,420px);align-items:end;gap:24px;padding:64px 0 34px;border-bottom:1px solid var(--rule)}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;display:flex;align-items:center;gap:10px}
+.eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--warm);display:inline-block}
+.mast h1{font-weight:500;font-size:clamp(46px,8vw,84px);line-height:.98;letter-spacing:-.02em;margin:0 0 14px}
+.mast h1 .other{color:var(--muted);font-style:italic;font-weight:400}
+.mast .sub{font:15px/1.5 var(--sans);color:var(--muted);margin:0;max-width:34em}
+.ribbon{width:100%;height:auto;display:block;overflow:visible}
+.ribbon .r-axis{stroke:var(--rule);stroke-width:1.5}
+.ribbon .r-ring{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-dasharray:3 4;opacity:.7}
+.ribbon .r-node{fill:var(--accent)}
+.ribbon .r-now{fill:var(--warm)}
+.ribbon .r-wave{fill:none;stroke:var(--warm);stroke-width:2;stroke-linecap:round;opacity:calc(1 - var(--k)*.25)}
+.count{font:500 12px var(--mono);letter-spacing:.08em;color:var(--muted);text-align:right;margin:8px 0 0;text-transform:uppercase}
+
+/* essay cards */
+.essay{position:relative;background:var(--panel);border:1px solid var(--rule);border-radius:16px;overflow:hidden;display:grid;transition:box-shadow .25s ease,transform .25s ease}
+.essay:hover{box-shadow:0 14px 36px rgba(20,24,40,.10);transform:translateY(-2px)}
+.art{background:radial-gradient(120% 90% at 22% 60%,var(--soft) 0%,var(--soft2) 70%);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--rule)}
+.motif{width:100%;height:100%;max-height:340px;display:block}
+.body{padding:26px 26px 24px}
+.kick{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.kick .new{color:var(--warm);display:inline-flex;align-items:center;gap:7px}
+.kick .new::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.ttl{font-weight:500;font-size:28px;line-height:1.12;letter-spacing:-.01em;margin:0 0 6px}
+.ttl a{color:var(--ink);text-decoration:none;background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;transition:background-size .3s ease}
+.ttl a:hover{background-size:100% 2px}
+.alt{font-style:italic;color:var(--muted);margin:0 0 16px;font-size:.95em;line-height:1.3}
+.lede{margin:0 0 18px;font-size:20px;line-height:1.5}
+.meta{font:500 12.5px/1.4 var(--mono);color:var(--muted);margin:0 0 20px;display:flex;flex-wrap:wrap;gap:4px 18px}
+.meta span{white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.go{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;border:1px solid var(--rule);border-radius:999px;color:var(--ink);text-decoration:none;font:500 14px/1 var(--sans);background:var(--bg);transition:border-color .2s,background-color .2s}
+.go:hover{border-color:var(--accent);color:var(--accent)}
+.go small{font:500 11.5px/1 var(--mono);color:var(--muted)}
+.go .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.go-main{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.go-main:hover{background:transparent;color:var(--accent)}
+a.go[type="audio/mp4"] .ic{fill:currentColor;stroke:none}
+
+.feature{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);margin:40px 0 0}
+.feature .art{border-bottom:0;border-right:1px solid var(--rule);min-height:360px;padding:18px}
+.feature .body{padding:44px 44px 40px;align-self:center}
+.feature .ttl{font-size:clamp(32px,3.6vw,46px)}
+.feature .lede{font-size:22px;font-style:italic}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:28px}
+.grid .art{aspect-ratio:16/9;padding:6px}
+
+/* motif vocabulary (site/motifs/*.svg and generated ones) */
+.motif .m-grid circle{fill:var(--dot)}
+.motif .m-ring{fill:none;stroke:var(--accent);stroke-width:1.4;opacity:.35}
+.motif .m-dash{stroke-dasharray:5 6}
+.motif .m-halo{fill:var(--warm-soft);stroke:var(--warm);stroke-width:1;opacity:.9}
+.motif .m-wave{fill:none;stroke:var(--warm);stroke-width:2.2;stroke-linecap:round;opacity:calc(1 - var(--k)*.22)}
+.motif .m-line{fill:none;stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.motif .m-story{fill:none;stroke:var(--teal);stroke-width:2;stroke-dasharray:4 6;stroke-linecap:round}
+.motif .m-core{fill:var(--warm)}
+.motif .m-node{fill:var(--teal)}
+.motif .m-true{fill:var(--accent)}
+.motif .m-open{fill:var(--panel);stroke:var(--teal);stroke-width:2}
+
+@media (prefers-reduced-motion:no-preference){
+ .motif .m-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s cubic-bezier(.4,0,.2,1) .25s forwards}
+ .motif .m-wave,.ribbon .r-wave{animation:fade .7s ease both;animation-delay:calc(var(--k)*.15s)}
+ .motif .m-late{animation:fade .8s ease 1.2s both}
+ .motif .m-late2{animation:fade .8s ease 1.7s both}
+}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.essay:hover{transform:none}}
+
+footer.foot{max-width:1040px;margin:0 auto;padding:22px 0 44px;border-top:1px solid var(--rule);font:13px/1.6 var(--sans);color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+
+@media (max-width:1080px){footer.foot{margin:0 20px}}
+@media (max-width:860px){
+ .mast{grid-template-columns:1fr;padding:40px 0 24px;gap:14px}
+ .ribbon{max-width:420px}
+ .count{text-align:left}
+ .feature{grid-template-columns:1fr;margin-top:28px}
+ .feature .art{border-right:0;border-bottom:1px solid var(--rule);min-height:0;aspect-ratio:16/10;padding:8px}
+ .feature .body{padding:26px 22px 26px}
+}
+@media (max-width:480px){
+ body{font-size:18.5px}
+ header.top .in{padding:8px 14px}
+ main{padding:0 14px 56px}
+ .feature .lede,.lede{font-size:19px}
+ .go{padding:8px 12px}
+ .mast h1 .other{display:block}
+ footer.foot{margin:0 14px}
+}
+@media print{header.top,.links{display:none}.essay{break-inside:avoid;box-shadow:none}}
 </style>
 </head>
 <body>
-<main>
-<h1>Esseet · Essays</h1>
-<p class="sub">Tapio Pitkäranta · uusin <a href="./2026-12-13/">2026-12-13</a></p>
-<ol>
-<li><span class="d">2026-12-13</span><a class="t" href="./2026-12-13/" lang="fi">Sisäinen ääni, joka ei kerro syytä</a><span class="e" lang="en">The Inner Voice That Gives No Reason</span><span class="l"><a href="./2026-12-13/">Essee · Essay</a> · <a href="./2026-12-13/tldr.html">Tiivistelmä · Summary</a> · <a href="./2026-12-13/slides.html">Kalvot · Slides</a></span></li>
-</ol>
+<a class="skip" href="#essays"><span data-i="fi">Siirry esseisiin</span><span data-i="en">Skip to the essays</span></a>
+<header class="top"><div class="in">
+  <span class="site">Tapio Pitkäranta · Essays</span>
+  <button type="button" class="flag" data-set="fi" aria-pressed="true" title="Suomeksi" lang="fi"><svg viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
+  <button type="button" class="flag" data-set="en" aria-pressed="false" title="English" lang="en"><svg viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
+</div></header>
+<main id="essays" tabindex="-1">
+<header class="mast">
+  <div>
+    <p class="eyebrow"><i></i>Tapio Pitkäranta</p>
+    <h1><span data-i="fi" lang="fi">Esseet</span><span data-i="en" lang="en">Essays</span> <span class="other" data-i="fi" lang="en">Essays</span><span class="other" data-i="en" lang="fi">Esseet</span></h1>
+    <p class="sub"><span data-i="fi" lang="fi">Pitkä versio, tiivistelmä, kalvot ja ääni suomeksi ja englanniksi.</span><span data-i="en" lang="en">Long version, summary, slides and audio in Finnish and English.</span></p>
+  </div>
+  <div>
+    <svg class="ribbon" viewBox="0 0 600 80" preserveAspectRatio="xMaxYMid meet" aria-hidden="true" focusable="false"><line class="r-axis" x1="0" y1="40" x2="600" y2="40"/><circle class="r-ring" cx="540" cy="40" r="16"/><circle class="r-now" cx="540" cy="40" r="6"/><path class="r-wave" style="--k:1" d="M555.0 20.0A25 25 0 0 1 555.0 60.0"/><path class="r-wave" style="--k:2" d="M560.4 12.8A34 34 0 0 1 560.4 67.2"/><path class="r-wave" style="--k:3" d="M565.8 5.6A43 43 0 0 1 565.8 74.4"/></svg>
+    <p class="count"><span data-i="fi">1 essee</span><span data-i="en">1 essay</span> · <a href="./2026-12-13/">2026-12-13</a></p>
+  </div>
+</header>
+<article class="essay feature" data-essay="2026-12-13"><div class="art"><svg class="motif" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><!-- 2026-12-13 · The Inner Voice That Gives No Reason. A voice (warm point) sends out a
+     direction (solid line, first); explanations arrive afterwards (dashed): one meets the
+     direction, the other is merely a good story that ends somewhere else. -->
+<g class="m-grid"><circle cx="20" cy="20" r="1"/><circle cx="40" cy="20" r="1"/><circle cx="60" cy="20" r="1"/><circle cx="80" cy="20" r="1"/><circle cx="100" cy="20" r="1"/><circle cx="120" cy="20" r="1"/><circle cx="140" cy="20" r="1"/><circle cx="160" cy="20" r="1"/><circle cx="180" cy="20" r="1"/><circle cx="200" cy="20" r="1"/><circle cx="220" cy="20" r="1"/><circle cx="240" cy="20" r="1"/><circle cx="260" cy="20" r="1"/><circle cx="280" cy="20" r="1"/><circle cx="300" cy="20" r="1"/><circle cx="20" cy="180" r="1"/><circle cx="40" cy="180" r="1"/><circle cx="60" cy="180" r="1"/><circle cx="80" cy="180" r="1"/><circle cx="100" cy="180" r="1"/><circle cx="120" cy="180" r="1"/><circle cx="140" cy="180" r="1"/><circle cx="160" cy="180" r="1"/><circle cx="180" cy="180" r="1"/><circle cx="200" cy="180" r="1"/><circle cx="220" cy="180" r="1"/><circle cx="240" cy="180" r="1"/><circle cx="260" cy="180" r="1"/><circle cx="280" cy="180" r="1"/><circle cx="300" cy="180" r="1"/></g>
+<circle class="m-ring m-dash" cx="72" cy="118" r="64"/>
+<circle class="m-halo" cx="72" cy="118" r="20"/>
+<path class="m-wave" style="--k:1" d="M93.2 96.8A30 30 0 0 1 93.2 139.2"/>
+<path class="m-wave" style="--k:2" d="M103.1 86.9A44 44 0 0 1 103.1 149.1"/>
+<path class="m-wave" style="--k:3" d="M113 77A58 58 0 0 1 113 159"/>
+<path class="m-line m-draw" pathLength="1" d="M84 112C140 98 196 58 262 50"/>
+<path class="m-line m-draw" pathLength="1" d="M250 41L263 50L252 61"/>
+<path class="m-story m-late" d="M126 168C180 172 214 120 262 58"/>
+<path class="m-story m-late2" d="M126 168C176 178 222 178 266 170"/>
+<circle class="m-node m-late" cx="126" cy="168" r="4"/>
+<circle class="m-core" cx="72" cy="118" r="9"/>
+<circle class="m-true" cx="268" cy="49" r="7"/>
+<circle class="m-open m-late2" cx="274" cy="169" r="7"/></svg></div><div class="body"><div class="lang" data-lang="fi" lang="fi"><p class="kick"><span class="new">Uusin</span><time datetime="2026-12-13">13. joulukuuta 2026</time></p><h2 class="ttl"><a href="./2026-12-13/?lang=fi" id="t-fi-2026-12-13">Sisäinen ääni, joka ei kerro syytä</a></h2><p class="alt" lang="en">The Inner Voice That Gives No Reason</p><p class="lede">Tiedämme usein suunnan ennen kuin osaamme perustella sen. Selitys tulee jälkikäteen, ja se voi olla tosi tai pelkkä hyvä tarina.</p><p class="meta"><span>10 min lukuaika</span><span>18 min kuunneltuna</span><span>27 kalvoa</span></p><nav class="links" aria-label="Sisäinen ääni, joka ei kerro syytä"><a class="go go-main" href="./2026-12-13/?lang=fi"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3 M5.5 8h5 M5.5 10.5h5"/></svg><span>Essee</span></a><a class="go" href="./2026-12-13/tldr.html?lang=fi"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 4h10 M3 8h7 M3 12h4"/></svg><span>Tiivistelmä</span><small>4 min</small></a><a class="go" href="./2026-12-13/slides.html?lang=fi"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3h12v8H2z M8 11v2.5 M5.5 13.5h5"/></svg><span>Kalvot</span></a><a class="go" href="./2026-12-13/audio/fi.m4a" type="audio/mp4" title="Ääni on synteettinen: teksti on luettu puhesynteesillä."><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z"/></svg><span>Kuuntele</span><small>18 min</small></a></nav></div><div class="lang" data-lang="en" lang="en"><p class="kick"><span class="new">Latest</span><time datetime="2026-12-13">13 December 2026</time></p><h2 class="ttl"><a href="./2026-12-13/?lang=en" id="t-en-2026-12-13">The Inner Voice That Gives No Reason</a></h2><p class="alt" lang="fi">Sisäinen ääni, joka ei kerro syytä</p><p class="lede">We often know the direction before we can justify it. The explanation comes afterwards, and it may be true or merely a good story.</p><p class="meta"><span>14 min read</span><span>16 min listen</span><span>27 slides</span></p><nav class="links" aria-label="The Inner Voice That Gives No Reason"><a class="go go-main" href="./2026-12-13/?lang=en"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 2.5h7l3 3v8H3z M10 2.5v3h3 M5.5 8h5 M5.5 10.5h5"/></svg><span>Essay</span></a><a class="go" href="./2026-12-13/tldr.html?lang=en"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 4h10 M3 8h7 M3 12h4"/></svg><span>Summary</span><small>3 min</small></a><a class="go" href="./2026-12-13/slides.html?lang=en"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 3h12v8H2z M8 11v2.5 M5.5 13.5h5"/></svg><span>Slides</span></a><a class="go" href="./2026-12-13/audio/en.m4a" type="audio/mp4" title="The audio is synthetic: the text is read by speech synthesis."><svg class="ic" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5v9l7-4.5z"/></svg><span>Listen</span><small>16 min</small></a></nav></div></div></article>
+
 </main>
+<footer class="foot"><span>Tapio Pitkäranta</span><span><span data-i="fi" lang="fi">Ääni on synteettinen: teksti on luettu puhesynteesillä.</span><span data-i="en" lang="en">The audio is synthetic: the text is read by speech synthesis.</span></span></footer>
+<script>
+(function(){
+var TITLE={fi:'Esseet · Tapio Pitkäranta',en:'Essays · Tapio Pitkäranta'},de=document.documentElement;
+function setLang(l,push){
+ de.lang=l;de.setAttribute('data-l',l);document.title=TITLE[l];
+ document.querySelectorAll('.flag').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.set===l))});
+ try{localStorage.setItem('essay:lang',l)}catch(_){}
+ /* ?lang= in the URL on every switch; other parameters and the hash are kept (as on the essay pages) */
+ if(push)try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(_){}
+}
+document.querySelectorAll('.flag').forEach(function(b){b.addEventListener('click',function(){setLang(b.dataset.set,true)})});
+setLang(de.getAttribute('data-l')==='en'?'en':'fi',false);
+})();
+</script>
 </body>
 </html>
