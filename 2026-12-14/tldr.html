@@ -44,6 +44,8 @@ sup{font:600 11px Inter,sans-serif;line-height:0}sup a{color:var(--accent);text-
 .sources ol{padding-left:28px}.sources li{margin-bottom:.55em}.sources a{color:var(--accent)}
 li:target,p:target{background:var(--hl)}
 @media(max-width:600px){body{font-size:18.5px}.part{grid-template-columns:1fr}.num{padding:0}}
+/* phone: the sign-in button goes to a second row and long heading words break, so the page is never wider than the screen */
+@media(max-width:600px){header.top .in{flex-wrap:wrap}header.top .ovnav{flex:1 0 calc(100% - 100px)}.part>*{min-width:0}h1,h2{overflow-wrap:break-word;hyphens:auto}}
 mark.mine{background:var(--hl);color:inherit}
 #cbtn{position:absolute;z-index:30;display:none;font:500 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #composer{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px;font:14px Inter,sans-serif;display:none}
@@ -470,6 +472,18 @@ document.addEventListener('essay:lang',labels);labels();markers();
 
 /* start at ?at= (a passage asked for by the slides page) */
 var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+/* a link to a part (#fi-osa-7): its language is shown, and the part is scrolled to again once the page has its
+   final height (the browser scrolls before the player and the markers are in place and would land past the part) */
+(function(){var h=/^#((fi|en)-[\w-]+)$/.exec(location.hash),nt=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+ if(!h||at0||C.page==='slides'||(nt&&nt!=='navigate'))return;
+ var el=document.getElementById(h[1]),moved=false;if(!el)return;
+ if(lang()!==h[2]){var f=document.querySelector('.flag[data-set="'+h[2]+'"]');if(f)f.click()}
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+ function go(){if(!moved){var pl=document.querySelector('.lang.on .listen'),ph=pl&&getComputedStyle(pl).position==='sticky'?pl.getBoundingClientRect().height:0;
+  scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(bar?bar.getBoundingClientRect().height:0)-ph-16),behavior:'instant'})}}
+ function late(){setTimeout(go,60);setTimeout(go,400)}
+ if(document.readyState==='complete')late();else addEventListener('load',late,{once:true})})();
 
 window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
 })();

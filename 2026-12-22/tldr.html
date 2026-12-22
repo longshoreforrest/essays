@@ -44,6 +44,8 @@ sup{font:600 11px Inter,sans-serif;line-height:0}sup a{color:var(--accent);text-
 .sources ol{padding-left:28px}.sources li{margin-bottom:.55em}.sources a{color:var(--accent)}
 li:target,p:target{background:var(--hl)}
 @media(max-width:600px){body{font-size:18.5px}.part{grid-template-columns:1fr}.num{padding:0}}
+/* phone: the sign-in button goes to a second row and long heading words break, so the page is never wider than the screen */
+@media(max-width:600px){header.top .in{flex-wrap:wrap}header.top .ovnav{flex:1 0 calc(100% - 100px)}.part>*{min-width:0}h1,h2{overflow-wrap:break-word;hyphens:auto}}
 mark.mine{background:var(--hl);color:inherit}
 #cbtn{position:absolute;z-index:30;display:none;font:500 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
 #composer{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px;font:14px Inter,sans-serif;display:none}

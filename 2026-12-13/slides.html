@@ -137,6 +137,7 @@ header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);c
 header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
 header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
 @media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
+@media(max-width:600px){header.top .in{gap:4px;padding-left:10px;padding-right:10px}header.top .ovnav{gap:0}header.top .ovnav a{padding:4px 6px}header.top .flag{padding-left:5px;padding-right:5px;gap:4px}}
 </style>
 <script>
 window.__MYPA_SITE__='essays';
@@ -872,6 +873,18 @@ document.addEventListener('essay:lang',labels);labels();markers();
 
 /* start at ?at= (a passage asked for by the slides page) */
 var at0=qs.get('at');if(at0&&C.page!=='slides')setTimeout(function(){show(at0)},60);
+
+/* a link to a part (#fi-osa-7): its language is shown, and the part is scrolled to again once the page has its
+   final height (the browser scrolls before the player and the markers are in place and would land past the part) */
+(function(){var h=/^#((fi|en)-[\w-]+)$/.exec(location.hash),nt=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+ if(!h||at0||C.page==='slides'||(nt&&nt!=='navigate'))return;
+ var el=document.getElementById(h[1]),moved=false;if(!el)return;
+ if(lang()!==h[2]){var f=document.querySelector('.flag[data-set="'+h[2]+'"]');if(f)f.click()}
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+ function go(){if(!moved){var pl=document.querySelector('.lang.on .listen'),ph=pl&&getComputedStyle(pl).position==='sticky'?pl.getBoundingClientRect().height:0;
+  scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-(bar?bar.getBoundingClientRect().height:0)-ph-16),behavior:'instant'})}}
+ function late(){setTimeout(go,60);setTimeout(go,400)}
+ if(document.readyState==='complete')late();else addEventListener('load',late,{once:true})})();
 
 window.essayOverlay={goText:goText,goSlide:goSlide,close:close,lang:lang,T:T,EMBED:EMBED,toParent:toParent,labels:labels};
 })();
