@@ -56,6 +56,30 @@ mark.mine{background:var(--hl);color:inherit}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font:13px Inter,sans-serif;padding:8px 14px;border-radius:8px;z-index:50;display:none}
 footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--rule);font:13px Inter,sans-serif;color:var(--muted)}
 .more{font:13px Inter,sans-serif;color:var(--muted);margin:-6px 0 16px}.more a{color:var(--accent)}
+/* Listen player: one compact row that sticks under the site header while reading. */
+.lang [id]{scroll-margin-top:calc(var(--toph,49px) + 66px)}
+.listen{position:sticky;top:var(--toph,49px);z-index:15;margin:14px -16px 0;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--rule);font:14px Inter,system-ui,sans-serif;color:var(--muted)}
+.listen.stuck{box-shadow:0 6px 12px -10px rgba(0,0,0,.45)}
+.listen .lbar{position:relative;display:flex;align-items:center;gap:2px;height:52px}
+.listen .lb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 4px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.listen .lb:hover{background:var(--rule)}
+.listen .lb svg{width:16px;height:16px;fill:currentColor}
+.listen .lb.lplay{width:44px;background:var(--accent);color:#fff}
+.listen .lb.lplay:hover{background:var(--accent);filter:brightness(1.1)}
+.listen .i-pause,.listen.playing .i-play{display:none}.listen.playing .i-pause{display:block}
+.listen .lb[hidden]{display:none}
+.listen button:focus-visible,.listen input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.listen .lmid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 4px}
+.listen .linfo{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:16px;white-space:nowrap}
+.listen .lpart{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0;border:0;background:none;color:var(--ink);font:500 12px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.listen .lpart:empty{cursor:default}
+.listen .ltime{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.listen .lseek{display:block;width:100%;height:22px;margin:0;accent-color:var(--accent);background:transparent;touch-action:none;cursor:pointer}
+.listen .lmenu{position:absolute;right:0;top:calc(100% - 2px);z-index:2;display:flex;flex-direction:column;min-width:92px;padding:4px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.listen .lmenu[hidden]{display:none}
+.listen .lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer}
+.listen .lmenu button[aria-checked=true]{background:var(--accent);color:#fff}
+.lnote{margin:6px 0 0;font:12px Inter,system-ui,sans-serif;color:var(--muted)}
 .ovnav{display:flex;gap:4px;margin-right:auto}
 .ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
 .ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
@@ -85,7 +109,22 @@ function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?la
 u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
 <main>
 <div class="lang" lang="fi" data-lang="fi">
-<header class="hero"><p class="kicker">Essee</p><h1>Valta: kenellä on oikeus ruoriin?</h1><p class="lede">Essee vallasta, mandaatista ja suunnasta</p><p class="by">Tapio Pitkäranta · 22.12.2026</p><p class="kalvolinkki"><a href="kalvot.html">Selaa kaikki 114 kalvoa</a></p></header><article>
+<header class="hero"><p class="kicker">Essee</p><h1>Valta: kenellä on oikeus ruoriin?</h1><p class="lede">Essee vallasta, mandaatista ja suunnasta</p><p class="by">Tapio Pitkäranta · 22.12.2026</p><p class="kalvolinkki"><a href="kalvot.html">Selaa kaikki 114 kalvoa</a></p></header><div class="listen" data-duration="1660.100" data-play="Kuuntele" data-pause="Tauko" data-title="Valta: kenellä on oikeus ruoriin?" data-decimal="," role="region" aria-label="Kuuntelu">
+<audio preload="metadata" src="audio/fi.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","Valta: kenellä on oikeus ruoriin?"],[3.968,"p","Essee vallasta, mandaatista ja suunnasta"],[8.063,"p","22.12.2026"],[13.152,"p","Ensimmäinen essee kysyi, mistä ihminen tietää suunnan. Usein"],[40.35,"p","Vaaleissa siihen vastataan yhdessä. Jokainen puolue kertoo, "],[64.497,"h","Huhtikuun sunnuntai"],[66.787,"p","On 18. huhtikuuta 2027. Seison vaalikopissa kynä kädessä. Ki"],[86.86,"p","Numero lapussa on päätös. Päätös on valinta, johon sitoudun."],[104.65,"p","Valtuutukset on nyt annettu. Edustajat ovat saaneet mandaati"],[123.78,"p","Muu on vielä auki. Hyviä arvauksia on, mutta vielä ei ole va"],[159.724,"h","Kansan valta"],[161.558,"p","Alku on sanassa. Demokratia on kreikkaa: demos, kansa, ja kr"],[177.521,"p","Mutta mitä valta on? Max Weber määritteli sen karusti. Valta"],[199.465,"p","Voima ei vielä ole oikeus. Weber erotti vallasta toisen käsi"],[218.96,"p","Tuo usko on legitimiteetti, Weberin omalla sanalla Legitimit"],[240.711,"p","Nyt otsikon kysymyksen voi sanoa tarkemmin. Oikeus ruoriin o"],[257.673,"h","Mitä minulla on kädessäni?"],[259.976,"p","Kansalla on siis auktoriteetti, koska sen valta on legitiimi"],[268.03,"p","Osuus ei ole vielä valtaa. Yhdellä äänellä en saa tahtoani l"],[279.83,"p","Aristoteles sanoi saman Politiikan kolmannessa kirjassa. Val"],[308.029,"p","Tässä on ero Ateenaan. Siellä kansalainen käytti osuuttaan i"],[322.246,"p","Mitä siis annan pois? Auktoriteettia. Annan osuuteni kansan "],[341.93,"h","Osuus saa suunnan"],[344.117,"p","Vasta kopissa alkaa delegointi. Thomas Hobbes kuvasi sen Lev"],[361.632,"p","En kuitenkaan anna osuuttani kenelle tahansa. Ehdokkaat maal"],[399.902,"p","Äänen antaminen on valtuutus. Valtuutan toisen, kun annan hä"],[419.284,"p","Teko on vanha. Iliaassa Akhilleus lähettää Patrokloksen tais"],[436.232,"p","Arjessa valtuutus on pienempi. Pyydän agenttiani Urpoa ilmoi"],[467.187,"p","Valtuutuksen tulos on mandaatti, suomeksi valtuus. Auktorite"],[480.361,"p","Sana mandaatti on roomalaisten juristien. Mandatum oli tehtä"],[501.43,"p","Rajojen sisällä valtuutettu saa valita itse. Kapea mandaatti"],[517.016,"h","Mandaatti on luottamusta"],[519.972,"p","Mitä valittu saa tehdä mandaatillaan? Äänestyslipussa on num"],[538.9,"p","Mandaatti ei siis ole tilaus. En odota, että edustaja tekee "],[553.45,"p","John Locke sanoi tämän ensin selvästi. Lainsäätäjän valta on"],[576.325,"h","Monesta suunnasta yksi"],[578.702,"p","Nyt valtuutettuja on kaksisataa. Jokainen on agentti sanan v"],[611.709,"p","Vaalien jälkeen he neuvottelevat. Perustuslaki sanoo järjest"],[633.439,"p","Siitä syntyy peli, jossa kilpailevat näkemykset tulevaisuude"],[657.237,"p","Tulevaisuus on silti kokonaisuus eikä toiveiden summa. Jokai"],[678.56,"p","Kuvan osilla on painot, ja painot elävät ajassa. Ne riippuva"],[703.055,"p","Rousseau näki samanlaisen laskun kansan tahdossa: vastakkais"],[718.867,"p","Tuloksena on hallitusohjelma. Se on hallituksen suunta, mutt"],[744.28,"p","Niin valta on muuttunut suunnaksi. Kansalla oli valta. Minul"],[768.905,"h","Ruori"],[770.773,"p","Pääministeri astuu ruoriin. Vielä eilen hän oli yksi neuvott"],[778.177,"p","Ruori ei silti ole hänen. Se on hänelle annettu. Hänen takan"],[798.191,"p","Kuka ruoriin kuuluisi päästää? Kysymys on vanha."],[802.633,"p","Platon kuvaa Valtion kuudennessa kirjassa laivan, jolla riid"],[822.254,"p","Aristoteles kertoo Retoriikassa, kuka omistaja on: kansa, va"],[829.85,"p","Platonin vastaus on taito. Ruori kuuluu sille, joka osaa ohj"],[853.446,"h","Suoristaminen"],[855.411,"p","Omistaja voi erehtyä. Ensimmäisessä esseessä uskottava tarin"],[869.065,"p","Aristoteleen mukaan Solon antoi kansalle juuri kaksi tehtävä"],[882.667,"p","Ateenassa jokainen virkamies antoi kautensa lopussa tilin. T"],[911.076,"p","Oikeutus ei ole omaisuutta, jonka saa kerran. Se on mittaus,"],[923.41,"h","Hallitus ei ole ainoa toimija"],[926.084,"p","Tässä kuljettiin yksi ketju alusta loppuun, kopista koppiin."],[962.152,"p","Hallituksesta tuli matkalla itse toimija. Ulkoa katsottuna s"],[975.678,"p","Suomessa on muitakin aktiivisia toimijoita, ja jokaisen valt"],[1010.011,"p","Ketju on kaikissa sama, vain juuri vaihtuu. Yksityiselle toi"],[1028.621,"p","Aristoteles aloittaa Politiikan tästä. Jokainen yhteisö on p"],[1043.172,"h","Miljardi"],[1044.958,"p","Katsotaan samaa ketjua toisesta juuresta. Joku sijoittaa mil"],[1053.09,"p","Ensin yhtiöllä pitää olla lupa olla olemassa. Suomessa osake"],[1076.587,"p","Sitten tulee raha, ja se tekee kaksi asiaa yhtä aikaa. Yhtiö"],[1103.938,"p","Aristoteles tunsi molemmat laskutavat. Jos yhteisö olisi per"],[1124.655,"p","Raha ei silti kerro suuntaa. Miljardilla voi rakentaa tehtaa"],[1156.651,"p","Myös suoristaminen on tuttu. Adam Smith epäili yhtiöiden joh"],[1176.482,"p","Kansa ja miljardi ovat eri juuria, mutta kysymys on sama. Mi"],[1188.568,"h","Pysäytyskuvia"],[1190.468,"p","Käsitteet näkyvät parhaiten silloin, kun ruori vaihtaa kättä"],[1199.921,"p","Kapteeni William Bligh sai Bountyn ruorin Amiraliteetilta. H"],[1227.482,"p","Steve Jobs oli vuonna 1985 Applen perustaja, hallituksen puh"],[1253.955,"p","Jorma Ollilasta tuli Nokian toimitusjohtaja vuonna 1992, kun"],[1294.028,"p","Syksyllä 2010 Nokian hallitus vaihtoi toimitusjohtajaksi Ste"],[1333.061,"p","Seuraavassa kuvassa juuri ei ollut raha vaan tarkoitus. Open"],[1364.662,"p","Hallituksella oli siis laillinen valta, mutta sitä ei uskott"],[1387.397,"p","Tuorein kuva on vielä kesken. Nvidian perustajiin kuuluva Je"],[1445.803,"p","Mandaatti tuli oikeasta paikasta, yhtiön hallitukselta. Hall"],[1479.77,"p","Kun vallan omistaja vaikenee, muut alkavat puhua hänen puole"],[1499.173,"h","Kone ruorissa"],[1502.044,"p","Nyt ruoriin tarjotaan konetta. Puhumme siitä, miten tekoäly "],[1513.828,"p","Kone on kaksi eri asiaa, ja Aristoteles erotti ne laivalla. "],[1551.878,"p","Ketju tekee kysymyksestä selvemmän. Agentilla ei ole osuutta"],[1579.666,"p","Tämä vastaa vain toiseen puoleen. Oikeutettua mandaattia voi"],[1592.282,"p","Väitöskirjani HADA-arkkitehtuuri pyrkii tähän rajatusti. Väl"],[1611.962,"p","Pelkkä näkyvyys ei silti riitä. Ateenassa tilit eivät tarkas"],[1621.858,"h","Satama"],[1623.409,"p","Kenellä on oikeus ruoriin? Palataan vaalikoppiin, josta lähd"],[1643.528,"p","Taito tekee hyvän perämiehen. Oikeuden ruoriin antavat ne, j"]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Kuuntele" title="Kuuntele"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="15 sekuntia taaksepäin" title="15 sekuntia taaksepäin"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="15 sekuntia eteenpäin" title="15 sekuntia eteenpäin"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Näytä kohta, jota luetaan ääneen" aria-label="Näytä kohta, jota luetaan ääneen"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">27:40</span></span></div>
+<input class="lseek" type="range" min="0" max="1660" step="1" value="0" aria-label="Kohta äänitteessä" aria-valuetext="0:00 / 27:40"></div>
+<button type="button" class="lb lhere" aria-label="Kuuntele tästä kohdasta" title="Kuuntele tästä kohdasta" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Nopeus" title="Nopeus"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Nopeus" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0,8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1,25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1,5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1,75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2,5×</button></div>
+</div>
+</div>
+<p class="lnote">Ääni on synteettinen: teksti on luettu puhesynteesillä.</p>
+<article>
 <section class="intro" id="fi-johdanto"><p><a href="https://longshoreforrest.github.io/essays/2026-12-13/">Ensimmäinen essee</a> kysyi, mistä ihminen tietää suunnan. Usein hän tietää sen ennen kuin osaa perustella sitä. <a href="https://longshoreforrest.github.io/essays/2026-12-14/">Toinen essee</a> kysyi, miksi yhteinen suunta hajoaa. Organisaatio julistaa yhden tavoitteen, mutta ihmiset kulkevat helposti sinne, mistä heidät palkitaan. Molemmissa jäi auki sama kysymys: kenellä on oikeus ruoriin ja päättää, mihin mennään?</p>
 <p>Vaaleissa siihen vastataan yhdessä. Jokainen puolue kertoo, missä Suomi on ja minne se on menossa. Sitten tulee vaalipäivä. Kreikkalaisilla oli sellaiselle hetkelle sana, kairos: oikea aika, johon on tartuttava tai se menee ohi. Tämä essee alkaa siitä hetkestä. Mitä äänestäjä oikeastaan antaa pois?</p></section>
 <section class="part" id="fi-osa-1"><div class="num">I</div><div><h2>Huhtikuun sunnuntai</h2><p>On 18. huhtikuuta 2027. Seison vaalikopissa kynä kädessä. Kirjoitan numeron, taitan lapun ja pudotan sen uurnaan. Sen jälkeen en voi enää muuttaa sitä. Kello kahdeksan äänestys päättyy, ja miljoonat valinnat lukittuvat yhdellä hetkellä.</p>
@@ -196,7 +235,22 @@ u();try{new MutationObserver(u).observe(document.documentElement,{attributes:tru
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2712%27 cy=%2716%27 r=%276%27 fill=%27%23c4470f%27/%3E%3Cpath d=%27M20 8a11 11 0 0 1 0 16%27 fill=%27none%27 stroke=%27%234f46e5%27 stroke-width=%273%27 stroke-linecap=%27round%27/%3E%3C/svg%3E">
 </div>
 <div class="lang" lang="en" data-lang="en">
-<header class="hero"><p class="kicker">Essay</p><h1>Power: Who Has the Right to the Helm?</h1><p class="lede">An essay on power, mandate and direction</p><p class="by">Tapio Pitkäranta · 22.12.2026</p><p class="kalvolinkki"><a href="kalvot-en.html">Browse all 114 slides</a></p></header><article>
+<header class="hero"><p class="kicker">Essay</p><h1>Power: Who Has the Right to the Helm?</h1><p class="lede">An essay on power, mandate and direction</p><p class="by">Tapio Pitkäranta · 22.12.2026</p><p class="kalvolinkki"><a href="kalvot-en.html">Browse all 114 slides</a></p></header><div class="listen" data-duration="1457.900" data-play="Listen" data-pause="Pause" data-title="Power: Who Has the Right to the Helm?" data-decimal="." role="region" aria-label="Listen">
+<audio preload="metadata" src="audio/en.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","Power: Who Has the Right to the Helm?"],[3.042,"p","An essay on power, mandate and direction"],[6.213,"p","22.12.2026"],[9.401,"p","The first essay asked how a person knows the direction. Ofte"],[31.371,"p","In an election we answer it together. Each party says where "],[50.337,"h","A Sunday in April"],[52.302,"p","It is 18 April 2027. I stand in a polling booth with a penci"],[70.111,"p","The number on the slip is a decision. A decision is a choice"],[86.2,"p","The authorizations have now been given. The representatives "],[103.776,"p","Everything else is still open. There are good guesses, but i"],[134.517,"h","The power of the people"],[136.568,"p","The beginning is in the word. Democracy is Greek: demos, the"],[152.131,"p","But what is power? Max Weber defined it starkly. Power is th"],[170.186,"p","Force is not yet a right. From power Weber distinguished ano"],[187.524,"p","That belief is legitimacy, in Weber’s own word Legitimitätsg"],[205.714,"p","Now the question in the title can be put more precisely. The"],[220.457,"h","What do I hold in my hand?"],[222.614,"p","The people, then, have authority, because their power is leg"],[228.835,"p","A share is not yet power. With one vote I cannot get my will"],[238.062,"p","Aristotle said the same in the third book of the Politics. P"],[263.649,"p","Here is the difference from Athens. There a citizen used the"],[274.795,"p","So what do I give away? Authority. I give my share of the pe"],[292.308,"h","The share gets a direction"],[294.429,"p","Only in the booth does delegation begin. Thomas Hobbes descr"],[310.336,"p","Still, I do not give my share to just anyone. The candidates"],[344.398,"p","Giving a vote is an authorization. I authorize someone when "],[362.396,"p","The act is old. In the Iliad Achilles sends Patroclus into b"],[379.137,"p","In everyday life an authorization is smaller. I ask my agent"],[407.006,"p","The result of an authorization is a mandate. Authority says "],[416.537,"p","The word mandate comes from the Roman jurists. A mandatum wa"],[434.15,"p","Within the limits, the one who holds the mandate may choose."],[447.56,"h","A mandate is trust"],[449.595,"p","What may the elected do with a mandate? On the ballot there "],[466.178,"p","A mandate, then, is not an order placed. I do not expect the"],[479.749,"p","John Locke was the first to say this clearly. The power of t"],[499.173,"h","From many directions, one"],[501.395,"p","Now two hundred have been authorized. Each is an agent in th"],[532.216,"p","After the election they negotiate. The Constitution lays dow"],[553.176,"p","This gives rise to a game in which visions of the future com"],[571.446,"p","Yet the future is a whole and not a sum of wishes. Everyone "],[591.158,"p","The parts of the picture have weights, and the weights live "],[611.963,"p","Rousseau saw a similar calculation in the will of the people"],[625.772,"p","The result is a government programme. It is the direction of"],[648.368,"p","So power has turned into direction. The people had the power"],[670.705,"h","The helm"],[672.134,"p","The prime minister takes the helm. Only yesterday the prime "],[680.459,"p","Yet the helm does not belong to the prime minister. It has b"],[700.49,"p","Who should be allowed to the helm? The question is old."],[704.234,"p","In the sixth book of the Republic, Plato describes a ship on"],[721.1,"p","In the Rhetoric Aristotle tells us who the owner is: the peo"],[726.998,"p","Plato’s answer is skill. The helm belongs to the one who kno"],[746.632,"h","Straightening"],[748.188,"p","The owner can be wrong. In the first essay a convincing stor"],[759.667,"p","According to Aristotle, Solon gave the people exactly two ta"],[773.344,"p","In Athens every official gave an account at the end of the t"],[798.884,"p","Legitimacy is not a possession one receives once. It is a me"],[809.997,"h","The government is not the only agent"],[812.935,"p","Here we followed one chain from beginning to end, from booth"],[844.113,"p","Along the way the government itself became an agent. Seen fr"],[856.368,"p","Finland has other active agents too, and the power of each b"],[887.168,"p","The chain is the same in all of them; only the root changes."],[903.603,"p","Aristotle begins the Politics from this. Every community is "],[915.7,"h","A billion"],[917.195,"p","Let us look at the same chain from another root. Someone inv"],[924.023,"p","First the company must have permission to exist. In Finland "],[948.635,"p","Then comes the money, and it does two things at once. The co"],[969.236,"p","Aristotle knew both ways of counting. If the community had b"],[988.658,"p","Still, money does not tell the direction. With a billion one"],[1020.826,"p","Straightening is familiar too. Adam Smith distrusted the dir"],[1037.884,"p","The people and the billion are different roots, but the ques"],[1048.016,"h","Still images"],[1049.762,"p","The concepts show best when the helm changes hands. In each "],[1056.878,"p","Captain William Bligh received the helm of the Bounty from t"],[1079.611,"p","In 1985 Steve Jobs was Apple’s founder, chairman of the boar"],[1101.204,"p","Jorma Ollila became chief executive of Nokia in 1992, when t"],[1134.876,"p","In the autumn of 2010 Nokia’s board replaced the chief execu"],[1169.786,"p","In the next image the root was not money but purpose. OpenAI"],[1196.847,"p","So the board had the legal power, but it was not believed. W"],[1215.07,"p","The most recent image is still unfinished. Jensen Huang, one"],[1267.572,"p","The mandate came from the right place, the company’s board. "],[1296.911,"p","When the owner of power falls silent, others begin to speak "],[1316.153,"h","A machine at the helm"],[1318.09,"p","Now a machine is being offered the helm. We talk about how a"],[1328.855,"p","The machine is two different things, and Aristotle told them"],[1363.287,"p","The chain makes the question clearer. An agent has no share "],[1385.771,"p","This answers only one half. A legitimate mandate can still b"],[1397.206,"p","The HADA architecture of my doctoral thesis aims at this in "],[1415.346,"p","Yet visibility alone is not enough. In Athens the accounts d"],[1423.643,"h","The harbour"],[1425.129,"p","Who has the right to the helm? Let us return to the polling "],[1443.269,"p","Skill makes a good pilot. The right to the helm is given by "]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Listen" title="Listen"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="Back 15 seconds" title="Back 15 seconds"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="Forward 15 seconds" title="Forward 15 seconds"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Show the passage being read aloud" aria-label="Show the passage being read aloud"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">24:17</span></span></div>
+<input class="lseek" type="range" min="0" max="1457" step="1" value="0" aria-label="Position in the recording" aria-valuetext="0:00 / 24:17"></div>
+<button type="button" class="lb lhere" aria-label="Listen from here" title="Listen from here" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Speed" title="Speed"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Speed" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0.8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1.25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1.5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1.75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2.5×</button></div>
+</div>
+</div>
+<p class="lnote">The audio is synthetic: the text is read by speech synthesis.</p>
+<article>
 <section class="intro" id="en-johdanto"><p><a href="https://longshoreforrest.github.io/essays/2026-12-13/?lang=en">The first essay</a> asked how a person knows the direction. Often we know it before we can justify it. <a href="https://longshoreforrest.github.io/essays/2026-12-14/?lang=en">The second essay</a> asked why a shared direction falls apart. An organisation declares one goal, but people easily drift towards whatever they are rewarded for. Both left the same question open: who has the right to the helm, and to decide where we are going?</p>
 <p>In an election we answer it together. Each party says where Finland is and where it is going. Then comes election day. The Greeks had a word for such a moment, kairos: the right time, which must be seized or it passes. This essay begins from that moment. What does a voter actually give away?</p></section>
 <section class="part" id="en-osa-1"><div class="num">I</div><div><h2>A Sunday in April</h2><p>It is 18 April 2027. I stand in a polling booth with a pencil in my hand. I write a number, fold the slip and drop it into the ballot box. After that I can no longer change it. At eight o’clock the voting closes, and millions of choices lock at a single moment.</p>
@@ -382,6 +436,113 @@ $('#csend').onclick=async function(){
   toast(T[lang].ok);$('#composer').style.display='none';
  }catch(e){toast(T[lang].fail+(e.message||e))}
  b.disabled=false;b.textContent=lbl};
+})();
+</script>
+<script>
+(function(){
+/* Essay audio player: one compact sticky bar per language (only when that audio exists).
+   - First play starts from the reader's position (heading/paragraph start times from the
+     embedded timings, measured when the audio was made); after that play resumes where it paused.
+   - "From here" moves playback to the current reading position on request.
+   - The bar shows the current part; the page never scrolls by itself. */
+var RATE_KEY='essay:rate',SKIP=15;
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x}
+function norm(s){return (s||'').replace(/\s+/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim()}
+function plain(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('sup'),function(s){s.remove()});return norm(c.textContent)}
+var topbar=document.querySelector('header.top');
+function topH(){return topbar?topbar.getBoundingClientRect().height:0}
+function setTopH(){document.documentElement.style.setProperty('--toph',Math.round(topH())+'px')}
+setTopH();addEventListener('resize',setTopH);
+if(topbar&&window.ResizeObserver)new ResizeObserver(setTopH).observe(topbar);
+var players=[].slice.call(document.querySelectorAll('.listen'));
+function savedRate(){var r;try{r=parseFloat(localStorage.getItem(RATE_KEY))}catch(_){}return r}
+function activePlayer(){for(var i=0;i<players.length;i++){var l=players[i].closest('.lang');if(!l||l.classList.contains('on'))return players[i]}return null}
+
+players.forEach(function(box){
+ var a=box.querySelector('audio'),btn=box.querySelector('.lplay'),back=box.querySelector('.lback'),fwd=box.querySelector('.lfwd'),
+  here=box.querySelector('.lhere'),rbtn=box.querySelector('.lrate'),rv=box.querySelector('.lrv'),menu=box.querySelector('.lmenu'),
+  seek=box.querySelector('.lseek'),cur=box.querySelector('.lcur'),tot=box.querySelector('.ltot'),part=box.querySelector('.lpart'),
+  root=box.closest('.lang')||document,seeking=false,started=false,positioned=false,rateV=1,curBlock=-1,lastPos=0;
+ /* timings → readable elements of this language, in reading order (same rules as audio_text.py) */
+ var times=[];try{times=JSON.parse(box.querySelector('.ltimes').textContent)||[]}catch(_){}
+ var cands=[].filter.call(root.querySelectorAll('h1,h2,p'),function(e){return !e.closest('.listen,.lnote,.sources,.kicker,.num')});
+ var blocks=[],ci=0;
+ times.forEach(function(t){var want=norm(t[2]).slice(0,40);
+  for(var j=ci;j<Math.min(cands.length,ci+4);j++){var got=plain(cands[j]);
+   if(want&&(got.indexOf(want)===0||got.indexOf(want)>=0&&want.length<16)){blocks.push({t:t[0],el:cands[j]});ci=j+1;return}}});
+ box.dataset.mapped=blocks.length+'/'+times.length;
+ function label(el){var s=el.closest('section');if(!s)return plain(root.querySelector('h1')||el);
+  var n=s.querySelector('.num'),h=s.querySelector('h2');return (n?n.textContent.trim()+' ':'')+(h?plain(h):'')}
+ function total(){return isFinite(a.duration)&&a.duration>0?a.duration:parseFloat(box.dataset.duration)||0}
+ function setTime(t){a.currentTime=Math.min(Math.max(0,t),Math.max(0,total()-0.25));positioned=true;sync()}
+ function blockAt(t){var k=-1;for(var i=0;i<blocks.length;i++){if(blocks[i].t<=t+0.05)k=i;else break}return k}
+ /* reading position: first readable element not yet scrolled past the top bars */
+ function readingBlock(){if(!blocks.length)return -1;
+  var line=topH()+(box.getBoundingClientRect().top<=topH()+1?box.getBoundingClientRect().height:0)+24;
+  for(var i=0;i<blocks.length;i++)if(blocks[i].el.getBoundingClientRect().bottom>line)return i;
+  return blocks.length-1}
+ function readingTime(){var i=readingBlock();return i<=0?0:blocks[i].t}
+ function applyRate(){a.defaultPlaybackRate=rateV;a.playbackRate=rateV;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+  rv.textContent=String(rateV).replace('.',box.dataset.decimal||'.')+'×';
+  [].forEach.call(menu.querySelectorAll('[data-rate]'),function(b){b.setAttribute('aria-checked',parseFloat(b.dataset.rate)===rateV)})}
+ function setRate(r,share){rateV=r;applyRate();if(!share)return;try{localStorage.setItem(RATE_KEY,String(r))}catch(_){}
+  players.forEach(function(o){if(o!==box&&o._setRate)o._setRate(r,false)})}
+ box._setRate=setRate;
+ function sync(){var t=a.currentTime||0,T=total();if(!seeking)seek.value=Math.floor(t);seek.max=Math.max(1,Math.floor(T));
+  cur.textContent=fmtTime(t);tot.textContent=fmtTime(T);seek.setAttribute('aria-valuetext',fmtTime(t)+' / '+fmtTime(T));
+  var k=blockAt(t);if(k!==curBlock){curBlock=k;part.textContent=k>=0&&started?label(blocks[k].el):''}
+  if(started&&'mediaSession'in navigator&&navigator.mediaSession.setPositionState&&Math.abs(t-lastPos)>2){lastPos=t;
+   try{navigator.mediaSession.setPositionState({duration:T,playbackRate:rateV,position:Math.min(t,T)})}catch(_){}}}
+ function state(){var p=!a.paused&&!a.ended;box.classList.toggle('playing',p);
+  var l=p?box.dataset.pause:box.dataset.play;btn.setAttribute('aria-label',l);btn.title=l;
+  if(p){if(!started){started=true;here.hidden=false;curBlock=-2;sync()}session()}
+  if('mediaSession'in navigator)try{navigator.mediaSession.playbackState=p?'playing':'paused'}catch(_){}}
+ function session(){if(!('mediaSession'in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:box.dataset.title,artist:'Tapio Pitkäranta',album:'Essays'})}catch(_){}
+  var h={play:play,pause:function(){a.pause()},
+   seekbackward:function(d){skip(-((d&&d.seekOffset)||SKIP))},seekforward:function(d){skip((d&&d.seekOffset)||SKIP)},
+   seekto:function(d){setTime(d.seekTime)}};
+  for(var k in h)try{navigator.mediaSession.setActionHandler(k,h[k])}catch(_){}}
+ function play(){players.forEach(function(o){var oa=o.querySelector('audio');if(oa!==a)oa.pause()});
+  if(!started&&!positioned){var t=readingTime();if(t>0)setTime(t)}
+  applyRate();var p=a.play();if(p&&p.catch)p.catch(function(){})}
+ function toggle(){if(a.paused)play();else a.pause()}
+ function skip(d){setTime((a.currentTime||0)+d)}
+ box._toggle=toggle;box._skip=skip;
+ var r0=savedRate();rateV=r0&&menu.querySelector('[data-rate="'+r0+'"]')?r0:(parseFloat((menu.querySelector('[aria-checked=true]')||{dataset:{}}).dataset.rate)||1);
+ applyRate();sync();
+ btn.addEventListener('click',toggle);
+ back.addEventListener('click',function(){skip(-SKIP)});
+ fwd.addEventListener('click',function(){skip(SKIP)});
+ here.addEventListener('click',function(){setTime(readingTime());if(a.paused)play()});
+ part.addEventListener('click',function(){if(curBlock>=0&&blocks[curBlock])blocks[curBlock].el.scrollIntoView({block:'start'})});
+ function closeMenu(focus){menu.hidden=true;rbtn.setAttribute('aria-expanded','false');if(focus)rbtn.focus()}
+ rbtn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;rbtn.setAttribute('aria-expanded',String(open));
+  if(open)(menu.querySelector('[aria-checked=true]')||menu.querySelector('button')).focus()});
+ menu.addEventListener('click',function(e){var b=e.target.closest('[data-rate]');if(!b)return;setRate(parseFloat(b.dataset.rate),true);closeMenu(true)});
+ menu.addEventListener('keydown',function(e){var bs=[].slice.call(menu.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+  if(e.key==='Escape'){closeMenu(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}else return;e.preventDefault()});
+ document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.lrate,.lmenu'))closeMenu(false)});
+ seek.addEventListener('input',function(){seeking=true;cur.textContent=fmtTime(+seek.value)});
+ seek.addEventListener('change',function(){seeking=false;setTime(+seek.value)});
+ seek.addEventListener('keydown',function(e){var d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-30,PageUp:30}[e.key];
+  if(e.key==='Home'||e.key==='End'){setTime(e.key==='Home'?0:total())}else if(d){skip(d)}else return;e.preventDefault()});
+ a.addEventListener('loadedmetadata',sync);a.addEventListener('durationchange',sync);a.addEventListener('timeupdate',sync);
+ a.addEventListener('seeked',sync);
+ ['play','pause','ended'].forEach(function(ev){a.addEventListener(ev,state)});
+ a.addEventListener('ratechange',function(){if(Math.abs(a.playbackRate-rateV)>1e-6)applyRate()});
+ a.addEventListener('error',function(){a.pause();box.hidden=true;var n=box.nextElementSibling;if(n&&n.classList.contains('lnote'))n.hidden=true});
+ function stuck(){box.classList.toggle('stuck',box.getBoundingClientRect().top<=topH()+1)}
+ addEventListener('scroll',stuck,{passive:true});stuck();
+});
+/* keyboard: Space = play/pause, ←/→ = 15 s, when focus is on the page (not in a control or text field) */
+document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,button,a,[contenteditable],#composer'))return;
+ var p=activePlayer();if(!p||p.hidden)return;
+ if(e.key===' '||e.key==='Spacebar'){p._toggle()}else if(e.key==='ArrowLeft'){p._skip(-SKIP)}else if(e.key==='ArrowRight'){p._skip(SKIP)}else return;
+ e.preventDefault()});
+document.addEventListener('essay:lang',function(e){players.forEach(function(o){if(!o.closest('[data-lang="'+e.detail+'"]'))o.querySelector('audio').pause()})});
 })();
 </script>
 <script>(function(){var N={"fi":[["essay","./","Essee"],["tldr","tldr.html","Tiivistelmä"],["slides","kalvot.html","Kalvot"]],"en":[["essay","./","Essay"],["tldr","tldr.html","Summary"],["slides","kalvot-en.html","Slides"]]},P="essay",bar=document.querySelector('header.top .in');if(!bar)return;var nav=document.createElement('nav');nav.className='ovnav';var s=bar.querySelector('.site');bar.insertBefore(nav,s?s.nextSibling:bar.firstChild);function r(){var on=document.querySelector('.lang.on'),l=on?on.getAttribute('data-lang'):document.documentElement.lang;nav.innerHTML='';(N[l]||N.fi).forEach(function(p){var a=document.createElement('a');a.href=p[1]+'?lang='+l;a.textContent=p[2];if(p[0]===P)a.setAttribute('aria-current','page');nav.appendChild(a)})}document.addEventListener('essay:lang',r);r();if(!/[?&]lang=/.test(location.search)&&document.referrer.split(/[?#]/)[0].split('/').pop()==="kalvot.html"){var b=document.querySelector('.flag[data-set=fi]');if(b)b.click()}})();</script>
