@@ -376,7 +376,7 @@ document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey|
 document.addEventListener('essay:lang',function(e){players.forEach(function(o){if(!o.closest('[data-lang="'+e.detail+'"]'))o.querySelector('audio').pause()})});
 })();
 </script>
-<script type="application/json" id="ovcfg">{"page":"tldr","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-1/4",2],[5,"osa-1/6",3],[6,"osa-1/6",3],[7,"osa-1/6",3],[8,"osa-2/1",4],[9,"osa-2/4",4],[10,"osa-2/6",5],[11,"osa-2/6",5],[12,"osa-3/1",6],[13,"osa-4/1",7],[14,"osa-4/3",7],[15,"osa-4/4",7],[16,"osa-5/1",9],[17,"osa-5/3",8],[18,"osa-5/3",8],[19,"osa-5/7",10],[20,"osa-6/1",11],[21,"osa-6/1",11],[22,"osa-6/6",11],[23,"closing/3",12],[24,"closing/3",12],[25,"closing/5",13],[26,"closing/8",14],[27,"lahteet",null]]}</script>
+<script type="application/json" id="ovcfg">{"page":"tldr","has_tldr":true,"t":{"fi":{"essay":"Essee","tldr":"Tiivistelmä","slides":"Kalvot","slide":"Kalvo","close":"Sulje","full":"Avaa koko sivulla","grid":"Kaikki kalvot (G)","prev":"Edellinen (←)","next":"Seuraava (→)","refs":"Lähteet","in_essay":"Esseessä","in_tldr":"Tiivistelmässä"},"en":{"essay":"Essay","tldr":"Summary","slides":"Slides","slide":"Slide","close":"Close","full":"Open full page","grid":"All slides (G)","prev":"Previous (←)","next":"Next (→)","refs":"Sources","in_essay":"In the essay","in_tldr":"In the summary"}},"slides":{"fi":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-1/4",2],[5,"osa-1/6",3],[6,"osa-1/6",3],[7,"osa-1/6",3],[8,"osa-2/1",4],[9,"osa-2/4",4],[10,"osa-2/6",5],[11,"osa-2/6",5],[18,"osa-3/1",6],[19,"osa-4/1",7],[20,"osa-4/3",7],[21,"osa-4/4",7],[22,"osa-5/1",9],[23,"osa-5/3",8],[24,"osa-5/3",8],[25,"osa-5/7",10],[26,"osa-6/1",11],[27,"osa-6/1",11],[28,"osa-6/6",11],[29,"closing/3",12],[30,"closing/3",12],[31,"closing/5",13],[32,"closing/8",14],[33,"lahteet",null]],"en":[[1,"top",null],[2,"top",1],[3,"osa-1/1",2],[4,"osa-1/4",2],[5,"osa-1/6",3],[6,"osa-1/6",3],[7,"osa-1/6",3],[8,"osa-2/1",4],[9,"osa-2/4",4],[10,"osa-2/6",5],[11,"osa-2/6",5],[12,"osa-3/1",6],[13,"osa-4/1",7],[14,"osa-4/3",7],[15,"osa-4/4",7],[16,"osa-5/1",9],[17,"osa-5/3",8],[18,"osa-5/3",8],[19,"osa-5/7",10],[20,"osa-6/1",11],[21,"osa-6/1",11],[22,"osa-6/6",11],[23,"closing/3",12],[24,"closing/3",12],[25,"closing/5",13],[26,"closing/8",14],[27,"lahteet",null]]}}</script>
 <script>
 (function(){
 /* Two-way overlay between the text pages (long essay, summary) and the slides.
@@ -386,7 +386,7 @@ document.addEventListener('essay:lang',function(e){players.forEach(function(o){i
      (or a reference) in an overlay.
    - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
      overlay: the parent closes the overlay and moves to the passage / slide.
-   Config: JSON block #ovcfg = {page, has_tldr, slides:[[n, essayAt, tldrN]], t}.
+   Config: JSON block #ovcfg = {page, has_tldr, slides:{lang:[[n, essayAt, tldrN]]}, t}; each language's deck has its own numbers.
    essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
 var C=JSON.parse(document.getElementById('ovcfg').textContent);
 var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
@@ -409,6 +409,7 @@ function essayEl(at,L){var r=document.querySelector('.lang[data-lang="'+L+'"]');
  return sec}
 function tldrEl(n,L){return n==null?null:document.getElementById(L+'-t'+n)}
 function textEl(at,L){return C.page==='essay'?essayEl(at,L):C.page==='tldr'?tldrEl(at,L):null}
+function deck(L){return C.slides[L]||[]}
 function atOf(s){return C.page==='essay'?s[1]:s[2]}
 function show(at){var el=textEl(at,lang());if(!el)return false;
  el.scrollIntoView({block:at==='top'?'start':'center',behavior:'instant'});el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');return true}
@@ -454,15 +455,15 @@ function renderNav(){var t=T(),L=lang();nav.innerHTML='';
 var btn=null;
 function markers(){if(C.page==='slides')return;
  [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
- ['fi','en'].forEach(function(L){C.slides.forEach(function(s){var el=textEl(atOf(s),L);
+ ['fi','en'].forEach(function(L){deck(L).forEach(function(s){var el=textEl(atOf(s),L);
   if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
   var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
   b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
   b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
 function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
- C.slides.forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
+ deck(L).forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;
   if(top<line&&top>bestTop){best=s[0];bestTop=top}});
- return best||C.slides[0][0]}
+ return best||1}
 if(C.page!=='slides'&&!EMBED){btn=document.createElement('button');btn.type='button';btn.className='ovbtn';
  btn.onclick=function(){goSlide(currentSlide())};document.body.appendChild(btn)}
 function labels(){renderNav();if(btn)btn.textContent='▦ '+T().slides}
