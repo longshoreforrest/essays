@@ -3988,6 +3988,7 @@ setLang(q||st||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.langu
    - Inside an overlay (?embed=1) the page talks to its parent instead of opening a second
      overlay: the parent closes the overlay and moves to the passage / slide.
    Config: JSON block #ovcfg = {page, has_tldr, slides:{lang:[[n, essayAt, tldrN]]}, t}; each language's deck has its own numbers.
+   A row of a slide series may have a 4th value: its name (first slide) or "" = no marker, the series is already marked here.
    essayAt: "osa-1/3" (part, 3rd paragraph), "closing/2", "top", "lahteet", "ref/12". */
 var C=JSON.parse(document.getElementById('ovcfg').textContent);
 var qs=new URLSearchParams(location.search),EMBED=qs.get('embed')==='1',de=document.documentElement;
@@ -4057,9 +4058,9 @@ var btn=null;
 function markers(){if(C.page==='slides')return;
  [].forEach.call(document.querySelectorAll('.slref'),function(b){b.remove()});
  ['fi','en'].forEach(function(L){deck(L).forEach(function(s){var el=textEl(atOf(s),L);
-  if(!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
+  if(s[3]===''||!el||el.tagName!=='P'||el.querySelector('.slref[data-n="'+s[0]+'"]'))return;
   var b=document.createElement('button');b.type='button';b.className='slref';b.setAttribute('data-n',s[0]);
-  b.textContent='▦ '+s[0];b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
+  b.textContent='▦ '+s[0]+(s[3]?' · '+s[3]:'');b.title=(C.t[L]||C.t.fi).slide+' '+s[0];
   b.onclick=function(){goSlide(s[0])};el.appendChild(b)})})}
 function currentSlide(){var L=lang(),line=innerHeight*0.35,best=null,bestTop=-1e9;
  deck(L).forEach(function(s){var el=textEl(atOf(s),L);if(!el)return;var top=el.getBoundingClientRect().top;

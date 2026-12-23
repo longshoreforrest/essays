@@ -2743,9 +2743,12 @@ function label(b,h){var t=T(h),on=cur===h&&au,run=on&&!au.paused;
  if(on&&bad){b.textContent=t.failed;return}
  b.textContent=(run?'❚❚ '+t.pause:'▶ '+t.listen)+' '+mmss(on?track(h)[1]-au.currentTime:track(h)[1]);
  b.setAttribute('aria-pressed',run?'true':'false')}
+/* a series (data-series) is one story: when a note ends, the next slide of the same series and language goes on */
+function next(h){var id=h&&h.getAttribute('data-series');if(!id)return null;
+ var s=hosts.filter(function(x){return x.getAttribute('data-series')===id&&lang(x)===lang(h)&&track(x)});return s[s.indexOf(h)+1]||null}
 function toggle(h){
  if(!au){au=new Audio();au.preload='none';['play','pause','timeupdate'].forEach(function(e){au.addEventListener(e,paint)});
-  au.addEventListener('ended',function(){au.currentTime=0;paint()});au.addEventListener('error',function(){bad=true;paint()})}
+  au.addEventListener('ended',function(){var n=next(cur);if(n){toggle(n);go(key(n))}else{au.currentTime=0;paint()}});au.addEventListener('error',function(){bad=true;paint()})}
  if(cur!==h||bad){au.pause();cur=h;bad=false;au.src=track(h)[0]}
  if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(e){if(e&&e.name!=='AbortError'){bad=true;paint()}})}else au.pause();
  paint()}
