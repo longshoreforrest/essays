@@ -36,6 +36,9 @@ header.top .site{letter-spacing:.04em}
 .slide table{border-collapse:collapse;font-size:calc(var(--u)*1.85);margin:0 0 calc(var(--u)*2.2);width:100%}
 .slide th{text-align:left;font-weight:600;color:#4f46e5;border-bottom:2px solid #4f46e5;padding:calc(var(--u)*.5) calc(var(--u)*1)}
 .slide td{border-bottom:1px solid #ddd8cc;padding:calc(var(--u)*.6) calc(var(--u)*1);vertical-align:top}
+.slide td a{color:#4038b8;font-weight:600;text-decoration:none;border-bottom:1px solid #c9c5f2}.slide td a:hover{border-bottom-color:#4038b8}
+.slide table.dense{font-size:calc(var(--u)*1.55);margin-bottom:calc(var(--u)*1.2)}.slide table.dense td{padding:calc(var(--u)*.5) calc(var(--u)*1)}
+.slide table+.by{margin:0;font-size:calc(var(--u)*1.25);line-height:1.4;color:#6b7080}
 .slide .q{margin-top:auto;font-family:"EB Garamond",Georgia,serif;font-style:italic;font-size:calc(var(--u)*2.4);border-left:calc(var(--u)*.35) solid #4f46e5;padding-left:calc(var(--u)*1.5);color:#3a4152}
 .k-title{justify-content:center}.k-title h1{font-size:calc(var(--u)*5.6)}.k-title ul{list-style:none;padding:0;color:#5f6675;font-style:italic;font-family:"EB Garamond",serif;font-size:calc(var(--u)*2.6)}
 .k-quote{justify-content:center}.k-quote h2{font-size:calc(var(--u)*4.6);font-style:italic}
@@ -55,10 +58,10 @@ body.grid{overflow:auto}body.grid #stage{display:block;overflow:auto}
 body.grid .deck.on{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;align-content:start;height:auto}
 body.grid .slide{--u:3.2px;display:flex;cursor:pointer;width:320px;max-width:100%}
 body.grid .slide.cur{outline:3px solid var(--accent)}
-body.grid .sf button{pointer-events:none}
+body.grid .sf button,body.grid .slide td a{pointer-events:none}
 /* narrow portrait screens: slides grow to their content */
 @media (max-aspect-ratio:1/1){.slide,html.embed .slide{--u:1vw;aspect-ratio:auto;min-height:calc(var(--u)*120);width:96vw;padding:calc(var(--u)*7) calc(var(--u)*6) calc(var(--u)*24) calc(var(--u)*8)}
- .slide ul{font-size:calc(var(--u)*4.4)}.slide table{font-size:calc(var(--u)*3.8)}.slide h2{font-size:calc(var(--u)*6.8)}.k-title h1{font-size:calc(var(--u)*9)}.k-quote h2{font-size:calc(var(--u)*7.4)}
+ .slide ul{font-size:calc(var(--u)*4.4)}.slide table,.slide table.dense{font-size:calc(var(--u)*3.8)}.slide table+.by{font-size:calc(var(--u)*3.2)}.slide h2{font-size:calc(var(--u)*6.8)}.k-title h1{font-size:calc(var(--u)*9)}.k-quote h2{font-size:calc(var(--u)*7.4)}
  .sk{font-size:calc(var(--u)*2.9)}.slide .q{font-size:calc(var(--u)*4.6)}.k-title ul{font-size:calc(var(--u)*5)}
  .sf{left:calc(var(--u)*8);bottom:calc(var(--u)*4);font-size:calc(var(--u)*3.1);flex-wrap:wrap;row-gap:calc(var(--u)*2)}.sf button{font-size:calc(var(--u)*3.3);padding:calc(var(--u)*1.4) calc(var(--u)*2.4)}.sf .tt{display:none}
  #stage{display:block;overflow:auto;padding:2vw}.deck.on{display:block;height:auto}.slide{margin:0 auto}
@@ -110,6 +113,7 @@ body.grid .sf button{pointer-events:none}
 .art .lw{fill:#fff}.art .lw2{fill:#d8d5fb}
 .art .acc{fill:#4038b8}.art .teal{fill:#1f6f8b}.art .amb{fill:#b86e0b}.art .red{fill:#c0392b}.art .mut{fill:#6b7080}
 .art .it{font-style:italic;font-family:"EB Garamond",Georgia,serif;font-weight:500}
+.art svg a{fill:#4038b8;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
 .art .mid{text-anchor:middle}.art .end{text-anchor:end}
 
 /* text ↔ slides overlay (essay and summary pages) */
