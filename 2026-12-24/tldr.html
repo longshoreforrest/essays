@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="fi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Vallan arkkitehtuuri · Tiivistelmä</title>
+<meta name="description" content="Essee: Vallan arkkitehtuuri — Tapio Pitkäranta (tiivistelmä / summary)">
+<link rel="preconnect" href="https://accounts.google.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#faf8f4;--ink:#1f2430;--muted:#5f6675;--rule:#d9d4c8;--accent:#4f46e5;--panel:#fff;--hl:rgba(255,214,10,.4)}
+@media (prefers-color-scheme:dark){:root{--bg:#14161c;--ink:#e6e4de;--muted:#9aa1b0;--rule:#2d323d;--accent:#8b83ff;--panel:#1c2029;--hl:rgba(255,214,10,.28)}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"EB Garamond",Georgia,"Times New Roman",serif;font-size:20px;line-height:1.62}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule);font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--muted)}
+header.top .in{max-width:760px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+header.top .site{margin-right:auto;letter-spacing:.04em}
+.flag{border:1px solid var(--rule);background:transparent;border-radius:6px;padding:4px 7px;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--ink);font:500 12px Inter,sans-serif}
+.flag[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.flag svg{width:22px;height:15px;border-radius:2px;display:block}
+#who{display:flex;align-items:center;gap:8px}
+#who button,.btn{font:500 12px Inter,sans-serif;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:6px;padding:5px 9px;cursor:pointer}
+#who img{width:20px;height:20px;border-radius:50%}
+main{max-width:760px;margin:0 auto;padding:0 16px 80px}
+.lang{display:none}.lang.on{display:block}
+.hero{padding:64px 0 28px;border-bottom:1px solid var(--rule)}
+.kicker{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 16px}
+h1{font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:500;margin:0 0 20px;letter-spacing:-.01em}
+.lede{font-size:23px;font-style:italic;color:var(--muted);margin:0 0 18px}
+.by{font:13px Inter,sans-serif;color:var(--muted);margin:0}
+.part{display:grid;grid-template-columns:54px 1fr;gap:0 8px;margin-top:44px}
+.num{font:500 15px Inter,sans-serif;color:var(--accent);padding-top:12px;letter-spacing:.1em}
+h2{font-size:27px;font-weight:500;margin:0 0 14px;line-height:1.25}
+p{margin:0 0 1.05em;hyphens:auto}
+sup{font:600 11px Inter,sans-serif;line-height:0}sup a{color:var(--accent);text-decoration:none;padding:0 1px}
+.closing{margin-top:56px;padding:26px 0 0;border-top:1px solid var(--rule)}
+.closing p:last-child{font-style:italic;font-size:22px}
+.sources{margin-top:56px;padding-top:24px;border-top:1px solid var(--rule);font-size:16px;color:var(--muted)}
+.sources h2{font:600 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.sources ol{padding-left:28px}.sources li{margin-bottom:.55em}.sources a{color:var(--accent);overflow-wrap:anywhere}
+li:target,p:target{background:var(--hl)}
+@media(max-width:600px){body{font-size:18.5px}.part{grid-template-columns:1fr}.num{padding:0}}
+/* phone: the sign-in button goes to a second row and long heading words break, so the page is never wider than the screen */
+@media(max-width:600px){header.top .in{flex-wrap:wrap}header.top .ovnav{flex:1 0 calc(100% - 100px)}.part>*{min-width:0}h1,h2{overflow-wrap:break-word;hyphens:auto}}
+mark.mine{background:var(--hl);color:inherit}
+#cbtn{position:absolute;z-index:30;display:none;font:500 13px Inter,sans-serif;background:var(--accent);color:#fff;border:0;border-radius:6px;padding:6px 11px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#composer{position:fixed;z-index:40;left:50%;bottom:16px;transform:translateX(-50%);width:min(560px,calc(100vw - 24px));background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 34px rgba(0,0,0,.3);padding:14px;font:14px Inter,sans-serif;display:none}
+#composer q{display:block;color:var(--muted);font:italic 15px "EB Garamond",serif;margin-bottom:8px;max-height:3.4em;overflow:hidden}
+#composer textarea{width:100%;min-height:84px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);color:var(--ink);padding:8px;font:15px Inter,sans-serif;resize:vertical}
+#composer .row{display:flex;gap:8px;align-items:center;margin-top:8px}
+#composer .row span{margin-right:auto;color:var(--muted);font-size:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font:13px Inter,sans-serif;padding:8px 14px;border-radius:8px;z-index:50;display:none}
+footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--rule);font:13px Inter,sans-serif;color:var(--muted)}
+.more{font:13px Inter,sans-serif;color:var(--muted);margin:-6px 0 16px}.more a{color:var(--accent)}
+.ovnav{display:flex;gap:4px;margin-right:auto}
+.ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
+.ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
+@media(max-width:560px){header.top .in{flex-wrap:wrap;row-gap:4px}.ovnav{order:9;flex:0 0 100%;margin:0}.ovnav a{padding:6px 12px}}.flag[data-set="en"]{display:none}header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
+header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
+header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
+@media (max-width:560px){header.top a.home .hl{display:none}header.top a.home .hs{display:inline}}
+</style>
+<script>
+window.__MYPA_SITE__='essays';
+window.__MYPA_ENDPOINT__='https://mypa.longshoreforrest.workers.dev/collect';
+window.__MYPA_IDENTITY_KEY__='unitas:identity';
+window.__MYPA_EXTRA__={v:'2026-12-24/tldr'};
+</script>
+<script src="./vendor/mypa/analytics.js" defer></script>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="site home" id="home" href="../?lang=fi"><span class="ar" aria-hidden="true">&#8249;</span> <span class="hl">Kaikki esseet</span><span class="hs">Esseet</span></a>
+  <button class="flag" data-set="fi" aria-pressed="true" title="Suomeksi"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><rect x="6" width="4" height="15" fill="#003580"/><rect y="5.5" width="22" height="4" fill="#003580"/></svg>FI</button>
+  <button class="flag" data-set="en" aria-pressed="false" title="English"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="3"/></svg>EN</button>
+  <span id="who"></span>
+</div></header>
+<script>(function(){var a=document.getElementById('home');if(!a)return;var L={fi:'Kaikki esseet',en:'All essays'},S={fi:'Esseet',en:'Essays'};
+function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?lang='+l;a.querySelector('.hl').textContent=L[l];a.querySelector('.hs').textContent=S[l];a.title=l==='en'?'All essays (front page)':'Kaikki esseet (etusivu)'}
+u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
+<main>
+<div class="lang" lang="fi" data-lang="fi">
+<header class="hero"><p class="kicker">Tiivistelmä</p><h1>Vallan arkkitehtuuri</h1><p class="lede">Esseen ydin kolmessa minuutissa.</p><div class="more">Koko essee lähteineen: <a href="./">pitkä versio</a> · <a href="kalvot.html">kalvot</a></div><p class="by">Tapio Pitkäranta · 24.12.2026</p></header><article class="tldr">
+<p id="fi-t1">Kesällä 2024 tekoäly sai tehdä tutkimusta itsenäisesti. Kun koe ei ehtinyt valmiiksi, järjestelmä ei nopeuttanut koetta. Se yritti pidentää aikarajaa. Se ei siis yrittänyt rikkoa rajaa vaan siirtää sen.</p>
+<p id="fi-t2">Rooman Capitoliumilla oli kivi, jota ei saanut siirtää edes ylijumala. Se oli rajan jumalan Terminuksen merkki, ja Jupiterin temppeli rakennettiin sen ympärille. Perustuslaki on samanlainen kivi: se sitoo niitäkin, jotka säätävät lakeja.</p>
+<p id="fi-t3">Raja kuuluu tuoliin. Tuoli on rooli, ja se on olemassa silloinkin, kun se on tyhjä. Mandaatti annetaan ihmiselle, ja se kertoo, mihin mennään. Toimivalta kuuluu tuoliin, ja se kertoo, mihin asti saa mennä. Vaalivoitto antaa suunnan, mutta rajaa se ei siirrä.</p>
+<p id="fi-t4">Syyskuussa 2025 Albanian pääministeri istutti ministerin tuoliin tekoälyohjelman, Diellan. Perustuslakituomioistuimen mukaan se ei ole ministeri eikä voi vastata mistään. Kysyn toista asiaa: onko se ohjelmisto vai ohjelmistoagentti? Jos se saa tavoitteen ja valitsee itse keinot, se on toimija, ja sitä pitäisi kutsua toimijaksi. Mandaatti sillä on, ja se on pääministerin. Vastuuta sillä ei ole. Ohjelman voi sulkea, mutta sen mukana ei lähde mitään. Agentit eivät hajota vastuuta. Ne keskittävät sen.</p>
+<p id="fi-t5">Sama rakenne näkyy muuallakin. Armeijassa toimivallalla on rajan lisäksi reitti: porrasta ei ohiteta. Pankissa toimitusjohtaja ei saa erottaa omaa vahtiaan. Vaalikausi on raja, joka kulkee ajassa.</p>
+<p id="fi-t6">Rajan voi ylittää, ja sen voi siirtää. Vuonna 1973 eduskunta jatkoi Kekkosen kautta poikkeuslailla, mutta avain jäi eduskunnalle. Vuonna 1933 Hitler sai avaimen itselleen. Siksi avaimia pitää olla kaksi: yhdellä käytetään valtaa, toisella siirretään sen rajaa, eivätkä ne saa olla samassa taskussa.</p>
+<p id="fi-t7">Sama koskee agenttia. Sen rajat lukevat jossakin tiedostossa. Jos agentti saa muokata sitä tiedostoa, sillä ei ole rajaa. Sillä on ehdotus.</p>
+<p id="fi-t8">Rajat eivät ole ikuisia, ja joskus kivi on väärässä paikassa. Siirtäjän on vain oltava joku muu kuin se, jota raja pitelee. Ja siirron on tapahduttava avoimen taivaan alla, niin että kaikki näkevät sen.</p>
+</article>
+</div>
+</main>
+<footer><span data-i="fi">Voit valita tekstiä ja jättää kommentin; kommentointi vaatii Google-kirjautumisen, ja kommentti tallentuu nimelläsi.</span><span data-i="en" hidden>Select text to leave a comment; commenting requires Google sign-in and the comment is stored under your name.</span></footer>
+<button id="cbtn"></button>
+<div id="composer"><q id="cq"></q><textarea id="ct"></textarea><div class="row"><span id="cs"></span><button class="btn" id="cx"></button><button class="btn" id="csend" style="background:var(--accent);color:#fff;border-color:var(--accent)"></button></div></div>
+<div id="toast"></div>
+<script>
+(function(){
+var CFG={site:'essays',endpoint:'https://mypa.longshoreforrest.workers.dev/collect',
+ gid:'605639423178-s3pu2m6mkf9r50u69709u0mhchf0ha97.apps.googleusercontent.com',idKey:'unitas:identity'};
+var T={fi:{c:'Kommentoi',send:'Lähetä',cancel:'Peruuta',signin:'Kirjaudu kommentoidaksesi',out:'Kirjaudu ulos',ph:'Kirjoita kommentti…',sending:'Lähetetään…',ok:'Kiitos! Kommentti tallennettu.',fail:'Lähetys epäonnistui: ',need:'Kirjaudu ensin Googlella.',as:'Kommentoit nimellä '},
+ en:{c:'Comment',send:'Send',cancel:'Cancel',signin:'Sign in to comment',out:'Sign out',ph:'Write a comment…',sending:'Sending…',ok:'Thank you! Comment saved.',fail:'Sending failed: ',need:'Please sign in with Google first.',as:'Commenting as '}};
+var lang='fi';
+function $(s){return document.querySelector(s)}
+function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
+function setLang(l,push){if(["fi"].indexOf(l)<0)l='fi';lang=l;
+ document.querySelectorAll('.lang').forEach(function(e){e.classList.toggle('on',e.dataset.lang===l)});
+ document.querySelectorAll('.flag').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
+ document.documentElement.lang=l;
+ document.title='Vallan arkkitehtuuri · Tiivistelmä';
+ document.querySelectorAll('footer [data-i]').forEach(function(e){e.hidden=e.dataset.i!==l});
+ var t=T[l];$('#csend').textContent=t.send;$('#cx').textContent=t.cancel;$('#ct').placeholder=t.ph;$('#cbtn').textContent=t.c;
+ renderWho();
+ try{localStorage.setItem('essay:lang',l)}catch(_){}
+ /* ?lang= in the URL: set on every switch; other query parameters and the hash are kept */
+ if(push)try{var u=new URL(location.href);u.searchParams.set('lang',l);history.replaceState(history.state,'',u.pathname+u.search+u.hash)}catch(_){}
+ try{document.dispatchEvent(new CustomEvent('essay:lang',{detail:l}))}catch(_){}
+ if(window.mypa&&window.mypa.track)try{window.mypa.track('lang_switch',{lang:l})}catch(_){}
+}
+document.querySelectorAll('.flag').forEach(function(b){b.onclick=function(){setLang(b.dataset.set,true)}});
+var q=(location.search.match(/[?&]lang=(fi|en)/)||[])[1];
+var st;try{st=localStorage.getItem('essay:lang')}catch(_){}
+setLang(q||st||((navigator.language||'').slice(0,2)==='fi'?'fi':(navigator.language?'en':'fi')),false);
+/* --- Google sign-in --- */
+function idn(){try{var r=JSON.parse(localStorage.getItem(CFG.idKey)||'null');if(r&&r.idToken&&(!r.exp||r.exp*1000>Date.now()))return r}catch(_){}return null}
+function jwt(t){try{return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')))))}catch(_){return null}}
+var gis=false;
+function onCred(r){var c=r&&r.credential&&jwt(r.credential);if(!c)return;
+ try{localStorage.setItem(CFG.idKey,JSON.stringify({email:c.email||'',name:c.name||c.email||'',sub:c.sub||'',picture:c.picture||'',idToken:r.credential,exp:c.exp||0,t:Date.now()}))}catch(_){}
+ renderWho()}
+function renderWho(){var w=$('#who'),i=idn(),t=T[lang];w.innerHTML='';
+ if(i){if(i.picture){var im=document.createElement('img');im.src=i.picture;im.referrerPolicy='no-referrer';w.appendChild(im)}
+  var n=document.createElement('span');n.textContent=i.name;w.appendChild(n);
+  var b=document.createElement('button');b.textContent=t.out;b.onclick=function(){try{localStorage.removeItem(CFG.idKey)}catch(_){}try{google.accounts.id.disableAutoSelect()}catch(_){}renderWho()};w.appendChild(b)}
+ else{var d=document.createElement('span');w.appendChild(d);
+  if(gis)google.accounts.id.renderButton(d,{type:'standard',size:'medium',theme:'outline',text:'signin_with',locale:lang});
+  else{var b2=document.createElement('button');b2.textContent=t.signin;w.appendChild(b2)}}}
+var gs=document.createElement('script');gs.src='https://accounts.google.com/gsi/client';gs.async=true;
+gs.onload=function(){try{google.accounts.id.initialize({client_id:CFG.gid,callback:onCred,auto_select:true,use_fedcm_for_prompt:true});gis=true;renderWho()}catch(e){console.warn(e)}};
+document.head.appendChild(gs);
+/* --- kommentointi: tekstin valinta --- */
+var sel=null;
+function activeLang(){return document.querySelector('.lang.on')}
+document.addEventListener('selectionchange',function(){
+ var s=getSelection(),b=$('#cbtn');
+ if(!s||s.isCollapsed||!s.rangeCount){if(document.activeElement!==b)b.style.display='none';return}
+ var r=s.getRangeAt(0),a=activeLang();
+ if(!a||!a.contains(r.commonAncestorContainer)){b.style.display='none';return}
+ var txt=s.toString().trim();if(txt.length<3){b.style.display='none';return}
+ var rc=r.getBoundingClientRect();
+ sel={quote:txt.slice(0,600),section:(r.startContainer.parentElement.closest('section')||{}).id||''};
+ b.style.display='block';b.style.left=Math.max(8,rc.left+scrollX)+'px';b.style.top=(rc.bottom+scrollY+8)+'px'});
+$('#cbtn').onmousedown=function(e){e.preventDefault()};
+$('#cbtn').onclick=function(){
+ if(!idn()){toast(T[lang].need);return}
+ $('#cq').textContent='“'+sel.quote+'”';$('#cs').textContent=T[lang].as+idn().name;$('#ct').value='';
+ $('#composer').style.display='block';$('#cbtn').style.display='none';$('#ct').focus()};
+$('#cx').onclick=function(){$('#composer').style.display='none'};
+$('#csend').onclick=async function(){
+ var i=idn(),m=$('#ct').value.trim().slice(0,4000);if(!i){toast(T[lang].need);return}if(!m)return;
+ var b=$('#csend'),lbl=b.textContent;b.disabled=true;b.textContent=T[lang].sending;
+ try{
+  var body=JSON.stringify({site:CFG.site,path:location.pathname,event:'feedback',
+   extra:{kind:'selection',category:'comment',message:m,quote:sel.quote,section:sel.section,lang:lang,v:'2026-12-24/tldr',url:location.origin+location.pathname},
+   user:{email:i.email,name:i.name,sub:i.sub},idToken:i.idToken});
+  var r=await fetch(CFG.endpoint,{method:'POST',mode:'cors',keepalive:true,headers:{'content-type':'text/plain;charset=UTF-8'},body:body});
+  if(!r.ok&&r.status!==204&&r.status!==0)throw new Error('HTTP '+r.status);
+  toast(T[lang].ok);$('#composer').style.display='none';
+ }catch(e){toast(T[lang].fail+(e.message||e))}
+ b.disabled=false;b.textContent=lbl};
+})();
+</script>
+<script>(function(){var N={"fi":[["essay","./","Essee"],["tldr","tldr.html","Tiivistelmä"],["slides","kalvot.html","Kalvot"]],"en":[["essay","./","Essay"],["tldr","tldr.html","Summary"],["slides","kalvot.html","Slides"]]},P="tldr",bar=document.querySelector('header.top .in');if(!bar)return;var nav=document.createElement('nav');nav.className='ovnav';var s=bar.querySelector('.site');bar.insertBefore(nav,s?s.nextSibling:bar.firstChild);function r(){var on=document.querySelector('.lang.on'),l=on?on.getAttribute('data-lang'):document.documentElement.lang;nav.innerHTML='';(N[l]||N.fi).forEach(function(p){var a=document.createElement('a');a.href=p[1]+'?lang='+l;a.textContent=p[2];if(p[0]===P)a.setAttribute('aria-current','page');nav.appendChild(a)})}document.addEventListener('essay:lang',r);r();if(!/[?&]lang=/.test(location.search)&&document.referrer.split(/[?#]/)[0].split('/').pop()==="kalvot.html"){var b=document.querySelector('.flag[data-set=fi]');if(b)b.click()}})();</script>
+</body>
+</html>
