@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="data:,">
-<title>Vallan arkkitehtuuri · Tiivistelmä</title>
-<meta name="description" content="Essee: Vallan arkkitehtuuri — Tapio Pitkäranta (tiivistelmä / summary)">
+<title>Vallan arkkitehtuuri · Tiivistelmä · The Architecture of Power · Summary</title>
+<meta name="description" content="Essee: Vallan arkkitehtuuri / The Architecture of Power — Tapio Pitkäranta (tiivistelmä / summary)">
 <link rel="preconnect" href="https://accounts.google.com">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,10 +56,34 @@ mark.mine{background:var(--hl);color:inherit}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#222;color:#fff;font:13px Inter,sans-serif;padding:8px 14px;border-radius:8px;z-index:50;display:none}
 footer{max-width:760px;margin:0 auto;padding:22px 16px 40px;border-top:1px solid var(--rule);font:13px Inter,sans-serif;color:var(--muted)}
 .more{font:13px Inter,sans-serif;color:var(--muted);margin:-6px 0 16px}.more a{color:var(--accent)}
+/* Listen player: one compact row that sticks under the site header while reading. */
+.lang [id]{scroll-margin-top:calc(var(--toph,49px) + 66px)}
+.listen{position:sticky;top:var(--toph,49px);z-index:15;margin:14px -16px 0;padding:0 10px;background:var(--bg);border-bottom:1px solid var(--rule);font:14px Inter,system-ui,sans-serif;color:var(--muted)}
+.listen.stuck{box-shadow:0 6px 12px -10px rgba(0,0,0,.45)}
+.listen .lbar{position:relative;display:flex;align-items:center;gap:2px;height:52px}
+.listen .lb{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;padding:0 4px;border:0;border-radius:22px;background:transparent;color:var(--ink);font:600 13px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.listen .lb:hover{background:var(--rule)}
+.listen .lb svg{width:16px;height:16px;fill:currentColor}
+.listen .lb.lplay{width:44px;background:var(--accent);color:#fff}
+.listen .lb.lplay:hover{background:var(--accent);filter:brightness(1.1)}
+.listen .i-pause,.listen.playing .i-play{display:none}.listen.playing .i-pause{display:block}
+.listen .lb[hidden]{display:none}
+.listen button:focus-visible,.listen input:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.listen .lmid{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:0 4px}
+.listen .linfo{display:flex;align-items:baseline;gap:6px;min-width:0;font-size:12px;line-height:16px;white-space:nowrap}
+.listen .lpart{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;padding:0;border:0;background:none;color:var(--ink);font:500 12px Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.listen .lpart:empty{cursor:default}
+.listen .ltime{flex:none;margin-left:auto;font-variant-numeric:tabular-nums}
+.listen .lseek{display:block;width:100%;height:22px;margin:0;accent-color:var(--accent);background:transparent;touch-action:none;cursor:pointer}
+.listen .lmenu{position:absolute;right:0;top:calc(100% - 2px);z-index:2;display:flex;flex-direction:column;min-width:92px;padding:4px;background:var(--panel);border:1px solid var(--rule);border-radius:10px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.listen .lmenu[hidden]{display:none}
+.listen .lmenu button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:right;cursor:pointer}
+.listen .lmenu button[aria-checked=true]{background:var(--accent);color:#fff}
+.lnote{margin:6px 0 0;font:12px Inter,system-ui,sans-serif;color:var(--muted)}
 .ovnav{display:flex;gap:4px;margin-right:auto}
 .ovnav a{color:var(--muted);text-decoration:none;padding:4px 8px;border-radius:6px;font:500 12px Inter,sans-serif}
 .ovnav a[aria-current=page]{color:var(--ink);background:var(--rule)}
-@media(max-width:560px){header.top .in{flex-wrap:wrap;row-gap:4px}.ovnav{order:9;flex:0 0 100%;margin:0}.ovnav a{padding:6px 12px}}.flag[data-set="en"]{display:none}header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
+@media(max-width:560px){header.top .in{flex-wrap:wrap;row-gap:4px}.ovnav{order:9;flex:0 0 100%;margin:0}.ovnav a{padding:6px 12px}}header.top a.home{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:2px 8px 2px 4px;margin-left:-4px;border-radius:8px;letter-spacing:.02em}
 header.top a.home:hover,header.top a.home:focus-visible{background:var(--rule);color:var(--ink,inherit)}
 header.top a.home .ar{font-size:20px;line-height:1;margin-top:-2px}
 header.top a.home .hl,header.top a.home .hs{font-weight:600;white-space:nowrap}header.top a.home .hs{display:none}
@@ -85,7 +109,22 @@ function u(){var l=document.documentElement.lang==='en'?'en':'fi';a.href='../?la
 u();try{new MutationObserver(u).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})}catch(_){}})();</script>
 <main>
 <div class="lang" lang="fi" data-lang="fi">
-<header class="hero"><p class="kicker">Tiivistelmä</p><h1>Vallan arkkitehtuuri</h1><p class="lede">Esseen ydin muutamassa minuutissa.</p><div class="more">Koko essee lähteineen: <a href="./">pitkä versio</a> · <a href="kalvot.html">kalvot</a></div><p class="by">Tapio Pitkäranta · 24.12.2026</p></header><article class="tldr">
+<header class="hero"><p class="kicker">Tiivistelmä</p><h1>Vallan arkkitehtuuri</h1><p class="lede">Esseen ydin muutamassa minuutissa.</p><div class="more">Koko essee lähteineen: <a href="./">pitkä versio</a> · <a href="kalvot.html">kalvot</a></div><p class="by">Tapio Pitkäranta · 24.12.2026</p></header><div class="listen" data-duration="245.600" data-play="Kuuntele" data-pause="Tauko" data-title="Vallan arkkitehtuuri · Tiivistelmä" data-decimal="," role="region" aria-label="Kuuntelu">
+<audio preload="metadata" src="audio/tldr-fi.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","Vallan arkkitehtuuri"],[2.652,"p","Esseen ydin muutamassa minuutissa."],[5.895,"p","24.12.2026"],[10.719,"p","Kesällä 2024 tekoäly sai tehdä tutkimusta itsenäisesti. Kun "],[28.01,"p","Rooman Capitoliumilla oli kivi, jota ei saanut siirtää edes "],[46.301,"p","Raja kuuluu tuoliin. Tuoli on rooli, ja se on olemassa sillo"],[68.197,"p","Syyskuussa 2025 Albanian pääministeri istutti ministerin tuo"],[110.638,"p","Sama rakenne näkyy muuallakin. Armeijassa toimivallalla on r"],[127.314,"p","Rajan voi ylittää, ja sen voi siirtää. Vuonna 1973 eduskunta"],[163.182,"p","Aukon voi sulkea jälkikäteen. Suomessa korjaus oli pieni: vu"],[188.865,"p","Siksi avaimia pitää olla kaksi: yhdellä käytetään valtaa, to"],[198.983,"p","Sama koskee agenttia. Se voi käyttää lakia, jonka ihminen on"],[229.913,"p","Rajat eivät ole ikuisia, ja joskus kivi on väärässä paikassa"]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Kuuntele" title="Kuuntele"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="15 sekuntia taaksepäin" title="15 sekuntia taaksepäin"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="15 sekuntia eteenpäin" title="15 sekuntia eteenpäin"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Näytä kohta, jota luetaan ääneen" aria-label="Näytä kohta, jota luetaan ääneen"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">4:05</span></span></div>
+<input class="lseek" type="range" min="0" max="245" step="1" value="0" aria-label="Kohta äänitteessä" aria-valuetext="0:00 / 4:05"></div>
+<button type="button" class="lb lhere" aria-label="Kuuntele tästä kohdasta" title="Kuuntele tästä kohdasta" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Nopeus" title="Nopeus"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Nopeus" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0,8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1,25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1,5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1,75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2,5×</button></div>
+</div>
+</div>
+<p class="lnote">Ääni on synteettinen: teksti on luettu puhesynteesillä.</p>
+<article class="tldr">
 <p id="fi-t1">Kesällä 2024 tekoäly sai tehdä tutkimusta itsenäisesti. Kun koe ei ehtinyt valmiiksi, järjestelmä ei nopeuttanut koetta. Se yritti pidentää aikarajaa. Se ei siis yrittänyt rikkoa rajaa vaan siirtää sen.</p>
 <p id="fi-t2">Rooman Capitoliumilla oli kivi, jota ei saanut siirtää edes ylijumala. Se oli rajan jumalan Terminuksen merkki, ja Jupiterin temppeli rakennettiin sen ympärille. Perustuslaki on samanlainen kivi: se sitoo niitäkin, jotka säätävät lakeja.</p>
 <p id="fi-t3">Raja kuuluu tuoliin. Tuoli on rooli, ja se on olemassa silloinkin, kun se on tyhjä. Mandaatti annetaan ihmiselle, ja se kertoo, mihin mennään. Toimivalta kuuluu tuoliin, ja se kertoo, mihin asti saa mennä. Vaalivoitto antaa suunnan, mutta rajaa se ei siirrä.</p>
@@ -96,6 +135,35 @@ u();try{new MutationObserver(u).observe(document.documentElement,{attributes:tru
 <p id="fi-t8">Siksi avaimia pitää olla kaksi: yhdellä käytetään valtaa, toisella siirretään sen rajaa, eivätkä ne saa olla samassa taskussa.</p>
 <p id="fi-t9">Sama koskee agenttia. Se voi käyttää lakia, jonka ihminen on hyväksynyt, ja ehdottaa siihen muutosta, mutta hyväksyntä jää ihmiselle. Sama koskee työkaluja, joilla se koskettaa ulkomaailmaa: jos agentti ottaa käyttöön omatekemänsä työkalun, se säätää itse oman lakinsa. Agentin rajat lukevat jossakin tiedostossa. Jos agentti saa muokata sitä tiedostoa, sillä ei ole rajaa. Sillä on ehdotus.</p>
 <p id="fi-t10">Rajat eivät ole ikuisia, ja joskus kivi on väärässä paikassa. Siirtäjän on vain oltava joku muu kuin se, jota raja pitelee. Ja siirron on tapahduttava avoimen taivaan alla, niin että kaikki näkevät sen.</p>
+</article>
+</div>
+<div class="lang" lang="en" data-lang="en">
+<header class="hero"><p class="kicker">Summary</p><h1>The Architecture of Power</h1><p class="lede">The core of the essay in a few minutes.</p><div class="more">The whole essay with its sources: <a href="./?lang=en">long version</a> · <a href="kalvot-en.html?lang=en">slides</a></div><p class="by">Tapio Pitkäranta · 24.12.2026</p></header><div class="listen" data-duration="209.800" data-play="Listen" data-pause="Pause" data-title="The Architecture of Power · Summary" data-decimal="." role="region" aria-label="Listen">
+<audio preload="metadata" src="audio/tldr-en.m4a"></audio>
+<script type="application/json" class="ltimes">[[0.4,"h","The Architecture of Power"],[2.64,"p","The core of the essay in a few minutes."],[5.263,"p","24.12.2026"],[8.404,"p","In the summer of 2024 an artificial intelligence was allowed"],[24.386,"p","On the Capitoline Hill in Rome there was a stone that not ev"],[41.573,"p","The boundary belongs to the chair. The chair is a role, and "],[59.499,"p","In September 2025 the prime minister of Albania seated an AI"],[95.165,"p","The same structure shows elsewhere. In the army jurisdiction"],[110.383,"p","A boundary can be crossed, and it can be moved. In 1973 the "],[139.762,"p","A gap can be closed afterwards. In Finland the repair was sm"],[161.533,"p","That is why there must be two keys: one for using power, the"],[170.08,"p","The same goes for an agent. It can use a law that a human ha"],[195.377,"p","Boundaries are not eternal, and sometimes the stone is in th"]]</script>
+<div class="lbar">
+<button type="button" class="lb lplay" aria-label="Listen" title="Listen"><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.5v11l9-5.5z"/></svg><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg></button>
+<button type="button" class="lb lback" aria-label="Back 15 seconds" title="Back 15 seconds"><span aria-hidden="true">−15</span></button>
+<button type="button" class="lb lfwd" aria-label="Forward 15 seconds" title="Forward 15 seconds"><span aria-hidden="true">+15</span></button>
+<div class="lmid"><div class="linfo"><button type="button" class="lpart" title="Show the passage being read aloud" aria-label="Show the passage being read aloud"></button><span class="ltime"><span class="lcur">0:00</span> / <span class="ltot">3:29</span></span></div>
+<input class="lseek" type="range" min="0" max="209" step="1" value="0" aria-label="Position in the recording" aria-valuetext="0:00 / 3:29"></div>
+<button type="button" class="lb lhere" aria-label="Listen from here" title="Listen from here" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3.5h12M2 12.5h12" stroke="currentColor" stroke-width="1.4" fill="none"/><path d="M5 6l3 3 3-3" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button type="button" class="lb lrate" aria-haspopup="true" aria-expanded="false" aria-label="Speed" title="Speed"><span class="lrv">1×</span></button>
+<div class="lmenu" role="menu" aria-label="Speed" hidden><button type="button" role="menuitemradio" aria-checked="false" data-rate="0.8">0.8×</button><button type="button" role="menuitemradio" aria-checked="true" data-rate="1">1×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.25">1.25×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.5">1.5×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="1.75">1.75×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2">2×</button><button type="button" role="menuitemradio" aria-checked="false" data-rate="2.5">2.5×</button></div>
+</div>
+</div>
+<p class="lnote">The audio is synthetic: the text is read by speech synthesis.</p>
+<article class="tldr">
+<p id="en-t1">In the summer of 2024 an artificial intelligence was allowed to do research on its own. When an experiment did not finish in time, the system did not speed it up. It tried to extend the time limit. So it did not try to break the boundary but to move it.</p>
+<p id="en-t2">On the Capitoline Hill in Rome there was a stone that not even the supreme god was allowed to move. It was the sign of Terminus, the god of boundaries, and the temple of Jupiter was built around it. A constitution is the same kind of stone: it binds even those who make the laws.</p>
+<p id="en-t3">The boundary belongs to the chair. The chair is a role, and it exists even when it is empty. A mandate is given to a person, and it says where to go. Jurisdiction belongs to the chair, and it says how far one may go. An election victory gives a direction, but it does not move the boundary.</p>
+<p id="en-t4">In September 2025 the prime minister of Albania seated an AI program, Diella, in a minister’s chair. According to the Constitutional Court it is not a minister and cannot answer for anything. I ask something else: is it software or a software agent? If it is given a goal and chooses the means itself, it is an agent, and it should be called one. It has a mandate, and the mandate is the prime minister’s. It has no responsibility. A program can be shut down, but nothing leaves with it. Agents do not disperse responsibility. They concentrate it.</p>
+<p id="en-t5">The same structure shows elsewhere. In the army jurisdiction has a route as well as a boundary: no step is bypassed. In a bank the chief executive may not dismiss their own watcher. A term of office is a boundary that runs through time.</p>
+<p id="en-t6">A boundary can be crossed, and it can be moved. In 1973 the Finnish Parliament extended President Kekkonen’s term with an exceptional law, but the key stayed with Parliament. In 1933 Hitler got the key for himself. It looked legal, but some of the opponents were already sitting in prison. In 1934 the chair and its occupant were the same thing, and there was no room left in which someone could have said stop. The Greeks had a word for this: tyrannis.</p>
+<p id="en-t7">A gap can be closed afterwards. In Finland the repair was small: in 1991 the president was limited to at most two consecutive terms. In Germany it was made among ruins, and the constitution of 1949 has provisions that may not be changed by any majority. Many a boundary is a memory of what once went wrong.</p>
+<p id="en-t8">That is why there must be two keys: one for using power, the other for moving its boundary, and they must not be in the same pocket.</p>
+<p id="en-t9">The same goes for an agent. It can use a law that a human has approved, and propose a change to it, but approval stays with the human. The same goes for the tools with which it touches the outside world: if an agent takes into use a tool of its own making, it is making its own law. The agent’s boundaries are written in some file. If the agent may edit that file, it has no boundary. It has a suggestion.</p>
+<p id="en-t10">Boundaries are not eternal, and sometimes the stone is in the wrong place. Only the one who moves it must be someone other than the one the boundary holds. And the move must take place under the open sky, so that everyone sees it.</p>
 </article>
 </div>
 </main>
@@ -112,11 +180,11 @@ var T={fi:{c:'Kommentoi',send:'Lähetä',cancel:'Peruuta',signin:'Kirjaudu komme
 var lang='fi';
 function $(s){return document.querySelector(s)}
 function toast(m){var t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(function(){t.style.display='none'},3200)}
-function setLang(l,push){if(["fi"].indexOf(l)<0)l='fi';lang=l;
+function setLang(l,push){lang=l;
  document.querySelectorAll('.lang').forEach(function(e){e.classList.toggle('on',e.dataset.lang===l)});
  document.querySelectorAll('.flag').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.set===l)});
  document.documentElement.lang=l;
- document.title='Vallan arkkitehtuuri · Tiivistelmä';
+ document.title=l==='en'?'The Architecture of Power · Summary':'Vallan arkkitehtuuri · Tiivistelmä';
  document.querySelectorAll('footer [data-i]').forEach(function(e){e.hidden=e.dataset.i!==l});
  var t=T[l];$('#csend').textContent=t.send;$('#cx').textContent=t.cancel;$('#ct').placeholder=t.ph;$('#cbtn').textContent=t.c;
  renderWho();
@@ -179,6 +247,113 @@ $('#csend').onclick=async function(){
  b.disabled=false;b.textContent=lbl};
 })();
 </script>
-<script>(function(){var N={"fi":[["essay","./","Essee"],["tldr","tldr.html","Tiivistelmä"],["slides","kalvot.html","Kalvot"]],"en":[["essay","./","Essay"],["tldr","tldr.html","Summary"],["slides","kalvot.html","Slides"]]},P="tldr",bar=document.querySelector('header.top .in');if(!bar)return;var nav=document.createElement('nav');nav.className='ovnav';var s=bar.querySelector('.site');bar.insertBefore(nav,s?s.nextSibling:bar.firstChild);function r(){var on=document.querySelector('.lang.on'),l=on?on.getAttribute('data-lang'):document.documentElement.lang;nav.innerHTML='';(N[l]||N.fi).forEach(function(p){var a=document.createElement('a');a.href=p[1]+'?lang='+l;a.textContent=p[2];if(p[0]===P)a.setAttribute('aria-current','page');nav.appendChild(a)})}document.addEventListener('essay:lang',r);r();if(!/[?&]lang=/.test(location.search)&&document.referrer.split(/[?#]/)[0].split('/').pop()==="kalvot.html"){var b=document.querySelector('.flag[data-set=fi]');if(b)b.click()}})();</script>
+<script>
+(function(){
+/* Essay audio player: one compact sticky bar per language (only when that audio exists).
+   - First play starts from the reader's position (heading/paragraph start times from the
+     embedded timings, measured when the audio was made); after that play resumes where it paused.
+   - "From here" moves playback to the current reading position on request.
+   - The bar shows the current part; the page never scrolls by itself. */
+var RATE_KEY='essay:rate',SKIP=15;
+function fmtTime(s){s=Math.max(0,Math.floor(s||0));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;
+ return (h?h+':'+(m<10?'0':''):'')+m+':'+(x<10?'0':'')+x}
+function norm(s){return (s||'').replace(/\s+/g,' ').replace(/\s+([.,;:!?])/g,'$1').trim()}
+function plain(el){var c=el.cloneNode(true);[].forEach.call(c.querySelectorAll('sup'),function(s){s.remove()});return norm(c.textContent)}
+var topbar=document.querySelector('header.top');
+function topH(){return topbar?topbar.getBoundingClientRect().height:0}
+function setTopH(){document.documentElement.style.setProperty('--toph',Math.round(topH())+'px')}
+setTopH();addEventListener('resize',setTopH);
+if(topbar&&window.ResizeObserver)new ResizeObserver(setTopH).observe(topbar);
+var players=[].slice.call(document.querySelectorAll('.listen'));
+function savedRate(){var r;try{r=parseFloat(localStorage.getItem(RATE_KEY))}catch(_){}return r}
+function activePlayer(){for(var i=0;i<players.length;i++){var l=players[i].closest('.lang');if(!l||l.classList.contains('on'))return players[i]}return null}
+
+players.forEach(function(box){
+ var a=box.querySelector('audio'),btn=box.querySelector('.lplay'),back=box.querySelector('.lback'),fwd=box.querySelector('.lfwd'),
+  here=box.querySelector('.lhere'),rbtn=box.querySelector('.lrate'),rv=box.querySelector('.lrv'),menu=box.querySelector('.lmenu'),
+  seek=box.querySelector('.lseek'),cur=box.querySelector('.lcur'),tot=box.querySelector('.ltot'),part=box.querySelector('.lpart'),
+  root=box.closest('.lang')||document,seeking=false,started=false,positioned=false,rateV=1,curBlock=-1,lastPos=0;
+ /* timings → readable elements of this language, in reading order (same rules as audio_text.py) */
+ var times=[];try{times=JSON.parse(box.querySelector('.ltimes').textContent)||[]}catch(_){}
+ var cands=[].filter.call(root.querySelectorAll('h1,h2,p'),function(e){return !e.closest('.listen,.lnote,.sources,.kicker,.num')});
+ var blocks=[],ci=0;
+ times.forEach(function(t){var want=norm(t[2]).slice(0,40);
+  for(var j=ci;j<Math.min(cands.length,ci+4);j++){var got=plain(cands[j]);
+   if(want&&(got.indexOf(want)===0||got.indexOf(want)>=0&&want.length<16)){blocks.push({t:t[0],el:cands[j]});ci=j+1;return}}});
+ box.dataset.mapped=blocks.length+'/'+times.length;
+ function label(el){var s=el.closest('section');if(!s)return plain(root.querySelector('h1')||el);
+  var n=s.querySelector('.num'),h=s.querySelector('h2');return (n?n.textContent.trim()+' ':'')+(h?plain(h):'')}
+ function total(){return isFinite(a.duration)&&a.duration>0?a.duration:parseFloat(box.dataset.duration)||0}
+ function setTime(t){a.currentTime=Math.min(Math.max(0,t),Math.max(0,total()-0.25));positioned=true;sync()}
+ function blockAt(t){var k=-1;for(var i=0;i<blocks.length;i++){if(blocks[i].t<=t+0.05)k=i;else break}return k}
+ /* reading position: first readable element not yet scrolled past the top bars */
+ function readingBlock(){if(!blocks.length)return -1;
+  var line=topH()+(box.getBoundingClientRect().top<=topH()+1?box.getBoundingClientRect().height:0)+24;
+  for(var i=0;i<blocks.length;i++)if(blocks[i].el.getBoundingClientRect().bottom>line)return i;
+  return blocks.length-1}
+ function readingTime(){var i=readingBlock();return i<=0?0:blocks[i].t}
+ function applyRate(){a.defaultPlaybackRate=rateV;a.playbackRate=rateV;a.preservesPitch=true;a.mozPreservesPitch=true;a.webkitPreservesPitch=true;
+  rv.textContent=String(rateV).replace('.',box.dataset.decimal||'.')+'×';
+  [].forEach.call(menu.querySelectorAll('[data-rate]'),function(b){b.setAttribute('aria-checked',parseFloat(b.dataset.rate)===rateV)})}
+ function setRate(r,share){rateV=r;applyRate();if(!share)return;try{localStorage.setItem(RATE_KEY,String(r))}catch(_){}
+  players.forEach(function(o){if(o!==box&&o._setRate)o._setRate(r,false)})}
+ box._setRate=setRate;
+ function sync(){var t=a.currentTime||0,T=total();if(!seeking)seek.value=Math.floor(t);seek.max=Math.max(1,Math.floor(T));
+  cur.textContent=fmtTime(t);tot.textContent=fmtTime(T);seek.setAttribute('aria-valuetext',fmtTime(t)+' / '+fmtTime(T));
+  var k=blockAt(t);if(k!==curBlock){curBlock=k;part.textContent=k>=0&&started?label(blocks[k].el):''}
+  if(started&&'mediaSession'in navigator&&navigator.mediaSession.setPositionState&&Math.abs(t-lastPos)>2){lastPos=t;
+   try{navigator.mediaSession.setPositionState({duration:T,playbackRate:rateV,position:Math.min(t,T)})}catch(_){}}}
+ function state(){var p=!a.paused&&!a.ended;box.classList.toggle('playing',p);
+  var l=p?box.dataset.pause:box.dataset.play;btn.setAttribute('aria-label',l);btn.title=l;
+  if(p){if(!started){started=true;here.hidden=false;curBlock=-2;sync()}session()}
+  if('mediaSession'in navigator)try{navigator.mediaSession.playbackState=p?'playing':'paused'}catch(_){}}
+ function session(){if(!('mediaSession'in navigator))return;
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:box.dataset.title,artist:'Tapio Pitkäranta',album:'Essays'})}catch(_){}
+  var h={play:play,pause:function(){a.pause()},
+   seekbackward:function(d){skip(-((d&&d.seekOffset)||SKIP))},seekforward:function(d){skip((d&&d.seekOffset)||SKIP)},
+   seekto:function(d){setTime(d.seekTime)}};
+  for(var k in h)try{navigator.mediaSession.setActionHandler(k,h[k])}catch(_){}}
+ function play(){players.forEach(function(o){var oa=o.querySelector('audio');if(oa!==a)oa.pause()});
+  if(!started&&!positioned){var t=readingTime();if(t>0)setTime(t)}
+  applyRate();var p=a.play();if(p&&p.catch)p.catch(function(){})}
+ function toggle(){if(a.paused)play();else a.pause()}
+ function skip(d){setTime((a.currentTime||0)+d)}
+ box._toggle=toggle;box._skip=skip;
+ var r0=savedRate();rateV=r0&&menu.querySelector('[data-rate="'+r0+'"]')?r0:(parseFloat((menu.querySelector('[aria-checked=true]')||{dataset:{}}).dataset.rate)||1);
+ applyRate();sync();
+ btn.addEventListener('click',toggle);
+ back.addEventListener('click',function(){skip(-SKIP)});
+ fwd.addEventListener('click',function(){skip(SKIP)});
+ here.addEventListener('click',function(){setTime(readingTime());if(a.paused)play()});
+ part.addEventListener('click',function(){if(curBlock>=0&&blocks[curBlock])blocks[curBlock].el.scrollIntoView({block:'start'})});
+ function closeMenu(focus){menu.hidden=true;rbtn.setAttribute('aria-expanded','false');if(focus)rbtn.focus()}
+ rbtn.addEventListener('click',function(){var open=menu.hidden;menu.hidden=!open;rbtn.setAttribute('aria-expanded',String(open));
+  if(open)(menu.querySelector('[aria-checked=true]')||menu.querySelector('button')).focus()});
+ menu.addEventListener('click',function(e){var b=e.target.closest('[data-rate]');if(!b)return;setRate(parseFloat(b.dataset.rate),true);closeMenu(true)});
+ menu.addEventListener('keydown',function(e){var bs=[].slice.call(menu.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+  if(e.key==='Escape'){closeMenu(true)}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){bs[(i+(e.key==='ArrowDown'?1:bs.length-1))%bs.length].focus()}else return;e.preventDefault()});
+ document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.lrate,.lmenu'))closeMenu(false)});
+ seek.addEventListener('input',function(){seeking=true;cur.textContent=fmtTime(+seek.value)});
+ seek.addEventListener('change',function(){seeking=false;setTime(+seek.value)});
+ seek.addEventListener('keydown',function(e){var d={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5,PageDown:-30,PageUp:30}[e.key];
+  if(e.key==='Home'||e.key==='End'){setTime(e.key==='Home'?0:total())}else if(d){skip(d)}else return;e.preventDefault()});
+ a.addEventListener('loadedmetadata',sync);a.addEventListener('durationchange',sync);a.addEventListener('timeupdate',sync);
+ a.addEventListener('seeked',sync);
+ ['play','pause','ended'].forEach(function(ev){a.addEventListener(ev,state)});
+ a.addEventListener('ratechange',function(){if(Math.abs(a.playbackRate-rateV)>1e-6)applyRate()});
+ a.addEventListener('error',function(){a.pause();box.hidden=true;var n=box.nextElementSibling;if(n&&n.classList.contains('lnote'))n.hidden=true});
+ function stuck(){box.classList.toggle('stuck',box.getBoundingClientRect().top<=topH()+1)}
+ addEventListener('scroll',stuck,{passive:true});stuck();
+});
+/* keyboard: Space = play/pause, ←/→ = 15 s, when focus is on the page (not in a control or text field) */
+document.addEventListener('keydown',function(e){if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey)return;
+ var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,button,a,[contenteditable],#composer'))return;
+ var p=activePlayer();if(!p||p.hidden)return;
+ if(e.key===' '||e.key==='Spacebar'){p._toggle()}else if(e.key==='ArrowLeft'){p._skip(-SKIP)}else if(e.key==='ArrowRight'){p._skip(SKIP)}else return;
+ e.preventDefault()});
+document.addEventListener('essay:lang',function(e){players.forEach(function(o){if(!o.closest('[data-lang="'+e.detail+'"]'))o.querySelector('audio').pause()})});
+})();
+</script>
+<script>(function(){var N={"fi":[["essay","./","Essee"],["tldr","tldr.html","Tiivistelmä"],["slides","kalvot.html","Kalvot"]],"en":[["essay","./","Essay"],["tldr","tldr.html","Summary"],["slides","kalvot-en.html","Slides"]]},P="tldr",bar=document.querySelector('header.top .in');if(!bar)return;var nav=document.createElement('nav');nav.className='ovnav';var s=bar.querySelector('.site');bar.insertBefore(nav,s?s.nextSibling:bar.firstChild);function r(){var on=document.querySelector('.lang.on'),l=on?on.getAttribute('data-lang'):document.documentElement.lang;nav.innerHTML='';(N[l]||N.fi).forEach(function(p){var a=document.createElement('a');a.href=p[1]+'?lang='+l;a.textContent=p[2];if(p[0]===P)a.setAttribute('aria-current','page');nav.appendChild(a)})}document.addEventListener('essay:lang',r);r();if(!/[?&]lang=/.test(location.search)&&document.referrer.split(/[?#]/)[0].split('/').pop()==="kalvot.html"){var b=document.querySelector('.flag[data-set=fi]');if(b)b.click()}})();</script>
 </body>
 </html>
