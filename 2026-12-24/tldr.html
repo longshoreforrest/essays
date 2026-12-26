@@ -355,5 +355,17 @@ document.addEventListener('essay:lang',function(e){players.forEach(function(o){i
 })();
 </script>
 <script>(function(){var N={"fi":[["essay","./","Essee"],["tldr","tldr.html","Tiivistelmä"],["slides","kalvot.html","Kalvot"]],"en":[["essay","./","Essay"],["tldr","tldr.html","Summary"],["slides","kalvot-en.html","Slides"]]},P="tldr",bar=document.querySelector('header.top .in');if(!bar)return;var nav=document.createElement('nav');nav.className='ovnav';var s=bar.querySelector('.site');bar.insertBefore(nav,s?s.nextSibling:bar.firstChild);function r(){var on=document.querySelector('.lang.on'),l=on?on.getAttribute('data-lang'):document.documentElement.lang;nav.innerHTML='';(N[l]||N.fi).forEach(function(p){var a=document.createElement('a');a.href=p[1]+'?lang='+l;a.textContent=p[2];if(p[0]===P)a.setAttribute('aria-current','page');nav.appendChild(a)})}document.addEventListener('essay:lang',r);r();if(!/[?&]lang=/.test(location.search)&&document.referrer.split(/[?#]/)[0].split('/').pop()==="kalvot.html"){var b=document.querySelector('.flag[data-set=fi]');if(b)b.click()}})();</script>
+<script>
+/* Essays without overlay.js: a link to a passage (#fi-osa-7-p2) is scrolled to again when the page has its final height.
+   The web font arrives after the browser's own scroll, shortens the text above and would leave the reader past the passage. */
+(function(){
+ var h=location.hash.slice(1),el=h&&document.getElementById(h),moved=false,nt=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0]||{}).type;
+ if(!el||(nt&&nt!=='navigate'))return;
+ ['wheel','touchstart','keydown','pointerdown'].forEach(function(e){addEventListener(e,function(){moved=true},{once:true,passive:true})});
+ function go(){if(!moved)el.scrollIntoView({block:'start',behavior:'instant'})}
+ function late(){setTimeout(go,60);setTimeout(go,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(go,60)})}
+ if(document.readyState==='complete')late();else addEventListener('load',late,{once:true});
+})();
+</script>
 </body>
 </html>
